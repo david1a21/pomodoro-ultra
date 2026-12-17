@@ -1788,9 +1788,66 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 .pet-home-stage[data-stage="4"]{background:radial-gradient(circle at 50% 30%,#fff6d6,#ffe0d8 55%,#f4dcff);box-shadow:inset 0 0 0 2px #f0c061,0 10px 26px rgba(255,170,90,.26)}
 .pet-home-stage .pet-crown{display:none}
 
+/* ===== v2.3.2 自定义头像 / 伙伴聊天 / 新互动 ===== */
+.avatar{overflow:hidden;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.avatar .av-ring{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);pointer-events:none}
+.avatar-custom-box{margin:2px 0 8px;padding:10px 12px;border-radius:16px;background:var(--soft,rgba(128,128,128,.08));border:1px dashed var(--line,rgba(128,128,128,.25))}
+.avatar-custom-row{display:flex;align-items:center;gap:10px}
+.avatar-custom-preview{width:46px;height:46px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),var(--accent2));color:#fff;font-size:22px;box-shadow:0 4px 12px var(--glow,rgba(0,0,0,.12))}
+.avatar-custom-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-custom-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.avatar-hint{margin-top:7px;line-height:1.55}
+.pet-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pet-actions .ghost.sm{flex:1 1 auto;min-width:74px;justify-content:center}
+.pet-actions .ghost.sm.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 14px var(--glow,rgba(0,0,0,.12))}
+@keyframes petGroom{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-5deg) scale(1.04)}40%{transform:rotate(5deg) scale(1.04)}60%{transform:rotate(-3deg) scale(1.02)}80%{transform:rotate(3deg) scale(1.02)}}
+@keyframes petHighfive{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.08)}55%{transform:translateY(0) scale(.96)}75%{transform:translateY(-6px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+.pet.groom{animation:petGroom 1s ease-in-out}
+.pet.highfive{animation:petHighfive .82s cubic-bezier(.34,1.56,.64,1)}
+:root[data-motion="reduced"] .pet.groom,:root[data-motion="reduced"] .pet.highfive{animation:none!important}
+
+/* 聊天窗口 */
+.pet-chat-modal{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+.pet-chat-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.pc-backdrop{position:absolute;inset:0;background:rgba(18,16,26,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pc-panel{position:relative;z-index:1;width:min(540px,100%);height:min(78dvh,640px);max-height:88dvh;display:flex;flex-direction:column;background:var(--card,#fffdf9);color:var(--ink,#2b2622);border-radius:28px 28px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.28);transform:translateY(26px);transition:transform .32s cubic-bezier(.22,1,.36,1);overflow:hidden;border:1px solid var(--line,rgba(128,128,128,.18));border-bottom:none}
+.pet-chat-modal.open .pc-panel{transform:translateY(0)}
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 11px;border-bottom:1px solid var(--line,rgba(128,128,128,.14));background:linear-gradient(180deg,var(--soft,rgba(128,128,128,.06)),transparent)}
+.pc-head-title{display:flex;align-items:center;gap:10px;min-width:0}
+.pc-head-ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:linear-gradient(140deg,var(--accent),var(--accent2));box-shadow:0 6px 14px var(--glow,rgba(0,0,0,.12));flex:none}
+.pc-title{font-weight:800;font-size:15.5px;letter-spacing:.01em}
+.pc-sub{font-size:11px;opacity:.55;margin-top:1px}
+.pc-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--soft,rgba(128,128,128,.1));color:inherit;font-size:14px;cursor:pointer;flex:none}
+.pc-log{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.pc-msg{display:flex;align-items:flex-end;gap:7px;width:100%;max-width:100%}
+.pc-msg.me{flex-direction:row-reverse}
+.pc-av{width:27px;height:27px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--soft,rgba(128,128,128,.14));overflow:hidden}
+.pc-msg.me .pc-av{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.pc-bubble{max-width:78%;min-width:0;flex:0 1 auto;padding:9px 13px;border-radius:17px;font-size:13.5px;line-height:1.55;word-break:break-word;background:var(--soft,rgba(128,128,128,.1));border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.pc-msg.me .pc-bubble{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-bottom-left-radius:17px;border-bottom-right-radius:6px}
+.pc-typing .pc-bubble{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.pc-typing i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.4;animation:pcDot 1s infinite ease-in-out}
+.pc-typing i:nth-child(2){animation-delay:.15s}.pc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes pcDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-4px);opacity:.85}}
+.pc-quick{display:flex;gap:7px;overflow-x:auto;padding:8px 14px 6px;scrollbar-width:none;flex:none}
+.pc-quick::-webkit-scrollbar{display:none}
+.pc-quick button{flex:none;border:1px solid var(--line,rgba(128,128,128,.2));background:var(--soft,rgba(128,128,128,.06));color:inherit;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;transition:transform .15s ease,background .2s}
+.pc-quick button:active{transform:scale(.95);background:var(--soft2,rgba(128,128,128,.16))}
+.pc-input-row{display:flex;gap:8px;align-items:center;padding:9px 13px calc(11px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line,rgba(128,128,128,.14));background:var(--card,#fffdf9);flex:none}
+.pc-input-row input{flex:1 1 0;width:0;min-width:0;border:1px solid var(--line,rgba(128,128,128,.22));background:var(--soft,rgba(128,128,128,.06));color:inherit;border-radius:999px;padding:10px 15px;font-size:13.5px;outline:none}
+.pc-input-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow,rgba(0,0,0,.06))}
+.pc-send{width:auto;border:none;border-radius:999px;padding:10px 17px;font-size:13px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 14px var(--glow,rgba(0,0,0,.12));flex:none}
+@media(min-width:720px){
+  .pet-chat-modal{align-items:center}
+  .pc-panel{height:620px;max-height:82vh;border-radius:28px;border-bottom:1px solid var(--line,rgba(128,128,128,.18));transform:translateY(18px) scale(.97)}
+  .pet-chat-modal.open .pc-panel{transform:translateY(0) scale(1)}
+  .pc-input-row{padding-bottom:13px}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.3.1';
+window.APP_VERSION='2.3.2';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2146,7 +2203,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 
     <div class="card tight" id="meCloud">
       <div class="sec-head"><h2>☁️ 坚果云同步</h2><span id="syncBadge">未连接</span></div>
-      <div class="tiny muted cloud-note">用坚果云的 WebDAV（应用密码）把记录同步到云端。只填邮箱 + 应用密码，数据直连坚果云，不经过任何第三方服务器；应用密码在坚果云「账户信息 → 安全选项 → 应用管理」里生成，不是登录密码。</div>
+      <div class="tiny muted cloud-note">用坚果云的 WebDAV（应用密码）把记录同步到云端。只填邮箱 + 应用密码，数据直连坚果云，不经过任何第三方服务器；应用密码在坚果云「账户信息 → 安全选项 → 应用管理」里生成，不是登录密码。昵称、自定义头像、伙伴亲密度、等级成长与所有已购/已解锁内容都会一起合并同步。</div>
       <div class="me-grid">
         <div class="field"><div class="lab"><span>坚果云账号</span><em>邮箱</em></div><input id="syncUser" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>
         <div class="field"><div class="lab"><span>应用密码</span><em>非登录密码</em></div><input id="syncPass" type="password" autocomplete="current-password" placeholder="在应用管理里生成"></div>
@@ -2163,7 +2220,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.1</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.2</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2255,7 +2312,7 @@ const DEFAULTS = {
   volume:.6, theme:'cream', ring:'classic', pet:'none', chime:'soft',
   lightTheme:'cream', darkTheme:'night', breakEvery:0,
   hue:18, sat:80, customDark:false,
-  nick:'', bio:'', avatar:'🍅',
+  nick:'', bio:'', avatar:'🍅', avatarImg:'', profileAt:0,
   mix:[], mixVol:{},
   /* —— 新增：屏幕常亮 / 热更新 / 坚果云同步 —— */
   keepAwake:true,
@@ -2672,54 +2729,174 @@ const PET_STAGES=[
   {n:'传说期',min:250,max:Infinity,icon:'👑',desc:'最默契的终身搭子，无所不能'}
 ];
 const PET_FAV={cat:'小鱼干',dog:'骨头饼干',fox:'小饭团',panda:'竹子小饼',dragon:'火龙果',penguin:'小银鱼',owl:'坚果',axolotl:'小虾米',turtle:'生菜叶',plant:'阳光露水',jelly:'海盐汽水',moon:'月光糖',rocket:'星尘能量棒',whale:'磷虾小饼',butterfly:'花蜜',mushroom:'森林露珠',sunflower:'葵花籽'};
+const PET_FOOD_EMOJI={cat:'🐟',dog:'🦴',fox:'🍙',panda:'🎋',dragon:'🍈',penguin:'🐟',owl:'🥜',axolotl:'🦐',turtle:'🥬',plant:'💧',jelly:'🥤',moon:'🍬',rocket:'⭐',whale:'🍤',butterfly:'🌸',mushroom:'🍄',sunflower:'🌻'};
+/* ========== 伙伴巨型语库（显式台词 + 组合生成，共 3000+ 句） ========== */
+const PET_DLG={
+ greet:{
+  morning:['早上好呀，今天也从一个小番茄开始吧 ☀️','睡醒啦？我已经等你一会儿了～','新的一天，先来一件小事吧','早安！今天的你看起来状态不错','太阳都出来了，我们慢慢开始吧','早上好，先喝口水再出发','昨晚睡得好吗？今天也请多指教','清晨最适合把最重要的事先做完','早呀，要不要先定一个小心愿？','今天也一起吃早餐、一起专注吧','早安，我把计时环擦得亮亮的等你','新的一天，新的番茄，冲鸭','早上好，今天想先完成哪件事？','起床成功！奖励自己一颗小番茄吧','晨光正好，我们开始吧'],
+  noon:['中午好～吃饱了再一起专注吧','午安，想先眯一会儿还是继续加油？','中午啦，记得好好吃饭','吃饱才有力气专注，不许凑合','午休一下也没关系，我陪着你','中午好，今天的任务完成多少啦？','记得喝水，下午才更有精神','午饭时间到，先放下手里的事吧'],
+  afternoon:['下午好，犯困的话先喝口水～','又见面啦，今天状态怎么样？','下午容易困，要不要站起来走两步？','下午好，阳光正好，适合做完一件小事','累了就伸个懒腰，我等你回来','下午茶时间到，先奖励自己一下吧'],
+  evening:['晚上好，今天辛苦啦 🌙','夜猫子模式启动？我陪你安静一会儿','晚上好，今天完成了多少颗番茄呀？','夜晚安静下来，适合做点喜欢的事','忙了一天，先夸夸自己吧','晚上好，记得别吃太宵夜哦'],
+  night:['这么晚还没睡呀，我轻轻陪着你 🌙','夜深了，做完这一轮就去休息吧','熬夜伤身体，做完这点就去睡好不好','夜里安静得像盖了一层被子','这么晚还在努力，我有点心疼你','晚安预备役：再忙一小会儿就睡吧','夜猫子搭子已上线，但我还是劝你早点睡'],
+  any:['我在这儿呢，今天也一起加油吧 🐾','伸个懒腰，然后开始吧！','看见你回来我就开心～','嘿嘿，又是被你想起的一天','我一直在等你打开这个页面','不管今天怎样，我都站你这边','来了来了，我把位置让给你']
+ },
+ idle:[
+  '今天也一起加油吧～','点我一下，我会更开心','准备好了吗？我在等你','慢慢来，不着急','专注一点点，也是在前进','发什么呆呢？在想什么呀','我刚刚数了数计时环上的光，好漂亮','要不要先定一个很小的目标？','喝口水吧，别忙到忘了自己','你认真做事的时候特别好看','我一直都在这里，不会走的','想聊天的话，点「聊天」呀！','今天有什么想完成的事吗？','没事，发会儿呆也是休息','别急，先把眼前这一小步做好','呼吸一下，肩膀放松','你已经比昨天多坚持了一点','我刚刚偷偷打了个盹，你没发现吧','要不要放点白噪音？雨声很适合现在','我把今天的运气分你一半','如果不知道从哪开始，就先做五分钟','你现在的样子，很像个认真生活的人','别总盯着进度条，也看看自己走了多远','今天也请对自己温柔一点','我在计时环里给你留了个好位置','感觉今天的专注会特别顺利','你回来啦，我刚刚在想你','做完这一轮，我们就去休息一下','有我陪着，时间会过得快一点','窗户开条缝吧，透透气','别皱眉头，会变好看的','偷偷告诉你，坚持的样子最有魅力','要是卡住了，就告诉我，我帮你想办法','你今天已经做得很好了','我在心里给你放了一首轻音乐','刚刚那阵风，是不是很舒服？','别看手机啦，看我（也不行，看任务）','有一点点累的话，就先靠一会儿','我数到三，我们就开始：一、二……','今天也要记得好好吃饭','把要做的事写下来，会轻松很多','你已经很努力了，不用一直绷着','偶尔慢一点，也是在往前走','我看见你刚刚认真了一下，好棒','如果心烦，就先整理桌面吧','今天的天空是什么颜色的？','喝一口水，再回来继续','我在呢，一直都在','要不要把大任务拆成两块？','别怕开始，开始五分钟就顺了','你专注的时候，时间会站在你这边','小小的进步也算数','刚刚我学会了一个新表情，你看～','有点想和你去散步，不过先专注完吧','今天想听什么歌？做完再听吧','我帮你把杂念都赶到门外了','你不需要一次做完所有事','一件一件来，我陪你','休息不是浪费时间，是给下一轮充电','我刚刚给自己取了个新外号，等会儿告诉你','现在这一刻，只属于你和眼前这件事','你会做得比想象中更好','今天的番茄一定很甜','慢慢呼吸，慢慢开始','我看到你的努力了，真的','别和自己较劲，轻轻推自己一把就好','有事没做完？没关系，明天还能继续','要不要伸个懒腰再继续？','我在这儿帮你守着时间','专注的人会发光，你现在的光我看见了','今天也请多多指教啦','如果走神了，就回来找我报到','我想看你完成今天的小目标','这一刻很安静，我很喜欢','别把自己逼太紧，留一点余地','你已经准备好啦，就差开始','想玩的话，做完这一轮我陪你玩','今天也要做自己的好朋友','我把小星星放在你桌角了','别担心，我会提醒你的','无论快慢，你都在路上','今天的你，值得被好好对待'],
+ reminder:[
+  '眼睛回来啦，这一轮还没结束哦 👀','别刷手机啦，我盯着你呢！','深呼吸，把注意力放回眼前这件事','再坚持一小会儿，我陪你一起','说好的只做这一件事，不许偷偷溜走哦','分心也没关系，现在回来就好 💪','把手机翻过去吧，我帮你看着时间','计时环还在走，别让它白走呀','我在计时环里给你加油 📣','这一分钟也值得认真对待','要不要把下一步写下来，然后只做那一步？','慢慢来，但别停下来','你已经坐在这里了，很棒，继续～','抬头看一眼进度，再低头做眼前的事','如果卡住了，先做最简单的那一步','嘿，跑哪儿去啦？回来回来～','别摸鱼啦，我隔着屏幕都看见啦','专注一点，晚上就可以安心玩啦','现在偷的懒，等会儿要加倍补哦','我数到三，把注意力交出来：一、二、三','来，跟我做：吸气——呼气——继续','你答应过我的，这一轮要专心','别怕慢，就怕停呀','再撑一下下，完成就有奖励','我把零食先藏起来，做完再吃','你看，时间还在往前走呢','回来回来，我在这里等你','走神不可怕，发现走神就很棒，现在回来吧','这一小段只做一件事，好吗？','别让刚刚的努力白费呀','加油，我帮你把杂念都吹走了','现在不是刷消息的时候哦','把屏幕亮度调舒服一点，然后继续','要不先完成这一页，再休息？','你的注意力很珍贵，别随便送人','还差一点点，稳住','我在这儿陪你，你不孤单','别急，一步一步来','要不要把手机放到看不见的地方？','专注完这一轮，我陪你玩个痛快','现在回来还不晚，继续吧','刚刚分心了几分钟？没关系，从现在开始','别点开那个软件！我看到了哦','你认真的样子，比刷手机帅多了','把目光放回任务上，我给你比个心','再坚持，进度条在向你招手','别忘了你为什么开始','我替你挡一会儿干扰，你专心做事','这一轮是你的，别交给手机','回来啦？那我们继续～','时间不会等人，但我等你','别让计时器一个人孤单地走','深呼吸，我们重新对齐一下','要不要先喝口水，然后马上回来？','我知道很难，但你可以的','专注不是硬撑，是温柔地把心放回来','只看眼前这一步就好','你已经很棒了，再稳一点','别想太多，先做五分钟','我帮你数着时间，你只管做事','这一秒的选择，决定这一轮的样子','收收心，我们继续把这件事做完','别刷啦，再刷我就生气啦（假的）','回来，给你一颗小番茄 🍅','你的任务在等你，我也在等你','把心收回来，它值得被认真对待','现在做的每一分钟，都算数','别让刚刚的专注断掉呀','加把劲，马上就完成这一小段了','看见你分心，我就想敲敲屏幕','再认真一点点，就一点点','不着急，先把注意力放回来','我陪你把剩下的时间走完','来吧，我们再专注一小会儿','你做得很好，别在最后分心','有我在，别怕，继续','把耳机戴好，回到你的世界','现在，只做这一件事','我数到五，你就回来：五、四、三、二、一','别让未来的你失望呀','回来吧，我们一起把这一轮收个漂亮的尾','你值得一个完成的番茄','就这一小段，认真陪它走完','慢一点没关系，但要在路上','不要被消息牵着走，你做主','我在计时环里敲碗等你回来','把思绪放回眼前的句子/题目/任务上','你现在的坚持，会变成以后的底气','再专注一会儿，我保证会更好玩','别分心啦，你的进度在偷偷看你','要是累了，就眨眼休息，不要刷手机','我们只差一点点就完成这一轮啦','好，我相信你可以自己回来','刚刚那一下走神，就让它过去吧','现在，回到这里，回到这一刻','我陪你，把注意力慢慢收回来'],
+ last:['最后不到一分钟啦，冲刺！🔥','马上就好，稳住这一下！','再坚持几十秒，就完成啦 ⏳','最后一小段，别松劲呀','冲过终点线就休息！','我帮你数着呢，马上结束～','最后的坚持最帅了','稳住，我们快到啦！','再撑一下，胜利就在前面','最后一分钟，专心收个尾～'],
+ brk:['休息一下，喝口水吧 💧','伸个懒腰～','看看远处，眼睛会谢谢你','我陪你发会儿呆','休息不是偷懒，是为了下一轮更稳','起来走两步吧，肩膀会舒服很多','别坐着不动啦，转转眼珠','喝口水，吃点小零食也没关系','让眼睛离开屏幕二十秒吧','我陪你一起放空一会儿～','肩膀放松，下巴收一点','去窗边看看天空吧','走走也不错，血液循环会开心','休息就要好好休息，别又去刷工作消息','发会儿呆也是一门正经事','眼睛闭一会儿，我帮你数秒','要不要听听轻音乐？','下一轮想做什么，现在可以想一想','好好呼吸，感受一下空气','我在这儿陪你充电 🔋','起来伸个大大的懒腰！','捶捶肩，拍拍腿','喝点温水，润润嗓子','远眺一下，找找最远的那棵树','我们去散个步吧（原地踏步也行）','你已经完成一轮了，配得上休息','休息的时候，你是自由的','别急着下一轮，先让脑子放空','眨眨眼二十下，给眼睛做操','找个舒服的姿势靠一会儿吧'],
+ done:['太棒啦！击个掌 ✋','又完成一个，好厉害！','你专注的样子最好看','奖励自己休息一下吧～','这一颗番茄真香 🍅','完成！我在心里给你放了一朵烟花 🎉','稳扎稳打，今天又前进了一步','辛苦啦，起来走走','哇，你真的做到了！','每次完成都值得被认真庆祝','我为你骄傲，一点点也不夸张','又一个番茄入账，叮～','专注的人会发光，你刚才特别亮','太厉害了，击掌击掌！','好耶！这一轮拿下了','你可真稳呀，继续保持','完成的感觉是不是很棒？','我把小星星都撒向你 ✨','今天也离目标更近一步啦','这么认真，连我都想更努力了','休息去吧，你值得','这一轮辛苦啦，给自己一个大大的赞','做得漂亮，没有任何一分钟是白费的','我知道中间可能想放弃，但你没有','完成啦，要不要告诉未来的自己？','这就是坚持的样子','太好啦，我们一起完成了！','你认真起来，谁也拦不住','我给你鼓个掌，再转个圈','这一刻，先好好夸夸自己','完成！奖励自己一个深呼吸','又前进一步，我记下来啦','你的努力有被看见哦','棒极了，这一轮很漂亮','终于完成啦，真想抱抱你','看，没那么难吧！','一次一件事，你做到了','这一颗番茄格外甜','我给你打满分！','今天的你，值得被记住','完成咯，接下来想做什么？','不急不慢，刚刚好','这就是稳稳的力量','很好，我们把这一轮收下了','有你这样的搭子，我也很骄傲','耶！击掌、击掌、再击掌','完成的感觉像汽水冒泡一样开心','你付出了一小段生命，它变成了成果','记得休息，不要把成瘾当努力','好样的，下一轮也请多指教','太棒了，我就知道你可以'],
+ happy:['嘿嘿，好舒服～','再摸摸～','亲密度 +1 ✨','我一直都在哦','被你摸得暖乎乎的 💛','蹭蹭你～','开心得转圈圈','你真好','我好像更喜欢你了','今天也是被爱的一天','嘿嘿，别停呀','我心里开了一朵小花 🌼','你的手有魔法','我都要融化啦','好幸福呀～','谢谢你陪着我','摸摸头，烦恼都跑掉','我也给你充充电！','抱抱——（张开小手）','有你在我就不怕啦'],
+ pet:['嘿嘿，好舒服～','再摸摸～','你的手好暖呀','蹭蹭你 💛','被你摸得有点害羞啦','最喜欢你了！','别停呀，再摸一下～','我今天也乖乖的','偷偷告诉你，你的专注时长我都记着呢','摸摸头，烦恼飞走～','我蹭，我蹭，我再蹭','感觉自己要变成一团棉花糖了','你的摸头是全世界最好的奖励','我把今天的份也蹭够～','你看我像不像在咕噜咕噜？','被你摸一下，我能开心好久','轻轻的，对，就是这里～','再摸下去，我就要睡着啦','我好像被你治愈了','我把这份开心存进小罐子里','真希望时间停在这一下','你的手一放上来，我就觉得安心','嘿嘿，被发现了，我很喜欢你','今天也拜托你多多摸我啦','摸摸是双向的：你也放松一点吧','我听见你心里说「好乖」','这是专属于我们的暗号','被你摸头的时候，世界都安静了','我把头凑近一点，再近一点','别害羞，我就是很黏人呀','我开心得尾巴都停不下来','你的温柔我收到啦','谢谢你的摸摸，我很满足','再摸我一下，我就帮你加油','嗯……就是这个舒服的感觉','我决定了，今天也要好好陪你','因为你摸了我，我要更努力地卖萌','这就是被偏爱的感觉吗','我偷偷记下了，你摸了这么多次'],
+ petFull:['今天摸够啦，明天再来～','被摸 5 次已经晕乎乎的啦，明天继续 💛','再摸就要收费啦，嘿嘿（骗你的）','今天的摸摸额度用光啦，明天我还在这里等你','我已经幸福得冒泡了，明天再摸吧～'],
+ feedFull:['吃不下啦，肚子圆滚滚的～','留着明天再喂我吧，嘿嘿','今天的零食额度已经满啦','再吃就走不动路了，明天再来！'],
+ playFull:['玩累啦，让我歇一会儿～','今天玩够咯，我们专注一会儿吧','体力用完啦，明天再陪你跑！'],
+ groomFull:['毛发已经顺滑得发光啦～','今天梳够咯，再梳要秃了（假的）','已经干干净净、漂漂亮亮啦！'],
+ highfiveFull:['手都拍红啦，明天再击掌～','今天的击掌额度用完咯，心里已经收到了！'],
+ feed:['啊呜，最爱这个了！','谢谢你，我吃得饱饱的 💛','咔嚓咔嚓，真香～','这是我最喜欢的食物之一！','吃饱啦，现在力气满满','你喂的比什么都好吃','幸福就是现在这样～','嗝～稍微有点撑','唔姆唔姆，好好吃','我宣布这是今天最好吃的一口','吃完就能更有力气陪你专注啦','谢谢你记得我喜欢什么','我可以再闻一下吗？就一下','吃饱的感觉真好呀','嘿嘿，嘴角都忍不住翘起来','收到你的投喂啦，开心！','这是我今天的小确幸','啊——张嘴，再来一口（不是）','能量充满，随时可以出发','我把最后一点碎屑也舔干净啦'],
+ play:['接住啦！再来再来～','嘿嘿，你抛得真准','跑起来跑起来！','玩得超开心！再陪我一会儿','我跳得高不高？','球球滚到哪里去了呀','和你玩什么都好玩','我扑！哈哈，没扑到','再来一次！我还没玩够～','我好像有用不完的力气','和你一起玩，时间过得好快','看我的超级弹跳！','累了也要再玩一下下','嘿嘿，赢啦赢啦','这个玩具我宣布最喜欢了','我们再玩一小会儿好不好？','我把球藏在身后了，快找～','你追我呀～追不到～','转圈圈也好好玩','运动完心情都变好了','我接球的技术是不是进步了？','还想玩，不过可以休息一下','你笑起来的时候最好玩','这一回合我输啦，下回合再来','玩得满头大汗，好爽！'],
+ groom:['哇，好舒服，痒痒的～','梳完毛毛我是不是更漂亮了？','毛发顺顺的，风一吹可舒服了','谢谢你帮我打理，我好喜欢','啊，这里也梳一下～','感觉自己变得亮闪闪的','梳一梳，烦恼也顺了','我是不是香香的？','好安心呀，被照顾的感觉真好','我眯会儿眼睛，你慢慢梳','这下摸起来更软啦','嘿嘿，变成一只干净的小可爱','谢谢你这么细心～','我听见毛发「唰唰」的声音，好治愈','看，我的毛会发光！','梳完毛毛，要去给大家看一眼','我打个滚，还是好顺～','你手真巧，一点都不疼','这样舒服得想打呼噜','我决定了，今天是最精致的一天'],
+ highfive:['啪！击掌成功 ✋','耶！我们真有默契','接住我的击掌！','嘿嘿，手都拍热了','击掌！今天也要一起加油','这是我见过最有力量的击掌','啪——好响！','我们的默契值又涨啦','击掌为盟，一起把今天过好','接招！这是元气击掌','太棒啦，这一掌给你加满油','啪！把烦恼拍飞～','击掌之后，元气满满！','我们的手一样凉凉的，嘿嘿','这一掌祝你今天顺顺利利'],
+ talk:['今天有什么让你开心的小事吗？','如果不想说话，我就安静陪着你','你平时喜欢听什么歌呀？','我觉得专注的你很酷','好想去看一次海呀','别给自己太大压力，你已经做得很好了','今天的目标是什么？说出来会更有动力','我刚刚做了个梦，梦见我们在花园里晒太阳','你喜欢下雨天还是晴天？','喝口水、眨眨眼，然后继续吧','无论今天完成多少，你都很棒','我学了一句新的话：一次只做一件事','如果累了，就看看窗外吧','陪我聊会儿天，是不是放松了一点？','你笑起来一定很好看','我永远不会嫌你话多','明天的你，会感谢今天认真专注的你','想不想试试新的专注模式？','我发现一个秘密：开始五分钟之后就不难了','慢慢来，我们有的是时间','如果可以变成一种天气，你想变成什么？','你最近有没有什么小愿望？','有没有一首歌，一听就会心情变好？','你更喜欢早晨还是夜晚？','如果现在能瞬移到任何地方，你想去哪儿？','今天有没有发生什么糗事？说来听听','你会给自己打几分今天？','最近在读什么书或者看什么剧吗？','你最喜欢吃什么？不许说随便','如果养一只真的小动物，你会选什么？','你觉得十年后的自己在做什么？','有没有什么想学但一直没开始的事？','今天的自己，有没有比昨天更温柔一点？','你最近循环最多的是哪首歌？','如果有个长长的假期，你想怎么过？','你小时候最想成为什么？','有没有什么话，一直想对自己说？','今天天空好看吗？','你最喜欢自己身上的哪个优点？','如果给今天起个名字，会叫什么？','你相信努力一定会有回报吗？','你喜欢安静的房间还是有点背景声音？','有没有一件很小但让你很幸福的事？','你最近学会什么新东西了吗？','如果可以和过去的自己说一句话，你想说什么？','你觉得专注是什么颜色的？','你更喜欢一个人做事还是有人陪？','最近有什么让你觉得「活着真好」的瞬间？','如果现在有一杯饮料，你想喝什么？','你今天穿的颜色好好看（我猜的）','有没有什么想吐槽的事？我听着呢','你觉得自己是猫派还是狗派？','如果要给今天加一个表情，会是什么？','有没有一直想去还没去的地方？','你最近一次大笑是因为什么？','要不要说说你喜欢的季节？','你觉得什么样的下午最完美？','如果专注有奖励，你希望是什么？','你有没有什么奇怪但可爱的小习惯？','今天想被夸什么？我现编','如果给我们的友谊起个名字，叫什么好？','你喜欢什么样的房间布置？','最近有没有看到好看的云？','你觉得今天适合听什么歌？','如果现在放一个长假，第一件事做什么？','你会给自己的专注力打几分？','你最近有没有偷偷努力的事？','有没有什么想感谢的人？','你喜欢热闹还是安静的地方？','如果变成小动物一天，你想当什么？','今天有没有好好喝水？','你最喜欢哪个季节的风？','如果可以保存一种味道，你想保存什么？','你今天最想完成的一件事是什么？','你有没有什么收藏了很久的小宝贝？','如果现在可以许一个小愿，你会许什么？','你觉得最舒服的休息方式是什么？','有没有一句话一直鼓励着你？','你最近有没有发现什么宝藏歌曲？','你更喜欢靠窗还是靠墙的位置？','如果给今天的努力打分，你打多少？','有什么事情是你一想就会笑的？','你觉得一天中最美好的时刻是几点？','如果能把烦恼装进盒子，你想把它放在哪？','你最近是不是又忘记休息了？','你会怎么形容现在的天气？','如果给我起个外号，你想叫什么？','有没有什么想尝试的新爱好？','你觉得最好的陪伴是什么样子的？','今天有没有什么小小的胜利？','你最喜欢听什么声音入睡？','如果时间可以慢一点，你想停在哪个瞬间？','你有没有什么想对明天说的悄悄话？','你觉得自己最像哪种小动物？','如果现在去散步，你想走哪条路？','有没有一件东西，看到就会想起某个人？','你觉得「刚刚好」是什么状态？','今天有没有对自己说过谢谢？','你更喜欢计划好还是说走就走？','如果能拥有一种超能力，你想要什么？','有没有什么想做但有点害怕的事？','你最近一次感到骄傲是什么时候？','如果给今天画一幅画，会画什么？','你喜欢收到什么样的礼物？','有没有什么味道会让你想起家？','今天想不想试一次早睡？','你觉得自己最近最大的变化是什么？','如果现在可以暂停时间十分钟，你想做什么？','有没有什么想学的新技能？','你更喜欢手写还是打字？','你觉得什么样的清晨最幸福？','最近有没有什么让你期待的事？','如果专注是一种旅行，你想去哪里？','你今天的心情是什么颜色的？','有没有一句歌词你特别喜欢？','如果可以和任何一种动物聊天，你选谁？','你觉得什么样的朋友最珍贵？','今天有没有什么想放下的事？','你更喜欢晴天还是小雨天？','如果给自己的今天写个标题，会是什么？','你有没有什么一直舍不得删的照片？','你觉得长大是什么感觉？','如果现在送你一颗糖，你想吃什么味道？','你最喜欢家里的哪个角落？','有没有什么小事会让你瞬间开心？','你最近有没有好好吃饭？','如果现在可以给未来的你寄一封信，你会写什么？','你觉得最理想的工作日是什么样子？','有没有什么想推荐给我的东西？','你更喜欢早上完成事情还是晚上？','如果今天只完成一件事，你想完成什么？','你觉得自己身上最可爱的地方是什么？','有没有什么想去很久的店？','你觉得什么样的声音最治愈？','如果现在可以实现一个小愿望，你想许什么？','你最近有没有什么新的感悟？','如果让你设计一款饮料，会是什么味道？','你觉得怎样的周末才算没有白过？','有没有什么想对过去的自己说的话？','你觉得什么样的眼神最有力量？','今天有没有什么值得记录的小瞬间？','如果有一台时光机，你最想去哪一年？','你更喜欢什么样的灯光？','你觉得什么样的声音会让你安心？','有没有什么一直想做还没做的小事？','今天的你，想被怎样鼓励？','你觉得专注的时候时间过得快吗？','如果可以把一件事变简单，你选哪件？','你有没有什么奇怪的解压方式？','你觉得最舒服的天气是什么样的？','如果有一盏神灯，你的前三个愿望是什么？','今天有没有什么让你想偷笑的事？','你最近有没有想看的电影？','如果给自己的专注起个名字，叫什么？','你更喜欢什么样的咖啡或茶？','你觉得什么是恰到好处的努力？','有没有什么想送给别人的祝福？','如果现在能听到一种声音，你想听什么？','你今天想对自己说一句什么话？'],
+ levelup:['我们更亲密了一点！','升到新等级啦，好开心～','嘿嘿，我好像更喜欢你了','看出来了吗？我长大了一点点','等级提升！这都是你陪我的结果','我又变强啦，以后更会照顾你','耶，新的等级，新的我','亲密度上升，我心里暖乎乎的','我是不是越来越可爱了？','谢谢你的陪伴，我会继续长大','感觉我们之间又多了一点默契','升级成功，技能点全加在卖萌上','嘿嘿，我现在的称号更酷了','每一次互动都算数，谢谢你','我们还要一起走很久很久','新的等级，新的故事，继续吧','我好像能听懂你更多的心事了','你是我最好的成长见证人','升级啦，要不要摸摸我的新毛？','越来越喜欢和你待在一起了'],
+ evolve:['我进化到新形态啦！快看看我～','感觉全身充满了力量 ✨','谢谢你一直陪着我，我会变得更好看！','哇，我长大啦！','快看快看，我长出了新装饰！','这就是长大的感觉吗？好神奇','我好像变得更闪亮了','从今天起，我就是全新的我了','嘿嘿，有没有觉得我更厉害了？','这些变化都是因为你呀','我感觉自己可以陪你更久了','新形态，新气象，继续出发！','我是不是比以前更好看了？','哇，翅膀/皇冠/光环都出来了？好开心','我悄悄许愿要变得更好，真的实现了','别眨眼，这是我的成长纪念照','我以后会更认真地陪你的','谢谢你没有放弃我','这一刻想和你一起记住','我们又一起完成了一次蜕变'],
+ start:['开始啦！我们只做这一件事','我进入陪伴模式，加油！','手机放远一点，我陪你专心做事','冲呀！我会帮你守着时间','计时开始，我把杂念都赶走','好，进入状态，我陪着你','这一轮交给你，时间交给我','开始专注，我们晚点见（在完成后）','我会安静待着，有事就看我一眼','准备就绪，出发！','把注意力放在这里，剩下的交给我','又一轮新的开始，真好','我帮你把门关好，专心吧','开始啦，先深呼吸一口','我在这儿，你只管专心'],
+ pause:['暂停一下也没关系，记得回来哦','休息一会儿，我在这里等你','喝口水，活动一下再继续吧','歇一歇，调整好再出发','暂停键也是前进的一部分','我等你，不着急回来','先缓缓，别把自己逼太紧','好，停一下，让眼睛休息会儿','我帮你看着时间，你放松一下','暂停成功，记得我们的约定哦','休息一下不是失败，是补给','我在这儿，慢慢来','等你回来，我们接着走','停一会儿，深呼吸，很棒的','随时可以继续，我不走'],
+ back:['回来啦！我们继续把这一轮做完吧','刚才去哪儿啦？我一直在等你哦','收收心，接着专注吧 👀','欢迎回来，计时器还在等你','回来就好，我们继续～','我刚刚还在想你什么时候回来','别让这一轮等太久啦，继续吧','回来啦？喝口水，我们接着做','我帮你守着时间呢，现在继续吧','欢迎回到专注时间','回来得正好，还剩不少时间呢','收收心，把刚刚的放下，我们继续','我一直在，现在我们一起往下走','回来啦，我有点想你了','继续吧，把剩下的时间认真走完'],
+ skip:['没关系，调整好状态再出发','跳过也算一种选择，下一轮我们再来','不想做就不做，没什么大不了','我陪你重新准备，下次再开始','没关系，你随时可以重新开始','清空重来，也是一种勇气','先缓一缓，我陪着你','这一轮不算，我们还有下一轮','别自责，谁都有想跳过的时候','休息一下，等想做了再来','我永远支持你的决定','没什么的，把这次当成热身'],
+ breakDone:['休息结束，我满血回来啦！','准备好下一轮了吗？','休息得好吗？我们继续吧','充好电啦，一起加油','休息时间到，伸个懒腰再开始','我又充满活力啦！','刚刚休息得舒服吗？现在继续吧','回来啦，下一轮我们认真一点','休息完的感觉真好','准备好再次出发了吗？'],
+ night:['早点休息吧，明天我再陪你','夜深了，记得别熬太晚 🌙','今天已经很努力了，去睡吧','晚安，明天见','记得关灯，好好睡觉','熬夜不如早起，我认真的','去睡吧，我会在梦里等你','晚安啦，做个好梦']
+};
+/* 组合语料：让台词数量进一步爆炸 */
+const PET_SLOTS={
+ idleA:['今天也','慢慢来，','别着急，','深呼吸，','要不要','如果累了，','其实你','偶尔','其实今天','有空的时候','别忘了','就当是','你看','有时候','不管怎样，','现在的你','先别想太多，','如果不知道怎么办，','那就','不用每次都'],
+ idleB:['只做眼前这一小步就好','先喝口水吧','把肩膀放松一点','专注五分钟就很棒','伸个懒腰再继续','对自己温柔一点','看看窗外再回来','把要做的事写下来','你已经做得很好了','先完成最小的一件事','允许自己慢一点','先做好这一轮','把手机放远一点吧','给自己一点掌声','一步一步往前走','别忘记吃饭','想一想开心的事','眨眨眼睛休息一下','把心放回当下','你比想象中更有力量','今天也会顺利的','我在旁边陪着你呢','做完再好好奖励自己','别怕，开始就成功一半了'],
+ remA:['嘿，','听我说，','悄悄提醒你：','别刷手机啦，','眼睛回来啦，','深呼吸，','现在，','把注意力收回来，','分心也没关系，','抬头看一眼进度，','放下手机吧，','说好的，','我盯着你呢，','来，','再坚持一下，','回到这里，','收收心，','别忘了，','现在回来还来得及，','加油，'],
+ remB:['这一轮还没结束呢','现在回来就好','只做眼前这一小步','时间还在走呢','我陪你一起做完','把注意力放回任务上','再专注五分钟试试','别让努力白费呀','进度条在等你','这一分钟也很珍贵','你答应过自己的','慢慢来，但别停','我帮你守着时间','先完成手头这一页','接下来会更顺的','你可以的，我相信你','别让手机偷走注意力','我们快完成这一轮了','做完就能安心休息啦','把目光放回这里就好'],
+ talkA:['你有没有想过','如果可以','你觉得','最近有没有','要不要试试','你喜欢','今天想不想','如果能','有没有什么','你更偏向'],
+ talkB:['给自己的今天起个名字？','把烦恼装进一个盒子里？','聊聊最近的一件小事？','告诉我一个你的小秘密？','说说最近循环的歌？','分享一下此刻的心情？','找一个最舒服的姿势？','计划一次说走就走的散步？','给未来的自己写一句话？','夸夸今天的自己？','发现生活里的小确幸？','试一种新的专注方式？','给自己泡一杯热饮？','整理一下桌面再开始？','把大任务拆成两半？','告诉我你今天最想完成的事？','给此刻的天空拍张照？','找一首适合现在的歌？','说一句一直想听的话？','想一个五分钟就能完成的小目标？']
+};
+function petBuildPool(kind){
+ const D=PET_DLG;
+ const combos={};
+ const A=PET_SLOTS.idleA,B=PET_SLOTS.idleB,RA=PET_SLOTS.remA,RB=PET_SLOTS.remB,TA=PET_SLOTS.talkA,TB=PET_SLOTS.talkB;
+ combos.idle=(A||[]).reduce(function(acc,a){ B.forEach(function(b){ acc.push(a+'，'+b); }); return acc; },[]);
+ combos.reminder=(RA||[]).reduce(function(acc,a){ RB.forEach(function(b){ acc.push(a+b); }); return acc; },[]);
+ combos.talk=(TA||[]).reduce(function(acc,a){ TB.forEach(function(b){ acc.push(a+b); }); return acc; },[]);
+ if(kind==='greet'){ const hr=new Date().getHours(); const seg=hr<11?'morning':(hr<14?'noon':(hr<18?'afternoon':(hr<23?'evening':'night'))); return D.greet[seg].concat(D.greet.any); }
+ if(kind==='reminder') return (D.reminder||[]).concat(combos.reminder||[]);
+ if(kind==='idle'||kind==='talk') return (D[kind]||[]).concat(combos[kind]||[]);
+ return (D[kind]||[]);
+}
+let _petBags={};
+function _petShuffle(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
+function petLines(kind){
+ let pool=petBuildPool(kind); if(!pool.length) pool=PET_DLG.idle;
+ if(!_petBags[kind]||!_petBags[kind].length){
+   _petBags[kind]=_petShuffle(pool);
+   if(_petBags[kind].length>1&&_petBags[kind][_petBags[kind].length-1]===_petLastLine){ const t=_petBags[kind][0]; _petBags[kind][0]=_petBags[kind][_petBags[kind].length-1]; _petBags[kind][_petBags[kind].length-1]=t; }
+ }
+ const line=_petBags[kind].pop(); _petLastLine=line; return line;
+}
+/* ========== 伙伴聊天：话题 + 关键词规则 + 兜底大语库 ========== */
+const PET_CHAT_TOPICS=[
+ {id:'tired',label:'今天好累',reply:['辛苦啦，先靠一会儿吧，我陪你歇一歇 🫂','累了就承认累，不用硬撑，我在这儿呢','那今天剩下的时间就对自己宽松一点，好不好？','要不要先喝口水、伸个懒腰，再说别的？','你已经撑了这么久，真的很了不起','累的时候不用解释，我把肩膀借你靠','那我们把目标调小一点，只做五分钟就休息','先放空一下，我陪你一起发呆','听你这么说我有点心疼，抱抱你','那我们不聊任务了，聊点轻松的？','今晚早点休息吧，明天的你会更有力气','你负责休息，我负责守着你']},
+ {id:'praise',label:'夸夸我',reply:['你今天愿意坐下来专注，就已经超级棒了 ✨','你认真起来的样子真的会发光','我宣布你是今天最努力的人！','你有一种让人安心的温柔','你的坚持很酷，比任何成绩都酷','你可真厉害，连我都想给你鼓掌 👏','你对自己有要求，这本身就很珍贵','你能把生活一点点理清楚，特别了不起','今天的你，比昨天又好了那么一点点','你值得所有美好的夸奖，再夸一句：真棒！','你笑起来一定很好看，别皱眉头啦','我偷偷把你设成了最喜欢的搭子']},
+ {id:'lazy',label:'我想偷懒',reply:['想偷懒很正常呀，那就先休息五分钟再开始？','偷懒可以，但别让未来的自己太辛苦哦','那我们先做最小的一步，做完再决定要不要休息','要不我陪你一起，只专注五分钟试试看？','我理解，有时候就是不想动，抱抱你','先别自责，给自己一点缓冲时间','要不要把手机放远一点，我帮你看着时间？','我们可以把任务拆得很小很小，小到不怕开始','如果真的很累，就认真休息，休息不是偷懒','那就先喝口水，再回来找我，好吗？','偷偷告诉你，开始之后通常就没那么想逃了','你只是需要一点启动的力量，我分你一点 ⚡']},
+ {id:'future',label:'聊聊未来',reply:['我希望以后能一直住在你的计时环里，陪你把想做的事一点点做完','未来想和你去很多地方：花园、海边、还有很多安静的下午','我觉得未来的你，会感谢现在这个愿意努力的自己','等我们攒够很多番茄，就去换一套最漂亮的主题吧','以后我想变得更厉害，能一眼看出你什么时候需要鼓励','希望未来的你，还能偶尔想起今天和我聊过的这些话','我希望你以后的生活里，专注之余也有很多快乐','想和你一起完成很多很多个小目标，然后回头看','将来会怎样不知道，但我确定我会一直在','我希望未来的你，依然会温柔地对待自己','说不定未来的某一天你回头看，会笑着说：那时候真好','不管未来去哪里，别把这个会陪你专注的小伙伴忘了呀']},
+ {id:'cheer',label:'给我打打气',reply:['你已经来到起跑线了，冲鸭！💪','别怕难，你只需要迈出第一步，剩下的我陪你','我相信你，比你自己相信的还要多','今天也请带着点小骄傲往前走','你不需要完美，只需要开始','一起加油！我在计时环里为你摇旗呐喊','深呼吸，把注意力交给眼前这件事','再坚持一下下，你比想象中强','我在你身后，大胆去做吧','你不是一个人在努力，我一直在','每次想放弃的时候，就回头看看我已经陪了你多久','去吧，把这一轮拿下，回来我给你击掌 ✋']},
+ {id:'random',label:'随便聊聊',reply:['好呀，随便聊聊最放松了','那你想先聊今天，还是聊点天马行空的？','我在听呢，你说什么我都接着','我给你讲个笑话吧：有一颗番茄去上学，结果变成了番茄酱，因为太专注啦','你喜欢猫还是狗？别怕，我都不会吃醋','如果现在能瞬移，你想去哪里？','刚刚我的脑袋空空的，但想到你就觉得很开心','那你先说说，今天天气怎么样？','随便聊聊好啊，反正我也没什么正事','你知道我最喜欢什么颜色吗？是你认真时的颜色','那我们来玩个游戏：数数你能完成几个五分钟？','我准备好了，话题交给你！']}
+];
+const PET_CHAT_RULES=[
+ {k:['累','疲惫','困','没精神','撑不住'],r:['辛苦啦，先给自己一点喘息的时间吧','那就休息一下，别硬撑，我陪你','累了就靠一会儿，我在这里守着你','今天对自己温柔一点，好不好？','要不要先喝口热水，活动一下肩膀？','抱抱，你已经做得很好了']},
+ {k:['开心','高兴','快乐','好事','太棒','好爽'],r:['听起来真好！快跟我分享一下！','我也跟着开心起来了～','嘻嘻，你的好心情传给我啦','那今天一定是很好的一天','把这份开心存起来，以后还能取出来用','太棒了，为你转圈圈！🎉','那要不要顺便做件小事庆祝一下？']},
+ {k:['难过','伤心','想哭','委屈','失落','不开心'],r:['我在呢，想哭的话就哭出来吧','抱抱你，不用急着振作','谁让你不开心了？我陪着你','难过的事说出来会轻一点，我听着呢','不管发生什么，你都不是一个人','今天先别逼自己太紧，好吗？','我笨笨的，不太会安慰人，但我会一直陪着你','要不要跟我说说发生了什么？']},
+ {k:['作业','考试','学习','复习','背书','题','成绩'],r:['作业再难，也只是一题一题的事','先写最会的那一道，进入状态就顺了','背不下去就先读三遍，我陪你数','考试只是检验，不是对你的定义','把大任务拆小，一次只做一小块','遇到不会的题先标记，别让它卡住一整天','你学到的东西不会背叛你','今天的努力会在某一天悄悄回报你','我们定个二十五分钟，只解决一小部分']},
+ {k:['摸鱼','偷懒','刷手机','不想做','拖延','分心'],r:['嘿，被我抓到了吧～','想摸鱼可以，先完成五分钟再奖励自己','手机先放远一点，我帮你盯着它','我理解，开始总是有点难，我陪你','要不我先提醒你一下，你把手放回键盘？','偷懒不可怕，记得回来就行','我们一起只做一点点，好不好？','想刷手机的时候就来摸摸我，替代一下～']},
+ {k:['你好','嗨','哈喽','在吗'],r:['你好呀！今天也请多指教 🐾','在的在的，我一直都在','嗨～见到你真开心','哈喽！今天想从哪件小事开始？','你来啦，我刚刚还在想你','在呢，想聊点什么？']},
+ {k:['谢谢','感谢','辛苦','爱你','喜欢你'],r:['不用谢！能陪着你我就很开心','我也谢谢你呀 💛','嘿嘿，被夸得有点不好意思','我会一直陪着你的','爱你才是！','不辛苦，看到你好好的我就满足']},
+ {k:['晚安','睡觉','睡了','熬夜'],r:['晚安，做个好梦 🌙','快去睡吧，明天我再陪你','记得关灯，盖好被子','别熬夜太久，身体最重要','晚安啦，明天见！','睡前把烦恼放下，好吗？']},
+ {k:['吃','饿','饭','零食','奶茶','咖啡'],r:['记得按时吃饭，不许凑合','你最喜欢吃什么？我也想知道','喝点温水吧，对身体好','饿的时候就先吃点东西，专注也需要能量','奶茶可以，但记得少糖哦','我闻到了好吃的味道（假装闻得到）','想吃就吃，今天对自己好一点']},
+ {k:['音乐','歌','听什么','耳机'],r:['我推荐一首没有歌词的轻音乐，适合专注','你平时喜欢什么风格？','音乐响起的时候，世界会安静下来','要不要把这首歌分享给我（描述给我听也行）','下雨天配纯音乐最舒服了','听歌就好好听，别让它变成拖延的借口哦','你最近循环的那首歌，一定是你的心情吧']},
+ {k:['天气','下雨','晴天','热','冷'],r:['今天的天气怎么样？告诉我吧','下雨天最适合窝在室内专注了','天冷记得加衣服，天热记得多喝水','无论晴天雨天，我都在你这边','想象一下雨后草地的味道，很舒服吧','天气不好的时候，更要照顾好自己','如果太阳好的话，休息时去晒两分钟吧']},
+ {k:['无聊','没事','不知道'],r:['那就随便聊聊吧，我在听','无聊的时候可以试试只做五分钟','不知道的话，就从最简单的一件事开始','那我来起个话题：你最近最期待什么？','没关系，先发呆也可以，我陪着你','要不要数数今天已经完成了哪些小事？']},
+ {k:['夸','厉害','棒','好看','可爱'],r:['嘿嘿，真的吗？再夸两句我就飘起来啦','谢谢！你也很棒呀','我会害羞的，不过请继续 😳','被你这么一夸，我尾巴/翅膀都翘起来了','我厉害是因为有你陪着呀','你才是最厉害的！']},
+ {k:['加油','鼓励','打气','坚持'],r:['冲鸭！我在计时环里给你加油 📣','你只需要专注眼前这一小步，剩下交给我','我相信你，比你自己相信的还多','再坚持一会儿，你离完成很近啦','你一定可以的，我一直都在','去吧，完成了回来击掌 ✋']},
+ {k:['专注','开始','认真'],r:['那我们把手机放远一点，开始吧','只做一件事，我帮你看着时间','准备开始了吗？我进入陪伴模式','先做五分钟，五分钟之后我陪你休息','加油，我们一起把这一轮做完','我在旁边陪着你，你只管专心','冲呀，完成这一轮我们就庆祝']},
+ {k:['朋友','一个人','孤独'],r:['有我陪着你呀，虽然我只是一只小搭子','你不是一个人，我一直都在','朋友就是会一起坐着安静做事的人吧','孤独的时候就来跟我说说话','我会一直记得你的','我可能不太懂人类的事，但我会认真听','抱抱你，别怕','要不要去给朋友发个消息？']},
+ {k:['跑','运动','散步','足球','篮球'],r:['运动完出汗的感觉超棒！','记得热身，别受伤','有机会也带我一起去（想象中）','跑一圈回来，头脑会清醒很多','运动也是一种专注呀','你今天动起来了吗？']},
+ {k:['游戏','打游戏','玩'],r:['游戏可以玩，但要先把这一轮做完哦','赢了要告诉我！','打完这一局就回来，好不好？','我等着听你讲游戏里的故事','输了也没关系，下次再赢回来','别玩太久，眼睛也要休息']},
+ {k:['猫','狗','宠物','动物'],r:['我也想养一只真的小动物，不过有你就够啦','小猫会踩奶，小狗会摇尾巴，我都想学～','动物都通人性，你对它好它都知道','你最喜欢哪种小动物？','我们花园里也有蝴蝶和小鸟呀','如果是你，会给小动物起什么名字？']},
+ {k:['烦','生气','讨厌'],r:['先别急着讲道理，我陪你生气一会儿','烦的时候就深呼吸，或者跟我吐槽吧','讨厌的事情就放一放，别让它占满今天','抱抱你，真的辛苦了','我站你这边','要不要把烦心事写下来，然后合上本子？']}
+];
+function petChatReply(text){
+ const t=String(text||'');
+ const tp=PET_CHAT_TOPICS.find(function(x){ return x.label===t||x.id===t; });
+ if(tp) return _pickLine(tp.reply);
+ for(let i=0;i<PET_CHAT_RULES.length;i++){
+   const rule=PET_CHAT_RULES[i];
+   if(rule.k.some(function(k){ return k&&t.indexOf(k)>=0; })){ const arr=(rule.r||[]).concat(rule.r2||[]); return _pickLine(arr.length?arr:['我在听呢']); }
+ }
+ const fb=petBuildPool('talk');
+ return _pickLine(fb);
+}
+/* 聊天窗口 */
+let _petChatT=null;
+function petChatHistory(){ if(!Array.isArray(DB.petChat)) DB.petChat=[]; return DB.petChat; }
+function petChatRender(){
+ const log=$('#petChatLog'); if(!log) return;
+ const arr=petChatHistory();
+ log.innerHTML=arr.map(function(m){
+   return '<div class="pc-msg '+(m.who==='me'?'me':'them')+'"><div class="pc-av">'+(m.who==='pet'?'🐾':esc((S.nick||'我').slice(0,1)))+'</div><div class="pc-bubble">'+esc(m.text)+'</div></div>';
+ }).join('');
+ log.scrollTop=log.scrollHeight;
+}
+function petChatSend(text,quiet){
+ const inp=$('#petChatInput'); let t=String(text!=null?text:(inp?inp.value:'')).trim(); if(!t) return;
+ if(inp&&text==null) inp.value='';
+ const pet=PETS.find(x=>x.id===S.pet);
+ const arr=petChatHistory();
+ arr.push({who:'me',text:t,ts:Date.now()});
+ if(arr.length>80) arr.splice(0,arr.length-80);
+ if(pet&&pet.id!=='none'&&pet.e!=='·'){
+   const h=petHome();
+   if(h.acts.talk<8){ h.acts.talk++; petAddXp(1); }
+   save(); renderPetHome();
+ }
+ petChatRender();
+ const log=$('#petChatLog');
+ if(log){ const typing=document.createElement('div'); typing.className='pc-msg them pc-typing'; typing.id='pcTyping'; typing.innerHTML='<div class="pc-av">🐾</div><div class="pc-bubble"><i></i><i></i><i></i></div>'; log.appendChild(typing); log.scrollTop=log.scrollHeight; }
+ clearTimeout(_petChatT);
+ _petChatT=setTimeout(function(){
+   const reply=petChatReply(t);
+   const a=petChatHistory(); a.push({who:'pet',text:reply,ts:Date.now()}); if(a.length>80) a.splice(0,a.length-80);
+   save(); petChatRender();
+   try{ if(pet&&pet.id!=='none') petBurst('💬'); }catch(e){}
+ },420+Math.random()*280);
+}
+function openPetChat(){
+ const modal=$('#petChatModal'); if(!modal) return;
+ const pet=PETS.find(x=>x.id===S.pet);
+ if(!pet||pet.id==='none'||pet.e==='·'){ toast('去「市场 → 伙伴」挑一个搭子吧 🐾'); return; }
+ const arr=petChatHistory();
+ if(!arr.length){ arr.push({who:'pet',text:petLines('greet'),ts:Date.now()}); save(); }
+ const title=$('#petChatTitle'); if(title) title.textContent=(pet.n||'伙伴')+' 的悄悄话';
+ petChatRender();
+ const quick=$('#petChatQuick'); if(quick){ quick.innerHTML=PET_CHAT_TOPICS.map(function(x){ return '<button type="button" data-t="'+x.id+'">'+x.label+'</button>'; }).join(''); $$('#petChatQuick button').forEach(function(b){ b.onclick=function(){ const tp=PET_CHAT_TOPICS.find(function(x){ return x.id===b.dataset.t; }); if(tp) petChatSend(tp.label); }; }); }
+ modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+ setTimeout(function(){ const i=$('#petChatInput'); if(i&&window.innerWidth>800) i.focus(); },120);
+}
+function closePetChat(){ const m=$('#petChatModal'); if(m){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); } }
 function petStageIdx(xp){ xp=Math.max(0,+xp||0); for(let i=PET_STAGES.length-1;i>=0;i--){ if(xp>=PET_STAGES[i].min) return i; } return 0; }
 function petStageInfo(xp){ const i=petStageIdx(xp),sg=PET_STAGES[i],nx=PET_STAGES[i+1]||null; return {i:i,n:sg.n,icon:sg.icon,desc:sg.desc,min:sg.min,next:nx?nx.min:null,nextName:nx?nx.n:'',pct:nx?Math.max(0,Math.min(100,Math.round((xp-sg.min)/(nx.min-sg.min)*100))):100}; }
 let _petLastLine='';
 function _pickLine(a){ if(!a||!a.length) return ''; let t=a[Math.floor(Math.random()*a.length)]; if(a.length>1&&t===_petLastLine){ t=a[(a.indexOf(t)+1)%a.length]; } _petLastLine=t; return t; }
-function petLines(kind){
-  const hr=new Date().getHours();
-  const tod=hr<6?'night':(hr<11?'morning':(hr<14?'noon':(hr<18?'afternoon':(hr<23?'evening':'night'))));
-  const P={
-    greet:{
-      morning:['早上好呀，今天也从一个小番茄开始吧 ☀️','睡醒啦？我已经等你一会儿了～','新的一天，先来一件小事吧'],
-      noon:['中午好～吃饱了再一起专注吧','午安，想先眯一会儿还是继续加油？'],
-      afternoon:['下午好，犯困的话先喝口水～','又见面啦，今天状态怎么样？'],
-      evening:['晚上好，今天辛苦啦 🌙','夜猫子模式启动？我陪你安静一会儿'],
-      night:['这么晚还没睡呀，我轻轻陪着你 🌙','夜深了，做完这一轮就去休息吧'],
-      any:['我在这儿呢，今天也一起加油吧 🐾','伸个懒腰，然后开始吧！','看见你回来我就开心～']
-    },
-    idle:['今天也一起加油吧～','点我一下，我会更开心','准备好了吗？我在等你','慢慢来，不着急','专注一点点，也是在前进','发什么呆呢？在想什么呀','我刚刚数了数计时环上的光，好漂亮','要不要先定一个很小的目标？','喝口水吧，别忙到忘了自己','你认真做事的时候特别帅/美','我一直都在这里，不会走的','想聊天的话，点「聊天」呀！','今天有什么想完成的事吗？','没事，发会儿呆也是休息'],
-    focus:['我在旁边陪着你哦','别看我，看你的事～','这一小段，只做一件事','我帮你看着时间','嘘——进入专注啦','把这一页看完，我们再说别的','我安静陪着你，你也安心做事'],
-    reminder:['眼睛回来啦，这一轮还没结束哦 👀','别刷手机啦，我盯着你呢！','深呼吸，把注意力放回眼前这件事','再坚持一小会儿，我陪你一起','说好的只做这一件事，不许偷偷溜走哦','分心也没关系，现在回来就好 💪','把手机翻过去吧，我帮你看着时间','计时环还在走，别让它白走呀','我在计时环里给你加油 📣','这一分钟也值得认真对待','要不要把下一步写下来，然后只做那一步？','慢慢来，但别停下来','你已经坐在这里了，很棒，继续～','抬头看一眼进度，再低头做眼前的事','如果卡住了，先做最简单的那一步'],
-    last:['最后不到一分钟啦，冲刺！🔥','马上就好，稳住这一下！','再坚持几十秒，就完成啦 ⏳'],
-    brk:['休息一下，喝口水吧 💧','伸个懒腰～','看看远处，眼睛会谢谢你','我陪你发会儿呆','休息不是偷懒，是为了下一轮更稳','起来走两步吧，肩膀会舒服很多'],
-    done:['太棒啦！击个掌 ✋','又完成一个，好厉害！','你专注的样子最好看','奖励自己休息一下吧～','这一颗番茄真香 🍅','完成！我在心里给你放了一朵烟花 🎉','稳扎稳打，今天又前进了一步','辛苦啦，记得到处走走'],
-    happy:['嘿嘿，好舒服～','再摸摸～','亲密度 +1 ✨','我一直都在哦','被你摸得暖乎乎的 💛'],
-    pet:['嘿嘿，好舒服～','再摸摸～','你的手好暖呀','蹭蹭你 💛','被你摸得有点害羞啦','最喜欢你了！','别停呀，再摸一下～','我今天也乖乖的','偷偷告诉你，你的专注时长我都记着呢'],
-    petFull:['今天摸够啦，明天再来～','被摸 5 次已经晕乎乎的啦，明天继续 💛','再摸就要收费啦，嘿嘿（骗你的）'],
-    feedFull:['吃不下啦，肚子圆滚滚的～','留着明天再喂我吧，嘿嘿'],
-    playFull:['玩累啦，让我歇一会儿～','今天玩够咯，我们专注一会儿吧'],
-    feed:['啊呜，最爱这个了！','谢谢你，我吃得饱饱的 💛','咔嚓咔嚓，真香～','这是我最喜欢的食物之一！','吃饱啦，现在力气满满','你喂的比什么都好吃','幸福就是现在这样～','嗝～稍微有点撑'],
-    play:['接住啦！再来再来～','嘿嘿，你抛得真准','跑起来跑起来！','玩得超开心！再陪我一会儿','我跳得高不高？','球球滚到哪里去了呀','和你玩什么都好玩'],
-    talk:['今天有什么让你开心的小事吗？','如果不想说话，我就安静陪着你','你平时喜欢听什么歌呀？','我觉得专注的你很酷','好想去看一次海呀','别给自己太大压力，你已经做得很好了','今天的目标是什么？说出来会更有动力','我刚刚做了个梦，梦见我们在花园里晒太阳','你喜欢下雨天还是晴天？','喝口水、眨眨眼，然后继续吧','无论今天完成多少，你都很棒','我学了一句新的话：一次只做一件事','如果累了，就看看窗外吧','陪我聊会儿天，是不是放松了一点？','你笑起来一定很好看','我永远不会嫌你话多','明天的你，会感谢今天认真专注的你','想不想试试新的专注模式？','我发现一个秘密：开始五分钟之后就不难了','慢慢来，我们有的是时间'],
-    levelup:['我们更亲密了一点！','升到新等级啦，好开心～','嘿嘿，我好像更喜欢你了','看出来了吗？我长大了一点点'],
-    evolve:['我进化到新形态啦！快看看我～','感觉全身充满了力量 ✨','谢谢你一直陪着我，我会变得更好看！','哇，我长大啦！'],
-    start:['开始啦！我们只做这一件事','我进入陪伴模式，加油！','手机放远一点，我陪你专心做事','冲呀！我会帮你守着时间'],
-    pause:['暂停一下也没关系，记得回来哦','休息一会儿，我在这里等你','喝口水，活动一下再继续吧'],
-    back:['回来啦！我们继续把这一轮做完吧','刚才去哪儿啦？我一直在等你哦','收收心，接着专注吧 👀'],
-    skip:['没关系，调整好状态再出发','跳过也算一种选择，下一轮我们再来'],
-    breakDone:['休息结束，我满血回来啦！','准备好下一轮了吗？'],
-    night:['早点休息吧，明天我再陪你','夜深了，记得别熬太晚 🌙'],
-    morning:['早上好！今天也要元气满满']
-  };
-  if(kind==='greet'||kind==='idle'||kind==='talk'){ if(kind==='greet'){ const arr=(P.greet[tod]||[]).concat(P.greet.any); return _pickLine(arr); } return _pickLine(P[kind]||P.idle); }
-  return _pickLine(P[kind]||P.idle);
-}
 let _petReactT=null, _petBubbleT=null, _petEvolveT=null;
 function petHome(){
   if(!DB.petHome) DB.petHome={xp:0,day:'',pets:0};
   const h=DB.petHome, today=dkey(new Date());
-  if(!h.acts||h.acts.d!==today) h.acts={d:today,tap:0,feed:0,play:0,talk:0};
+  if(!h.acts||h.acts.d!==today) h.acts={d:today,tap:0,feed:0,play:0,talk:0,groom:0,highfive:0}; else ['tap','feed','play','talk','groom','highfive'].forEach(function(k){ if(h.acts[k]==null) h.acts[k]=0; });
   if(h.day!==today){ h.day=today; h.pets=0; }
   return h;
 }
@@ -2748,14 +2925,14 @@ function petBurst(ch){
 function petReact(kind,lineKind){
   const el=$('#pet');
   if(el&&el.style.display!=='none'){
-    el.classList.remove('tap','happy','wiggle','spin','eat','play','evolve','nod');
+    el.classList.remove('tap','happy','wiggle','spin','eat','play','evolve','nod','groom','highfive');
     void el.offsetWidth;
-    const cls=(kind==='tap')?(Math.random()<.5?'tap':'wiggle'):(kind==='celebrate'?'happy':(kind==='wiggle'?'wiggle':(kind==='talk'?'nod':kind||'tap')));
+    const cls=(kind==='tap')?(Math.random()<.5?'tap':'wiggle'):(kind==='celebrate'?'happy':(kind==='wiggle'?'wiggle':(kind==='talk'?'nod':(kind==='groom'?'groom':(kind==='highfive'?'highfive':kind||'tap')))));
     el.classList.add(cls);
-    clearTimeout(_petReactT); _petReactT=setTimeout(function(){ el.classList.remove('tap','happy','wiggle','spin','eat','play','evolve','nod'); },1100);
+    clearTimeout(_petReactT); _petReactT=setTimeout(function(){ el.classList.remove('tap','happy','wiggle','spin','eat','play','evolve','nod','groom','highfive'); },1100);
   }
   if(lineKind!==false){
-    const map={tap:'pet',celebrate:'done',happy:'happy',feed:'feed',play:'play',talk:'talk',nod:'talk'};
+    const map={tap:'pet',celebrate:'done',happy:'happy',feed:'feed',play:'play',talk:'talk',nod:'talk',groom:'groom',highfive:'highfive'};
     showPetBubble(petLines(lineKind||map[kind]||'happy'),kind==='talk'?4200:3200);
   }
   const hs=$('#petHomeStage'); if(hs&&kind){ hs.classList.remove('stage-react'); void hs.offsetWidth; hs.classList.add('stage-react'); setTimeout(function(){ hs.classList.remove('stage-react'); },900); }
@@ -2782,7 +2959,7 @@ function petAddXp(n){
 function petAct(kind){
   const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·'){ toast('去「市场 → 伙伴」挑一个搭子吧 🐾'); return; }
   const h=petHome(), a=h.acts;
-  const caps={tap:5,feed:3,play:2,talk:8}, xps={tap:2,feed:5,play:6,talk:1};
+  const caps={tap:5,feed:3,play:2,talk:8,groom:2,highfive:3}, xps={tap:2,feed:5,play:6,talk:1,groom:3,highfive:2};
   const fav=PET_FAV[pet.id]||'小零食';
   if(kind==='talk'){
     const line=petLines('talk'); petBurst('💬'); petReact('nod',false); showPetBubble(line,4600);
@@ -2790,14 +2967,18 @@ function petAct(kind){
     return;
   }
   if(a[kind]>=caps[kind]){
-    const msg=(kind==='tap'?petLines('petFull'):(kind==='feed'?petLines('feedFull'):petLines('playFull')));
-    petReact(kind==='feed'?'eat':(kind==='play'?'play':'happy'),false); showPetBubble(msg,3200); renderPetHome(); return;
+    const fk={tap:'petFull',feed:'feedFull',play:'playFull',groom:'groomFull',highfive:'highfiveFull'}[kind]||'petFull';
+    const msg=petLines(fk);
+    petReact(kind==='feed'?'eat':(kind==='play'?'play':(kind==='groom'?'groom':(kind==='highfive'?'highfive':'happy'))),false); showPetBubble(msg,3200); renderPetHome(); return;
   }
   a[kind]++;
   const r=petAddXp(xps[kind]);
-  if(kind==='feed'){ petBurst('🍖'); petReact('eat',false); if(!(r&&r.newSt>r.oldSt)) showPetBubble(petLines('feed'),3600); }
-  else if(kind==='play'){ petBurst(Math.random()<.5?'🎾':'✨'); petReact('play',false); if(!(r&&r.newSt>r.oldSt)) showPetBubble(petLines('play'),3600); }
-  else { petBurst('💛'); petReact(Math.random()<.5?'tap':'wiggle',false); if(!(r&&r.newSt>r.oldSt)) showPetBubble(petLines('pet'),3200); }
+  const ev=(r&&r.newSt>r.oldSt);
+  if(kind==='feed'){ petBurst(PET_FOOD_EMOJI[pet.id]||'🍖'); petReact('eat',false); if(!ev) showPetBubble(petLines('feed'),3600); }
+  else if(kind==='play'){ const toys=['🎾','🪀','🧶','🫧','🎈','⭐']; petBurst(toys[Math.floor(Math.random()*toys.length)]); petReact('play',false); if(!ev) showPetBubble(petLines('play'),3600); }
+  else if(kind==='groom'){ petBurst(Math.random()<.5?'🫧':'✨'); petReact('groom',false); if(!ev) showPetBubble(petLines('groom'),3600); }
+  else if(kind==='highfive'){ petBurst(Math.random()<.5?'✋':'🙌'); petReact('highfive',false); if(!ev) showPetBubble(petLines('highfive'),3400); }
+  else { petBurst('💛'); petReact(Math.random()<.5?'tap':'wiggle',false); if(!ev) showPetBubble(petLines('pet'),3200); }
   save(); renderPetHome();
 }
 function petTap(){ petAct('tap'); }
@@ -2873,12 +3054,14 @@ function renderPetHome(){
   if(tr) tr.innerHTML=PET_STAGES.map(function(x,i){ return '<span class="pst '+(i<stg?'done':(i===stg?'now':''))+'" title="'+x.n+'"><i>'+(i<=stg?x.icon:'·')+'</i><b>'+x.n+'</b></span>'; }).join('');
   if($('#petHomeMood')) $('#petHomeMood').textContent=(st&&st.running?'它正认真陪着你专注：《'+(DB.now.name||'未命名')+'》':sg.desc+' · '+petLines('idle'));
   const a=h.acts||{tap:0,feed:0,play:0,talk:0};
-  if($('#petActionsHint')) $('#petActionsHint').textContent='今日互动：摸摸 '+a.tap+'/5 · 喂食 '+a.feed+'/3 · 玩耍 '+a.play+'/2 · 聊天 '+a.talk+'/8 · 专注时它会悄悄提醒你';
+  if($('#petActionsHint')) $('#petActionsHint').textContent='今日互动：摸摸 '+a.tap+'/5 · 喂食 '+a.feed+'/3 · 玩耍 '+a.play+'/2 · 梳毛 '+(a.groom||0)+'/2 · 击掌 '+(a.highfive||0)+'/3 · 聊天 '+a.talk+'/8 · 专注时它会悄悄提醒你';
   const bind=function(id,fn){ const e=$('#'+id); if(e) e.onclick=fn; };
   bind('petHomePet',function(){ petAct('tap'); });
   bind('petHomeFeed',function(){ petAct('feed'); });
   bind('petHomePlay',function(){ petAct('play'); });
-  bind('petHomeTalk',function(){ petAct('talk'); });
+  bind('petHomeGroom',function(){ petAct('groom'); });
+  bind('petHomeHighfive',function(){ petAct('highfive'); });
+  bind('petHomeTalk',function(){ openPetChat(); });
   bind('petHomeShop',function(){ S._shopPet=1; goView('shop'); renderShop('pet'); });
 }
 
@@ -4118,7 +4301,13 @@ function applyAppearance(){
   applyCustomPalette(); applyModeColor();
   $('#themeBtn').innerHTML=isDarkTheme()?SUN:MOON;
   if(typeof renderPet==='function') renderPet();
-  $('#avatar').textContent=S.avatar||'🍅';
+  const avEl=$('#avatar');
+  if(avEl){
+    if(S.avatarImg){ avEl.innerHTML='<img src="'+S.avatarImg+'" alt="自定义头像"><span class="av-ring"></span>'; avEl.classList.add('has-img'); }
+    else { avEl.textContent=S.avatar||'🍅'; avEl.classList.remove('has-img'); }
+  }
+  if($('#avatarClearBtn')) $('#avatarClearBtn').style.display=S.avatarImg?'':'none';
+  if($('#avatarCustomPreview')) $('#avatarCustomPreview').innerHTML=S.avatarImg?'<img src="'+S.avatarImg+'" alt="">':'<span>'+(S.avatar||'🍅')+'</span>';
   $('#nickText').textContent=S.nick||'专注的人';
   $('#bioText').textContent=S.bio||'今天也要好好专注呀';
   const meta=document.querySelector('meta[name=theme-color]');
@@ -4127,7 +4316,7 @@ function applyAppearance(){
     meta.setAttribute('content',bgv||(isDarkTheme()?'#15141c':'#f7f4ef'));
   }
   applySystemBars(isDarkTheme());
-  $$('#avatarPick button').forEach(b=>b.classList.toggle('on',b.dataset.e===(S.avatar||'🍅')));
+  $$('#avatarPick button').forEach(b=>b.classList.toggle('on',!S.avatarImg&&b.dataset.e===(S.avatar||'🍅')));
   $('#customLock').textContent=own('feat:custom')?'已解锁':'需解锁';
   if(typeof renderSub==='function') renderSub();
 }
@@ -4685,8 +4874,10 @@ function renderMe(){
   $('#lvlBar').style.width=L.pct+'%';
   $('#lvlPc').textContent=L.cur+' / '+L.need+' 分';
   $('#nickInput').value=S.nick||''; $('#bioInput').value=S.bio||'';
-  $('#avatarPick').innerHTML=AVATARS.map(e=>'<button data-e="'+e+'" class="'+(e===(S.avatar||'🍅')?'on':'')+'">'+e+'</button>').join('');
-  $$('#avatarPick button').forEach(b=>b.onclick=function(){ S.avatar=b.dataset.e; save(); applyAppearance(); renderMe(); });
+  $('#avatarPick').innerHTML=AVATARS.map(e=>'<button data-e="'+e+'" class="'+(!S.avatarImg&&e===(S.avatar||'🍅')?'on':'')+'">'+e+'</button>').join('');
+  $$('#avatarPick button').forEach(b=>b.onclick=function(){ S.avatar=b.dataset.e; S.avatarImg=''; S.profileAt=Date.now(); save(); applyAppearance(); renderMe(); toast('头像已换成 '+b.dataset.e); });
+  if($('#avatarClearBtn')) $('#avatarClearBtn').style.display=S.avatarImg?'':'none';
+  if($('#avatarCustomPreview')) $('#avatarCustomPreview').innerHTML=S.avatarImg?'<img src="'+S.avatarImg+'" alt="">':'<span>'+(S.avatar||'🍅')+'</span>';
   renderAch(); renderModeLib(); renderTagLib(); syncRanges(); syncSwitches(); syncChime(); syncBreak(); syncCustom();
   if(typeof renderSub==='function') renderSub();
   if(typeof renderPetHome==='function') renderPetHome();
@@ -5236,7 +5427,7 @@ function ensureV230Dom(){
   // 伙伴小屋 + 订阅套餐（我的页）
   const me=$('#v-me'), quick=me&&me.querySelector('.me-quick');
   const oldPh=$('#petHomeCard');
-  if(oldPh&&!$('#petHomeTalk')) oldPh.remove();
+  if(oldPh&&(!$('#petHomeTalk')||!$('#petHomeGroom'))) oldPh.remove();
   if(me&&quick&&!$('#petHomeCard')){
     const ph=document.createElement('div'); ph.className='card pet-home'; ph.id='petHomeCard';
     ph.innerHTML='<div class="sec-head"><h2>🐾 伙伴小屋</h2><button class="me-mini" id="petHomeShop">换伙伴</button></div>'+
@@ -5246,7 +5437,7 @@ function ensureV230Dom(){
       '<div class="pet-stage-track" id="petStageTrack"></div>'+
       '<div class="pet-home-mood" id="petHomeMood"></div></div></div>'+
       '<div class="pet-home-say" id="petHomeSay"></div>'+
-      '<div class="pet-actions"><button class="ghost sm" id="petHomePet" type="button">👋 摸摸</button><button class="ghost sm" id="petHomeFeed" type="button">🍖 喂食</button><button class="ghost sm" id="petHomePlay" type="button">🎾 玩耍</button><button class="ghost sm" id="petHomeTalk" type="button">💬 聊天</button></div>'+
+      '<div class="pet-actions"><button class="ghost sm" id="petHomePet" type="button">👋 摸摸</button><button class="ghost sm" id="petHomeFeed" type="button">🍖 喂食</button><button class="ghost sm" id="petHomePlay" type="button">🎾 玩耍</button><button class="ghost sm" id="petHomeGroom" type="button">🪮 梳毛</button><button class="ghost sm" id="petHomeHighfive" type="button">✋ 击掌</button><button class="ghost sm primary" id="petHomeTalk" type="button">💬 聊天</button></div>'+
       '<div class="pet-actions-hint" id="petActionsHint"></div>';
     quick.parentNode.insertBefore(ph, quick.nextSibling);
     ph.querySelector('#petHomeShop').onclick=function(){ goView('shop'); try{ renderShop('pet'); }catch(e){} };
@@ -5306,9 +5497,85 @@ function ensureV230Dom(){
   },1500); }
 }
 
+
+function ensureV232Dom(){
+  // —— 自定义头像控件（注入到「我的 → 编辑资料 → 头像」）——
+  const avWrap=document.querySelector('#pfEditBox .pf-avatars, .pf-avatars');
+  if(avWrap&&!$('#avatarCustomBox')){
+    const box=document.createElement('div'); box.className='avatar-custom-box'; box.id='avatarCustomBox';
+    box.innerHTML='<div class="avatar-custom-row"><div class="avatar-custom-preview" id="avatarCustomPreview"><span>🍅</span></div>'+
+      '<div class="avatar-custom-btns"><button type="button" class="ghost sm" id="avatarUploadBtn">📷 上传自定义头像</button>'+
+      '<button type="button" class="ghost sm" id="avatarClearBtn" style="display:none">↩ 恢复 emoji 头像</button></div></div>'+
+      '<div class="tiny muted avatar-hint">支持 JPG / PNG / WebP，自动裁成方形并压缩；头像、昵称、伙伴亲密度和已购内容都会随坚果云同步。</div>'+
+      '<input type="file" id="avatarFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">';
+    const picker=$('#avatarPick'); if(picker&&picker.parentNode) picker.parentNode.insertBefore(box, picker); else avWrap.appendChild(box);
+  }
+  const fileIn=$('#avatarFileInput');
+  if($('#avatarUploadBtn')&&fileIn){
+    $('#avatarUploadBtn').onclick=function(){ fileIn.value=''; fileIn.click(); };
+    fileIn.onchange=function(){
+      const f=fileIn.files&&fileIn.files[0]; if(!f) return;
+      if(!/^image\//.test(f.type||'')){ toast('请选择图片文件哦'); return; }
+      if(f.size>12*1024*1024){ toast('图片有点大，请选 12MB 以内的图片'); return; }
+      const fr=new FileReader();
+      fr.onload=function(){
+        const img=new Image();
+        img.onload=function(){
+          try{
+            const SZ=256, cv=document.createElement('canvas'); cv.width=SZ; cv.height=SZ;
+            const ctx=cv.getContext('2d');
+            ctx.fillStyle='#fffaf3'; ctx.fillRect(0,0,SZ,SZ);
+            const side=Math.min(img.width,img.height); const sx=(img.width-side)/2, sy=(img.height-side)/2;
+            ctx.drawImage(img,sx,sy,side,side,0,0,SZ,SZ);
+            let url=cv.toDataURL('image/jpeg',.86);
+            if(url.length>360000){ url=cv.toDataURL('image/jpeg',.72); }
+            if(!url||url.length>900000){ toast('图片处理失败，请换一张试试'); return; }
+            S.avatarImg=url; S.profileAt=Date.now(); save(); applyAppearance(); renderMe();
+            toast('自定义头像已更新 ✨ 会随云同步一起保存');
+          }catch(err){ toast('图片处理失败，请换一张试试'); }
+        };
+        img.onerror=function(){ toast('这张图片读不出来，换一张试试'); };
+        img.src=fr.result;
+      };
+      fr.onerror=function(){ toast('读取图片失败，请重试'); };
+      fr.readAsDataURL(f);
+    };
+  }
+  if($('#avatarClearBtn')){
+    $('#avatarClearBtn').onclick=function(){ S.avatarImg=''; S.profileAt=Date.now(); save(); applyAppearance(); renderMe(); toast('已恢复 emoji 头像'); };
+  }
+  // —— 伙伴聊天窗口 ——
+  if(!$('#petChatModal')){
+    const modal=document.createElement('div'); modal.id='petChatModal'; modal.className='pet-chat-modal'; modal.setAttribute('aria-hidden','true');
+    modal.innerHTML='<div class="pc-backdrop" id="petChatBackdrop"></div>'+
+      '<div class="pc-panel" role="dialog" aria-modal="true" aria-label="伙伴聊天">'+
+        '<div class="pc-head"><div class="pc-head-title"><span class="pc-head-ic">💬</span><div><div class="pc-title" id="petChatTitle">伙伴的悄悄话</div><div class="pc-sub">它会记住你，也会一直回你</div></div></div><button type="button" class="pc-close" id="petChatClose" aria-label="关闭">✕</button></div>'+
+        '<div class="pc-log" id="petChatLog"></div>'+
+        '<div class="pc-quick" id="petChatQuick"></div>'+
+        '<div class="pc-input-row"><input id="petChatInput" type="text" maxlength="120" placeholder="和它说点什么…" autocomplete="off"><button type="button" class="btn-main pc-send" id="petChatSend">发送</button></div>'+
+      '</div>';
+    document.body.appendChild(modal);
+  }
+  const cm=$('#petChatModal');
+  if(cm&&!cm._bound){
+    cm._bound=true;
+    const bd=$('#petChatBackdrop'), cl=$('#petChatClose'), snd=$('#petChatSend'), inp=$('#petChatInput');
+    if(bd) bd.onclick=closePetChat; if(cl) cl.onclick=closePetChat;
+    if(snd) snd.onclick=function(){ petChatSend(); };
+    if(inp) inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); petChatSend(); } };
+    if(!window._petChatEsc){ window._petChatEsc=true; document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ const m=$('#petChatModal'); if(m&&m.classList.contains('open')) closePetChat(); } }); }
+  }
+  // —— 同步说明文案补齐 ——
+  const cn=document.querySelector('#meCloud .cloud-note');
+  if(cn&&cn.textContent.indexOf('头像')<0){ cn.textContent=cn.textContent.replace(/。?$/,'')+' 昵称、自定义头像、伙伴亲密度、等级成长与所有已购/已解锁内容都会一起合并同步。'; }
+  if(typeof applyAppearance==='function'){ try{ applyAppearance(); }catch(e){} }
+}
+
 ensureV22Dom();
 
 ensureV230Dom();
+
+ensureV232Dom();
 
 const PRESETS={classic:[25,5,15,4],deep:[50,10,20,2],sprint:[15,3,10,4],pomodoro2:[35,8,20,3]};
 
@@ -5391,8 +5658,8 @@ $('#dailyGift').onclick=function(){
   DB.lastGift=k; save(); give(own('perk:giftx')?5:2,'每日登录奖励'); celebrate();
   this.textContent='✅ 今日已领取';
 };
-$('#nickInput').addEventListener('change',function(e){ S.nick=e.target.value.trim(); save(); applyAppearance(); });
-$('#bioInput').addEventListener('change',function(e){ S.bio=e.target.value.trim(); save(); applyAppearance(); });
+$('#nickInput').addEventListener('change',function(e){ S.nick=e.target.value.trim(); S.profileAt=Date.now(); save(); applyAppearance(); });
+$('#bioInput').addEventListener('change',function(e){ S.bio=e.target.value.trim(); S.profileAt=Date.now(); save(); applyAppearance(); });
 RANGES.forEach(function(r){
   $('#'+r[0]).addEventListener('input',function(e){
     S[r[2]]=+e.target.value; save(); $('#'+r[1]).textContent=S[r[2]]+r[3];
@@ -6948,8 +7215,8 @@ const UserSync=(function(){
     if(b) b.textContent=(busy&&!tone)?'同步中…':(S.syncUser?(tone==='err'?'连接异常':'已同步'):'未连接');
   }
   function payload(){
-    return JSON.stringify({app:'pomoultra',schema:1,deviceId:DB.deviceId,updatedAt:Date.now(),
-      settings:S,db:DB},null,0);
+    return JSON.stringify({app:'pomoultra',schema:2,deviceId:DB.deviceId,updatedAt:DB.updatedAt||Date.now(),syncedAt:Date.now(),
+      settings:DB.settings,db:DB},null,0);
   }
 
   async function test(){
@@ -7005,12 +7272,29 @@ const UserSync=(function(){
     if(r.status!==200) throw new Error('HTTP '+r.status);
     return JSON.parse(r.text);
   }
-  /* 合并：会话按 id 去重；任务/标签/模式按 id 取新；货币取大；解锁项取并集 */
+  function subRank(sub){
+    if(!sub||!sub.plan) return {tier:0,exp:0};
+    const idx={lite:1,pro:2,ultra:3}[sub.plan]||0;
+    const exp=sub.plan==='ultra'?Infinity:(+sub.expire||0);
+    if(idx>0&&idx<3&&exp&&exp<Date.now()) return {tier:0,exp:0};
+    return {tier:idx,exp:exp};
+  }
+  function mergeSub(l,r){
+    const a=subRank(l), b=subRank(r);
+    if(!r||!r.plan) return l;
+    if(b.tier>a.tier) return JSON.parse(JSON.stringify(r));
+    if(b.tier<a.tier) return l;
+    if(b.exp>a.exp) return JSON.parse(JSON.stringify(r));
+    return l;
+  }
+  /* 合并：会话按 id 并集；任务/标签/模式按 id 取新；货币取大；解锁/成就取并集；
+     昵称/头像/简介按 profileAt 取新；伙伴亲密度取大与当日互动取大；订阅取更高档更晚到期；宠物对话做时间并集 */
   function merge(local,remote){
     const out=JSON.parse(JSON.stringify(local));
-    const stat={sessions:0,tasks:0,coins:0,owned:0};
-    if(!remote||!remote.db) return {db:out,stat:stat};
-    const rb=remote.db;
+    const stat={sessions:0,tasks:0,coins:0,owned:0,profile:0,pet:0,sub:0,chat:0,sound:0};
+    if(!remote) return {db:out,stat:stat};
+    const rb=remote.db||{};
+    const rs0=(remote.settings&&typeof remote.settings==='object')?remote.settings:null;
     const byId=function(arr){ const m={}; (arr||[]).forEach(function(x){ if(x&&x.id) m[x.id]=x; }); return m; };
     /* 会话 */
     const ls=byId(out.sessions), rs=byId(rb.sessions||[]);
@@ -7032,17 +7316,79 @@ const UserSync=(function(){
       if(!Array.isArray(out[key])) out[key]=[];
       Object.keys(rm).forEach(function(k){ if(!lm[k]) out[key].push(rm[k]); });
     });
-    /* 解锁与成就：并集 */
+    /* 挑战：按 id 取更优进度 */
+    if(Array.isArray(rb.challenges)&&rb.challenges.length){
+      if(!Array.isArray(out.challenges)) out.challenges=[];
+      rb.challenges.forEach(function(rc){
+        if(!rc) return; const lc=out.challenges.find(function(x){ return x&&x.id===rc.id; });
+        if(!lc) out.challenges.push(JSON.parse(JSON.stringify(rc)));
+        else{ ['cur','done','doneAt','claimed'].forEach(function(k){ if(typeof rc[k]==='number') lc[k]=Math.max(lc[k]||0,rc[k]); else if(rc[k]===true) lc[k]=true; }); }
+      });
+    }
+    /* 解锁（主题/白噪音/伙伴/提示音/道具等全部已购内容）与成就：并集 */
+    if(!Array.isArray(out.owned)) out.owned=[];
     (rb.owned||[]).forEach(function(k){ if(out.owned.indexOf(k)<0){ out.owned.push(k); stat.owned++; } });
+    if(!Array.isArray(out.achievements)) out.achievements=[];
     (rb.achievements||[]).forEach(function(k){ if(out.achievements.indexOf(k)<0) out.achievements.push(k); });
     /* 货币：取两边较大值，避免两台设备各自+1 后互相覆盖 */
     if((rb.coins||0)>(out.coins||0)){ stat.coins=(rb.coins||0)-(out.coins||0); out.coins=rb.coins; }
     out.earned=Math.max(out.earned||0, rb.earned||0);
     out.spent=Math.max(out.spent||0, rb.spent||0);
-    /* 设置：远端更新更晚才覆盖（保留联网配置之外的一切） */
-    if(remote.updatedAt&&local.updatedAt&&remote.updatedAt>local.updatedAt&&rb.settings){
+    if((rb.lastGift||'')>=(out.lastGift||'')) out.lastGift=rb.lastGift||out.lastGift;
+    if((rb.goalDay||'')>=(out.goalDay||'')) out.goalDay=rb.goalDay||out.goalDay;
+    /* 设置：按最后编辑时间取新的设置；但昵称/头像/简介再按 profileAt 精确合并，避免互相覆盖 */
+    const localProf={nick:out.settings.nick,bio:out.settings.bio,avatar:out.settings.avatar,avatarImg:out.settings.avatarImg,profileAt:+out.settings.profileAt||0};
+    const remoteTs=remote.updatedAt||remote.syncedAt||0;
+    if(rb.settings&&remoteTs&&local.updatedAt&&remoteTs>local.updatedAt){
       out.settings=Object.assign({},out.settings,rb.settings);
+    } else if(rb.settings){
+      /* 即使整体设置不覆盖，也合并新增/缺失的字段（例如旧版本没有 avatarImg） */
+      Object.keys(rb.settings).forEach(function(k){ if(out.settings[k]===undefined) out.settings[k]=rb.settings[k]; });
     }
+    const rp=rs0||rb.settings||{};
+    const rProfAt=+rp.profileAt||0;
+    const lProfAt=localProf.profileAt||0;
+    if(rProfAt>lProfAt){
+      ['nick','bio','avatar','avatarImg'].forEach(function(k){ if(rp[k]!==undefined){ out.settings[k]=rp[k]; } });
+      out.settings.profileAt=rProfAt; stat.profile=1;
+    } else if(lProfAt>rProfAt){
+      out.settings.nick=localProf.nick; out.settings.bio=localProf.bio; out.settings.avatar=localProf.avatar; out.settings.avatarImg=localProf.avatarImg; out.settings.profileAt=lProfAt;
+    } else {
+      /* 两边都没有时间戳：非空值优先合入，头像图片补全 */
+      if(!out.settings.nick&&rp.nick){ out.settings.nick=rp.nick; stat.profile=1; }
+      if(!out.settings.bio&&rp.bio){ out.settings.bio=rp.bio; stat.profile=1; }
+      if(!out.settings.avatarImg&&rp.avatarImg){ out.settings.avatarImg=rp.avatarImg; stat.profile=1; }
+      if((!out.settings.avatar||out.settings.avatar==='🍅')&&rp.avatar&&rp.avatar!=='🍅'){ out.settings.avatar=rp.avatar; stat.profile=1; }
+      out.settings.profileAt=Math.max(lProfAt,rProfAt);
+    }
+    /* 伙伴成长：亲密度取大、领养数取大、当日互动计数取 max、聊天记录按 ts 并集 */
+    const lp=out.petHome||null, rpet=rb.petHome||null;
+    if(rpet&&typeof rpet==='object'){
+      const base=lp&&typeof lp==='object'?lp:{xp:0,day:'',pets:0,acts:{}};
+      const nh=Object.assign({},base);
+      nh.xp=Math.max(+base.xp||0, +rpet.xp||0);
+      const ld=(base.acts&&base.acts.d)||base.day||'', rd=(rpet.acts&&rpet.acts.d)||rpet.day||'';
+      if(rd>ld){ nh.acts=rpet.acts?JSON.parse(JSON.stringify(rpet.acts)):base.acts; nh.day=rpet.day||rd; nh.pets=+rpet.pets||0; }
+      else if(rd===ld){
+        const acts=Object.assign({},base.acts||{},rpet.acts||{});
+        ['tap','feed','play','talk','groom','highfive'].forEach(function(k){ acts[k]=Math.max(+((base.acts||{})[k]||0), +((rpet.acts||{})[k]||0)); });
+        if(ld) acts.d=ld; nh.acts=acts; nh.day=base.day||rpet.day||ld;
+        nh.pets=Math.max(+base.pets||0,+rpet.pets||0);
+      } else { nh.pets=Math.max(+base.pets||0,+rpet.pets||0); }
+      if((+nh.xp||0)!==(+base.xp||0)) stat.pet=1;
+      out.petHome=nh;
+    }
+    /* 聊天记录：按 ts 并集，保留最近 80 条 */
+    if(Array.isArray(rb.petChat)&&rb.petChat.length){
+      if(!Array.isArray(out.petChat)) out.petChat=[];
+      const seen={}; out.petChat.concat(rb.petChat).forEach(function(m){ if(!m) return; const k=(m.ts||0)+'|'+(m.who||'')+'|'+(m.text||''); if(!seen[k]){ seen[k]=1; out.petChat.push(m); } });
+      out.petChat.sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
+      if(out.petChat.length>80){ const cut=out.petChat.length-80; const removed=out.petChat.slice(cut); stat.chat+=cut; out.petChat=out.petChat.slice(cut); } else { stat.chat=out.petChat.length; }
+    }
+    /* 订阅：取更高档或更晚到期 */
+    const mer=mergeSub(out.sub,rb.sub);
+    if(mer&&JSON.stringify(mer)!==JSON.stringify(out.sub||null)){ stat.sub=1; out.sub=mer; }
+    out.rev=Math.max(+out.rev||0,+rb.rev||0)+1;
     return {db:out,stat:stat};
   }
   async function pullMerge(silent){
@@ -7057,11 +7403,25 @@ const UserSync=(function(){
       const keep={syncUser:S.syncUser,syncPass:S.syncPass,syncPath:S.syncPath,syncAuto:S.syncAuto};
       Object.keys(db).forEach(function(k){ if(k!=='settings') DB[k]=db[k]; });
       DB.settings=Object.assign({},db.settings,keep);
+      /* 保证本机同步凭据不被远端覆盖，且新字段都有默认值 */
+      DB.settings=Object.assign({},DEFAULTS,DB.settings,keep);
       useSettings();
+      if(typeof petHome==='function'&&DB.petHome){ try{ petHome(); }catch(e){} }
       DB.deviceId=DB.deviceId||uid();
       save();
-      renderMe&&renderMe(); renderStatic&&renderStatic(); syncCoin();
-      const msg='合并完成 · 新增 '+stat.sessions+' 条记录 / '+stat.tasks+' 个任务';
+      try{ applyAppearance&&applyAppearance(); }catch(e){}
+      try{ renderMe&&renderMe(); }catch(e){}
+      try{ renderStatic&&renderStatic(); }catch(e){}
+      try{ renderPet&&renderPet(); }catch(e){}
+      try{ renderPetHome&&renderPetHome(); }catch(e){}
+      try{ renderSub&&renderSub(); }catch(e){}
+      try{ syncCoin&&syncCoin(); }catch(e){}
+      try{ if(typeof updateAvatarDom==='function') updateAvatarDom(); }catch(e){}
+      const parts=['记录 +'+stat.sessions,'任务 +'+stat.tasks,'已购 +'+stat.owned];
+      if(stat.profile) parts.push('资料已更新');
+      if(stat.pet) parts.push('亲密度已同步');
+      if(stat.sub) parts.push('套餐已合并');
+      const msg='合并完成 · '+parts.join(' · ');
       state('上次合并：'+new Date().toLocaleString('zh-CN'),'ok');
       if(!silent) toast('☁️ '+msg);
       return true;
