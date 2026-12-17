@@ -1858,12 +1858,15 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 .tabbar{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tab{-webkit-user-drag:none}
 
-/* 拖动时底部栏与图标保持静止，不显示目标按钮或跟随图标 */
-.tabbar.dragging .tab{transform:none!important;opacity:1}
+/* 拖动时只有目标按钮高亮，图标不跟随手指移动 */
+.tabbar.dragging .tab{transition:none}
+.tabbar.dragging .tab.drag-target{transform:translateY(-4px) scale(1.1);color:var(--accent);background:var(--track);box-shadow:0 6px 16px rgba(0,0,0,.14),inset 0 0 0 1.5px var(--accent)}
+.tabbar.dragging .tab.drag-target .e{transform:scale(1.16)}
+:root[data-motion="reduced"] .tabbar.dragging .tab.drag-target{transform:none}
 
 </style>
 <script>
-window.APP_VERSION='2.3.5';
+window.APP_VERSION='2.3.6';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2236,7 +2239,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.5</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.6</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -5644,7 +5647,7 @@ function ensureV233Dom(){
   const m=$('#petChatModal'); if(m) m.remove();
   const t=$('#petHomeTalk'); if(t) t.remove();
   try{ petHomeApplyFold(); }catch(e){}
-  /* 底部栏：长按当前按钮后滑动到任意按钮松手切换（纯拖动：图标不移动、无目标高亮、无液态玻璃效果） */
+  /* 底部栏：长按当前按钮后滑动到任意按钮松手切换（高亮目标按钮，但无跟随手指的悬浮图标、无液态玻璃效果） */
   const bar=$('#tabbar');
   if(bar&&!bar._dragInit){
     bar._dragInit=true;
@@ -5663,6 +5666,7 @@ function ensureV233Dom(){
       if(!drag) return;
       const tgt=drag.target, origin=drag.origin, pid=drag.pid;
       drag=null; bar.classList.remove('dragging');
+      getTabs().forEach(function(tb){ tb.classList.remove('drag-target'); });
       try{ if(origin&&origin.releasePointerCapture) origin.releasePointerCapture(pid); }catch(e){}
       if(commit){
         suppressClick=true;
@@ -5672,7 +5676,11 @@ function ensureV233Dom(){
     };
     const updateDrag=function(x,y){
       if(!drag) return;
-      drag.target=hitTab(x,y);
+      const tgt=hitTab(x,y);
+      if(tgt!==drag.target){
+        drag.target=tgt;
+        getTabs().forEach(function(tb){ tb.classList.toggle('drag-target',tb===tgt); });
+      }
     };
     bar.addEventListener('pointerdown',function(e){
       if(e.button!==undefined&&e.button!==0) return;
@@ -5684,6 +5692,7 @@ function ensureV233Dom(){
         press=null;
         drag={pid:p.pid,origin:p.tab,target:p.tab};
         bar.classList.add('dragging');
+        p.tab.classList.add('drag-target');
         try{ p.tab.setPointerCapture(p.pid); }catch(err){}
         if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(err){} }
         updateDrag(p.x,p.y);
