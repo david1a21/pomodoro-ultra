@@ -1601,9 +1601,18 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 :root[data-motion="reduced"] .btn-main::after,:root[data-motion="reduced"] .goalbar.prog i::after,
 :root[data-motion="reduced"] .ring-wrap.running,body.zen::after{animation:none!important}
 
+/* 分析页顶部导出分享入口 */
+.share-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:
+  linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--card)),var(--card))}
+.share-entry .se-txt{min-width:0}
+.share-entry .se-txt b{display:block;font-size:13.5px;font-weight:800;color:var(--text)}
+.share-entry .se-txt small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+.share-entry .btn-main{width:auto;flex:none;padding:10px 16px;border-radius:14px;font-size:12.5px;white-space:nowrap}
+@media (max-width:370px){.share-entry{padding:12px}.share-entry .btn-main{padding:9px 12px;font-size:11.5px}}
+
 </style>
 <script>
-window.APP_VERSION='2.2.0';
+window.APP_VERSION='2.2.1';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -1757,6 +1766,11 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
       <div class="box"><div class="n" id="kStreak">0<em>天</em></div><div class="l">最长连续</div></div>
       <div class="box"><div class="n" id="kAvg">0<em>分</em></div><div class="l">平均单次</div></div>
       <div class="box"><div class="n" id="kRate">0<em>%</em></div><div class="l">今日目标完成</div></div>
+    </div>
+
+    <div class="card share-entry">
+      <div class="se-txt"><b>📤 导出分享</b><small>生成一张漂亮成绩单，告诉朋友你已经专注了多久</small></div>
+      <button class="btn-main" id="shareEntryBtn">生成分享图</button>
     </div>
 
     <div class="card chart">
@@ -1971,7 +1985,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.2.0</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.2.1</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -4371,6 +4385,77 @@ function closeShareStudio(){
 }
 function shareCard(){ openShareStudio(); }
 
+
+/* v2.2.1：若旧版壳层缺少新版浮层/入口，由热更新脚本自行补齐，保证纯热更新也能用到新功能 */
+function ensureV22Dom(){
+  if(!$('#bgFloat')){
+    const bf=document.createElement('div'); bf.id='bgFloat'; bf.className='bg-float'; bf.setAttribute('aria-hidden','true');
+    bf.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';
+    const app=document.querySelector('main.app'); document.body.insertBefore(bf, app||document.body.firstChild);
+  }
+  const hdr=$('.hdr-right');
+  if(hdr&&!$('#shareBtn')){
+    const b=document.createElement('button'); b.className='ib'; b.id='shareBtn'; b.title='分享工坊'; b.textContent='🖼️';
+    hdr.insertBefore(b, $('#fullBtn')||null);
+  }
+  const gd=document.querySelector('.card.garden');
+  if(gd&&!gd.classList.contains('garden-scene')){
+    gd.classList.add('garden-scene');
+    const ttl=gd.querySelector('.ttl'), sub2=gd.querySelector('.sub2'), svg=gd.querySelector('#treeSvg');
+    if(ttl&&sub2&&!gd.querySelector('.garden-head')){
+      const head=document.createElement('div'); head.className='garden-head';
+      const left=document.createElement('div'); left.appendChild(ttl); left.appendChild(sub2);
+      const w=document.createElement('div'); w.className='garden-weather'; w.id='gardenWeather'; w.textContent='🌱 待播种';
+      head.appendChild(left); head.appendChild(w); gd.insertBefore(head, gd.firstChild);
+    }
+    if(svg&&!gd.querySelector('.garden-stage')){
+      const stage=document.createElement('div'); stage.className='garden-stage';
+      svg.parentNode.insertBefore(stage, svg); stage.appendChild(svg);
+      const chips=document.createElement('div'); chips.className='garden-chips'; chips.id='gardenChips';
+      stage.parentNode.insertBefore(chips, stage.nextSibling);
+    }
+    if(svg){ svg.setAttribute('viewBox','0 0 360 290'); svg.setAttribute('preserveAspectRatio','xMidYMax meet'); }
+  }
+  if(!$('#zenTop')){
+    const zt=document.createElement('div'); zt.className='zen-top'; zt.id='zenTop'; zt.setAttribute('aria-hidden','true');
+    zt.innerHTML='<div class="zen-clock" id="zenClock">25:00</div><div class="zen-sub" id="zenSub">专注一下 Ultra</div><button class="zen-exit" id="zenExit">退出全屏</button>';
+    document.body.appendChild(zt);
+    const zh=document.createElement('div'); zh.className='zen-hint'; zh.id='zenHint'; zh.textContent='按 Esc 或点右上角退出沉浸 · 按住圆环可调时长';
+    document.body.appendChild(zh);
+  }
+  if(!$('#shareStudio')){
+    const sd=document.createElement('div'); sd.className='share-studio'; sd.id='shareStudio'; sd.setAttribute('aria-hidden','true');
+    sd.innerHTML=[
+      '<div class="share-panel" role="dialog" aria-label="分享工坊">',
+      '<div class="share-head"><div><b>分享工坊</b><small>把这段专注，做成一张高级感成绩单</small></div><button class="share-close" id="shareClose" aria-label="关闭">✕</button></div>',
+      '<div class="share-body"><div class="share-preview"><div class="share-canvas-wrap"><canvas id="shareCanvas"></canvas><div class="share-loading" id="shareLoading"><span class="spinner"></span>正在绘制…</div></div></div>',
+      '<div class="share-editor">',
+      '<div class="se-block"><label>照片比例</label><div class="se-chips" id="shareRatio"></div></div>',
+      '<div class="se-block"><label>分享主题 <span id="shareThemeName"></span></label><div class="se-themes" id="shareThemes"></div></div>',
+      '<div class="se-block"><label>背景场景</label><div class="se-themes se-bgs" id="shareBgs"></div><button class="ghost sm" id="sharePhotoBtn">📷 上传我的照片当背景</button></div>',
+      '<div class="se-block"><label>自定义文案</label><input id="shareTitle" maxlength="26" placeholder="把时间，交给值得的事"></div>',
+      '<div class="se-block"><label>导出内容</label><div class="se-toggles" id="shareToggles"></div></div>',
+      '</div></div>',
+      '<div class="share-foot"><button class="primary" id="shareSave">⬇️ 保存高清图片</button><button class="ghost" id="shareCopy">复制分享文案</button></div>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(sd);
+    const pi=document.createElement('input'); pi.type='file'; pi.id='sharePhotoInput'; pi.accept='image/*'; pi.style.display='none';
+    document.body.appendChild(pi);
+  }
+  const stats=$('#v-stats');
+  if(stats&&!$('#shareEntryBtn')){
+    const entry=document.createElement('div'); entry.className='card share-entry';
+    entry.innerHTML='<div class="se-txt"><b>📤 导出分享</b><small>生成一张漂亮成绩单，告诉朋友你已经专注了多久</small></div><button class="btn-main" id="shareEntryBtn">生成分享图</button>';
+    const kpi=stats.querySelector('.kpi'); if(kpi&&kpi.parentNode===stats) stats.insertBefore(entry,kpi.nextSibling); else stats.insertBefore(entry,stats.firstChild);
+  }
+  const sc=$('#shareCard'); if(sc&&sc.textContent.indexOf('分享我的成绩单')<0) sc.textContent='分享我的成绩单 🖼️';
+  // 旧壳层缺分享绑定时由这里兜底（新版壳层走下方统一绑定）
+  if($('#shareBtn')&&!$('#shareBtn').onclick) $('#shareBtn').onclick=shareCard;
+  if($('#shareEntryBtn')&&!$('#shareEntryBtn').onclick) $('#shareEntryBtn').onclick=shareCard;
+}
+ensureV22Dom();
+
 const PRESETS={classic:[25,5,15,4],deep:[50,10,20,2],sprint:[15,3,10,4],pomodoro2:[35,8,20,3]};
 
 /* ========== 事件 ========== */
@@ -4406,6 +4491,7 @@ $('#calNext').onclick=function(){ calM++; if(calM>11){ calM=0; calY++; } renderC
 $('#exportCsv').onclick=exportCsv; $('#exportJson').onclick=exportJson;
 $('#copyWeek').onclick=copyWeek; $('#shareCard').onclick=shareCard;
 if($('#shareBtn')) $('#shareBtn').onclick=shareCard;
+if($('#shareEntryBtn')) $('#shareEntryBtn').onclick=shareCard;
 if($('#shareClose')) $('#shareClose').onclick=closeShareStudio;
 if($('#shareStudio')) $('#shareStudio').addEventListener('click',function(e){ if(e.target===this) closeShareStudio(); });
 if($('#shareTitle')) $('#shareTitle').addEventListener('input',function(){ const cfg=getShareCfg(); cfg.title=this.value; save(); renderShareStudio(); });
