@@ -1847,7 +1847,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 
 </style>
 <script>
-window.APP_VERSION='2.3.2';
+window.APP_VERSION='2.3.3';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2220,7 +2220,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.2</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.3</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2777,16 +2777,42 @@ const PET_SLOTS={
  talkA:['你有没有想过','如果可以','你觉得','最近有没有','要不要试试','你喜欢','今天想不想','如果能','有没有什么','你更偏向'],
  talkB:['给自己的今天起个名字？','把烦恼装进一个盒子里？','聊聊最近的一件小事？','告诉我一个你的小秘密？','说说最近循环的歌？','分享一下此刻的心情？','找一个最舒服的姿势？','计划一次说走就走的散步？','给未来的自己写一句话？','夸夸今天的自己？','发现生活里的小确幸？','试一种新的专注方式？','给自己泡一杯热饮？','整理一下桌面再开始？','把大任务拆成两半？','告诉我你今天最想完成的事？','给此刻的天空拍张照？','找一首适合现在的歌？','说一句一直想听的话？','想一个五分钟就能完成的小目标？']
 };
+const PET_ACT_SLOTS={
+ petA:['嘿嘿，','再摸摸～','嗯……','好舒服～','被你摸得','你的手','我最喜欢','今天也','感觉','唔，','蹭蹭，','乖乖地','心里','软软的，','暖暖的，','快要','你一碰我，','我把头','听你说，','这样'],
+ petB:['好安心呀','心都化了','想一直这样','尾巴都翘起来了','暖到冒泡啦','开心得转圈圈','只想赖着你','觉得自己好幸福','像晒到太阳一样','忍不住眯起眼睛','连烦恼都跑掉了','被偏爱真好','想蹭蹭你的手心','整只都软啦','好像在做甜甜的梦','想再靠近一点点','心里开满了小花','力气都回来啦','今天也最喜欢你','觉得自己被接住了','像喝了一口热牛奶','会一直记得这一下','连风都变温柔了','幸福得不想动啦'],
+ groomA:['哇，','嗯～','好舒服，','轻轻梳，','顺着毛梳，','谢谢你，','这里也梳一下，','毛发顺顺的，','被你打理后，','痒痒的，','好安心，','被你照顾，','梳一梳，','毛茸茸的，','被你这么一梳，'],
+ groomB:['我是不是更漂亮了？','感觉要睡着了～','烦恼都被梳顺了','毛发都亮起来了','像做了一个小 SPA','我都要打呼噜啦','整只都软乎乎的','舒服得想伸懒腰','感觉自己香香的','连心情都变好了','闪闪发光啦','我眯一会儿眼睛','像被云朵包住了','今天是最精致的一天','心里也暖乎乎的','想给你也梳一梳','好像变成小明星啦','连风都羡慕我','清爽得想转圈','要把这份舒服记下来'],
+ hfA:['啪！击掌成功，','耶！','接住我的击掌！','嘿嘿，','击掌为盟，','这一掌，','好响！','啪——','元气击掌，','我们的默契，'],
+ hfB:['今天也一起加油','手都拍热了','给你加满油','把烦恼拍飞','一起把今天过好','你又靠近我一点啦','我们真默契','元气满满','祝你今天顺顺利利','击掌之后更有力气','我永远站你这边','这是我们的暗号','再来一下','你又变厉害啦','今天也要击掌哦'],
+ feedA:['啊呜，','咔嚓咔嚓，','唔姆唔姆，','谢谢你，','吃饱啦，','这是我最喜欢的味道，','你喂的，','嗝～','刚吃一口，','收到投喂，','能量补充完毕，','嘿嘿，','每一口都','被你喂食，','嘴里塞得满满的，'],
+ feedB:['太幸福啦','力气满满','心里甜甜的','还想再来一口','吃饱就安心了','比什么都好吃','暖暖的','可以帮你守更久啦','感觉被好好照顾','嘴巴停不下来','元气恢复啦','小肚子圆滚滚','幸福得冒泡','今天也元气满满','整个身体都暖了','好满足呀','嘴角忍不住上翘','这种被记得的感觉真好','想给你也分享一口','连尾巴都在开心'],
+ playA:['接住啦！','嘿嘿，','再来一次，','跑起来，','好开心，','我扑！','看我跳得高不高？','和你玩，','再来，','我接住啦，','球滚过来啦，','转个圈，','今天的玩伴，','我把玩具藏好啦，','玩得停不下来，'],
+ playB:['还想再玩一会儿','你抛得真准','我还没玩够～','感觉有用不完的力气','时间过得好快','和你在一起最好玩','再来十个回合也行','我扑到了吗','笑出声啦','我是不是越来越会玩了','运动完超舒畅','连眼睛都亮晶晶的','想再追着你跑一圈','最爱这个游戏了','下次玩什么呢']
+};
 function petBuildPool(kind){
  const D=PET_DLG;
  const combos={};
  const A=PET_SLOTS.idleA,B=PET_SLOTS.idleB,RA=PET_SLOTS.remA,RB=PET_SLOTS.remB,TA=PET_SLOTS.talkA,TB=PET_SLOTS.talkB;
+ function cross(X,Y,sep){
+   const d=(sep===undefined?'，':sep);
+   return (X||[]).reduce(function(acc,a){
+     const a2=(d==='，')?String(a).replace(/[，、]+$/,''):String(a);
+     const mid=(d==='')?'':(/[，。！？～：]$/.test(a2)?'':d);
+     (Y||[]).forEach(function(b){ acc.push(a2+mid+b); });
+     return acc;
+   },[]);
+ }
  combos.idle=(A||[]).reduce(function(acc,a){ B.forEach(function(b){ acc.push(a+'，'+b); }); return acc; },[]);
  combos.reminder=(RA||[]).reduce(function(acc,a){ RB.forEach(function(b){ acc.push(a+b); }); return acc; },[]);
  combos.talk=(TA||[]).reduce(function(acc,a){ TB.forEach(function(b){ acc.push(a+b); }); return acc; },[]);
+ combos.pet=cross(PET_ACT_SLOTS.petA,PET_ACT_SLOTS.petB,'，');
+ combos.groom=cross(PET_ACT_SLOTS.groomA,PET_ACT_SLOTS.groomB,'');
+ combos.highfive=cross(PET_ACT_SLOTS.hfA,PET_ACT_SLOTS.hfB,'');
+ combos.feed=cross(PET_ACT_SLOTS.feedA,PET_ACT_SLOTS.feedB,'');
+ combos.play=cross(PET_ACT_SLOTS.playA,PET_ACT_SLOTS.playB,'');
  if(kind==='greet'){ const hr=new Date().getHours(); const seg=hr<11?'morning':(hr<14?'noon':(hr<18?'afternoon':(hr<23?'evening':'night'))); return D.greet[seg].concat(D.greet.any); }
  if(kind==='reminder') return (D.reminder||[]).concat(combos.reminder||[]);
- if(kind==='idle'||kind==='talk') return (D[kind]||[]).concat(combos[kind]||[]);
+ if(kind==='idle'||kind==='talk'||kind==='pet'||kind==='feed'||kind==='play'||kind==='groom'||kind==='highfive') return (D[kind]||[]).concat(combos[kind]||[]);
  return (D[kind]||[]);
 }
 let _petBags={};
@@ -2959,7 +2985,7 @@ function petAddXp(n){
 function petAct(kind){
   const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·'){ toast('去「市场 → 伙伴」挑一个搭子吧 🐾'); return; }
   const h=petHome(), a=h.acts;
-  const caps={tap:5,feed:3,play:2,talk:8,groom:2,highfive:3}, xps={tap:2,feed:5,play:6,talk:1,groom:3,highfive:2};
+  const caps={tap:12,feed:5,play:4,talk:8,groom:4,highfive:5}, xps={tap:2,feed:5,play:6,talk:1,groom:3,highfive:2};
   const fav=PET_FAV[pet.id]||'小零食';
   if(kind==='talk'){
     const line=petLines('talk'); petBurst('💬'); petReact('nod',false); showPetBubble(line,4600);
@@ -3054,14 +3080,13 @@ function renderPetHome(){
   if(tr) tr.innerHTML=PET_STAGES.map(function(x,i){ return '<span class="pst '+(i<stg?'done':(i===stg?'now':''))+'" title="'+x.n+'"><i>'+(i<=stg?x.icon:'·')+'</i><b>'+x.n+'</b></span>'; }).join('');
   if($('#petHomeMood')) $('#petHomeMood').textContent=(st&&st.running?'它正认真陪着你专注：《'+(DB.now.name||'未命名')+'》':sg.desc+' · '+petLines('idle'));
   const a=h.acts||{tap:0,feed:0,play:0,talk:0};
-  if($('#petActionsHint')) $('#petActionsHint').textContent='今日互动：摸摸 '+a.tap+'/5 · 喂食 '+a.feed+'/3 · 玩耍 '+a.play+'/2 · 梳毛 '+(a.groom||0)+'/2 · 击掌 '+(a.highfive||0)+'/3 · 聊天 '+a.talk+'/8 · 专注时它会悄悄提醒你';
+  if($('#petActionsHint')) $('#petActionsHint').textContent='今日互动：摸摸 '+a.tap+'/12 · 喂食 '+a.feed+'/5 · 玩耍 '+a.play+'/4 · 梳毛 '+(a.groom||0)+'/4 · 击掌 '+(a.highfive||0)+'/5 · 专注时它会悄悄提醒你';
   const bind=function(id,fn){ const e=$('#'+id); if(e) e.onclick=fn; };
   bind('petHomePet',function(){ petAct('tap'); });
   bind('petHomeFeed',function(){ petAct('feed'); });
   bind('petHomePlay',function(){ petAct('play'); });
   bind('petHomeGroom',function(){ petAct('groom'); });
   bind('petHomeHighfive',function(){ petAct('highfive'); });
-  bind('petHomeTalk',function(){ openPetChat(); });
   bind('petHomeShop',function(){ S._shopPet=1; goView('shop'); renderShop('pet'); });
 }
 
@@ -5427,7 +5452,7 @@ function ensureV230Dom(){
   // 伙伴小屋 + 订阅套餐（我的页）
   const me=$('#v-me'), quick=me&&me.querySelector('.me-quick');
   const oldPh=$('#petHomeCard');
-  if(oldPh&&(!$('#petHomeTalk')||!$('#petHomeGroom'))) oldPh.remove();
+  if(oldPh&&(!$('#petHomeGroom')||!$('#petHomeHighfive')||$('#petHomeTalk'))) oldPh.remove();
   if(me&&quick&&!$('#petHomeCard')){
     const ph=document.createElement('div'); ph.className='card pet-home'; ph.id='petHomeCard';
     ph.innerHTML='<div class="sec-head"><h2>🐾 伙伴小屋</h2><button class="me-mini" id="petHomeShop">换伙伴</button></div>'+
@@ -5437,7 +5462,7 @@ function ensureV230Dom(){
       '<div class="pet-stage-track" id="petStageTrack"></div>'+
       '<div class="pet-home-mood" id="petHomeMood"></div></div></div>'+
       '<div class="pet-home-say" id="petHomeSay"></div>'+
-      '<div class="pet-actions"><button class="ghost sm" id="petHomePet" type="button">👋 摸摸</button><button class="ghost sm" id="petHomeFeed" type="button">🍖 喂食</button><button class="ghost sm" id="petHomePlay" type="button">🎾 玩耍</button><button class="ghost sm" id="petHomeGroom" type="button">🪮 梳毛</button><button class="ghost sm" id="petHomeHighfive" type="button">✋ 击掌</button><button class="ghost sm primary" id="petHomeTalk" type="button">💬 聊天</button></div>'+
+      '<div class="pet-actions"><button class="ghost sm" id="petHomePet" type="button">👋 摸摸</button><button class="ghost sm" id="petHomeFeed" type="button">🍖 喂食</button><button class="ghost sm" id="petHomePlay" type="button">🎾 玩耍</button><button class="ghost sm" id="petHomeGroom" type="button">🪮 梳毛</button><button class="ghost sm primary" id="petHomeHighfive" type="button">✋ 击掌</button></div>'+
       '<div class="pet-actions-hint" id="petActionsHint"></div>';
     quick.parentNode.insertBefore(ph, quick.nextSibling);
     ph.querySelector('#petHomeShop').onclick=function(){ goView('shop'); try{ renderShop('pet'); }catch(e){} };
@@ -5544,27 +5569,6 @@ function ensureV232Dom(){
   if($('#avatarClearBtn')){
     $('#avatarClearBtn').onclick=function(){ S.avatarImg=''; S.profileAt=Date.now(); save(); applyAppearance(); renderMe(); toast('已恢复 emoji 头像'); };
   }
-  // —— 伙伴聊天窗口 ——
-  if(!$('#petChatModal')){
-    const modal=document.createElement('div'); modal.id='petChatModal'; modal.className='pet-chat-modal'; modal.setAttribute('aria-hidden','true');
-    modal.innerHTML='<div class="pc-backdrop" id="petChatBackdrop"></div>'+
-      '<div class="pc-panel" role="dialog" aria-modal="true" aria-label="伙伴聊天">'+
-        '<div class="pc-head"><div class="pc-head-title"><span class="pc-head-ic">💬</span><div><div class="pc-title" id="petChatTitle">伙伴的悄悄话</div><div class="pc-sub">它会记住你，也会一直回你</div></div></div><button type="button" class="pc-close" id="petChatClose" aria-label="关闭">✕</button></div>'+
-        '<div class="pc-log" id="petChatLog"></div>'+
-        '<div class="pc-quick" id="petChatQuick"></div>'+
-        '<div class="pc-input-row"><input id="petChatInput" type="text" maxlength="120" placeholder="和它说点什么…" autocomplete="off"><button type="button" class="btn-main pc-send" id="petChatSend">发送</button></div>'+
-      '</div>';
-    document.body.appendChild(modal);
-  }
-  const cm=$('#petChatModal');
-  if(cm&&!cm._bound){
-    cm._bound=true;
-    const bd=$('#petChatBackdrop'), cl=$('#petChatClose'), snd=$('#petChatSend'), inp=$('#petChatInput');
-    if(bd) bd.onclick=closePetChat; if(cl) cl.onclick=closePetChat;
-    if(snd) snd.onclick=function(){ petChatSend(); };
-    if(inp) inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); petChatSend(); } };
-    if(!window._petChatEsc){ window._petChatEsc=true; document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ const m=$('#petChatModal'); if(m&&m.classList.contains('open')) closePetChat(); } }); }
-  }
   // —— 同步说明文案补齐 ——
   const cn=document.querySelector('#meCloud .cloud-note');
   if(cn&&cn.textContent.indexOf('头像')<0){ cn.textContent=cn.textContent.replace(/。?$/,'')+' 昵称、自定义头像、伙伴亲密度、等级成长与所有已购/已解锁内容都会一起合并同步。'; }
@@ -5576,6 +5580,13 @@ ensureV22Dom();
 ensureV230Dom();
 
 ensureV232Dom();
+
+function ensureV233Dom(){
+  const m=$('#petChatModal'); if(m) m.remove();
+  const t=$('#petHomeTalk'); if(t) t.remove();
+  const card=$('#petHomeCard'); if(card&&!$('#petHomeHighfive')&&typeof renderPetHome==='function'){ try{ renderPetHome(); }catch(e){} }
+}
+ensureV233Dom();
 
 const PRESETS={classic:[25,5,15,4],deep:[50,10,20,2],sprint:[15,3,10,4],pomodoro2:[35,8,20,3]};
 
