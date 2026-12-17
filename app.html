@@ -1864,9 +1864,63 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 .tabbar.dragging .tab.drag-target .e{transform:scale(1.16)}
 :root[data-motion="reduced"] .tabbar.dragging .tab.drag-target{transform:none}
 
+/* ===== v2.3.7 花园 2.0：四季 / 日夜 / 访客图鉴 / 场景互动 ===== */
+.garden-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:11px 4px 0;text-align:left}
+.garden-seasons{display:flex;gap:4px;flex-wrap:wrap}
+.garden-seasons button,.g-tool-btn{border:1px solid var(--line);background:var(--track);color:var(--muted);border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:750;line-height:1.2;white-space:nowrap;transition:all .2s;cursor:pointer}
+.garden-seasons button.on{background:color-mix(in srgb,var(--accent) 16%,var(--track));color:var(--accent);border-color:transparent;box-shadow:0 3px 9px var(--glow,rgba(0,0,0,.06))}
+.g-tool-actions{display:flex;gap:5px;flex:none}
+.g-tool-btn.on{background:color-mix(in srgb,var(--accent) 16%,var(--track));color:var(--accent);border-color:transparent}
+.g-tool-btn.done{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.garden-seasons button:active,.g-tool-btn:active{transform:scale(.95)}
+.garden-bubble{position:absolute;left:50%;top:10px;z-index:6;max-width:82%;padding:7px 13px;border-radius:15px;background:color-mix(in srgb,var(--card2) 94%,transparent);color:var(--ink);font-size:11px;font-weight:650;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.12);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.97);transition:opacity .22s,transform .25s cubic-bezier(.34,1.4,.64,1),visibility .22s;pointer-events:none;text-align:center}
+.garden-bubble.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.tree [data-gact],.garden-stage [data-gact]{cursor:pointer}
+.garden-stage.watering::before{content:"";position:absolute;inset:-10%;z-index:5;pointer-events:none;border-radius:24px;background:repeating-linear-gradient(102deg,transparent 0 16px,rgba(150,210,255,.48) 17px 18px,transparent 19px 36px);background-size:200% 200%;animation:gWaterFall .95s linear forwards}
+@keyframes gWaterFall{0%{background-position:0 -40%;opacity:.95}100%{background-position:-120px 90%;opacity:0}}
+.g-poke-spark{position:absolute;z-index:4;width:6px;height:6px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:gPokeSpark .62s ease-out forwards;box-shadow:0 0 8px rgba(255,225,130,.7)}
+@keyframes gPokeSpark{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--sx,0px)),calc(-50% + var(--sy,-26px))) scale(.15);opacity:0}}
+.g-koi{transform-box:fill-box;transform-origin:center;animation:gKoi 4.8s ease-in-out infinite alternate}
+@keyframes gKoi{0%{transform:translateX(-11px) translateY(1.5px)}100%{transform:translateX(12px) translateY(-2px)}}
+.g-frog{transform-box:fill-box;transform-origin:bottom center;animation:gFrog 3.2s ease-in-out infinite}
+@keyframes gFrog{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+.g-rabbit{transform-box:fill-box;transform-origin:bottom center;animation:gRabbit 2.8s ease-in-out infinite}
+@keyframes gRabbit{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-3px) rotate(-2deg)}}
+.g-mushroom,.g-snail,.g-hedgehog,.g-owl,.g-deer{transform-box:fill-box;transform-origin:bottom center;animation:gAnimalBob 4.6s ease-in-out infinite}
+.g-mushroom{animation:gMushroom 3.8s ease-in-out infinite}
+@keyframes gMushroom{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gAnimalBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+.g-bird{transform-box:fill-box;animation:gBirdFly 20s linear infinite}
+@keyframes gBirdFly{0%{transform:translate(-90px,14px)}50%{transform:translate(170px,-10px)}100%{transform:translate(430px,16px)}}
+.g-fall{animation:gFall var(--dur,9s) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes gFall{0%{transform:translate(0,-24px) rotate(0);opacity:0}8%{opacity:.92}100%{transform:translate(var(--drift,20px),310px) rotate(360deg);opacity:.12}}
+.g-star{animation:gStar 2.8s ease-in-out infinite}
+@keyframes gStar{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.95;transform:scale(1.15)}}
+.g-firefly{transform-box:fill-box;animation:gFirefly var(--dur,4.4s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes gFirefly{0%,100%{transform:translate(0,0);opacity:.25}30%{transform:translate(var(--dx,8px),-10px);opacity:1}65%{transform:translate(calc(var(--dx,8px) * -.55),6px);opacity:.55}}
+.g-rainbow{animation:gRainbow 5s ease-in-out infinite}
+@keyframes gRainbow{0%,100%{opacity:.28}50%{opacity:.56}}
+.g-dew{animation:gDew 2.4s ease-in-out infinite}
+@keyframes gDew{0%,100%{opacity:.45}50%{opacity:.95}}
+.garden-album-card{padding:16px 14px 15px}
+.garden-album-sub{font-size:10.5px;color:var(--muted);line-height:1.6;margin:3px 0 9px}
+.garden-album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ga-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 11px;border-radius:14px;background:var(--track);border:1px solid transparent;text-align:left;color:inherit;cursor:pointer;transition:transform .18s ease,background .2s,border-color .2s;min-width:0}
+.ga-item:active{transform:scale(.97)}
+.ga-item.on{background:color-mix(in srgb,var(--accent) 10%,var(--track));border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ga-item.lock{opacity:.55}
+.ga-item.lock .ga-e{filter:grayscale(1) opacity(.65)}
+.ga-e{font-size:20px;line-height:1.15}
+.ga-n{font-size:11.5px;font-weight:800;letter-spacing:.01em}
+.ga-d{font-size:9.5px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:700px){.garden-album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.garden-seasons button,.g-tool-btn{padding:5px 8px;font-size:10px}}
+:root[data-motion="reduced"] .g-rainbow,:root[data-motion="reduced"] .g-dew,:root[data-motion="reduced"] .g-fall,:root[data-motion="reduced"] .g-firefly,:root[data-motion="reduced"] .g-koi,:root[data-motion="reduced"] .g-frog,:root[data-motion="reduced"] .g-rabbit,:root[data-motion="reduced"] .g-mushroom,:root[data-motion="reduced"] .g-hedgehog,:root[data-motion="reduced"] .g-owl,:root[data-motion="reduced"] .g-deer,:root[data-motion="reduced"] .g-bird,:root[data-motion="reduced"] .g-star{animation:none!important}
+.garden-stage .tree{max-height:none;aspect-ratio:360/290;height:100%}
+
 </style>
 <script>
-window.APP_VERSION='2.3.6';
+window.APP_VERSION='2.3.7';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2239,7 +2293,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.6</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.7</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2332,6 +2386,7 @@ const DEFAULTS = {
   lightTheme:'cream', darkTheme:'night', breakEvery:0,
   hue:18, sat:80, customDark:false,
   nick:'', bio:'', avatar:'🍅', avatarImg:'', profileAt:0, petHomeCollapsed:false,
+  gardenSeason:'auto', gardenNight:false, gardenWatered:'', gardenCare:0,
   mix:[], mixVol:{},
   /* —— 新增：屏幕常亮 / 热更新 / 坚果云同步 —— */
   keepAwake:true,
@@ -4707,6 +4762,71 @@ const STAGES=[
  {t:35,n:'开花',sub:'开始有花了'},{t:70,n:'结果',sub:'结出小番茄啦'},
  {t:150,n:'番茄树',sub:'一片小小的果园'}
 ];
+/* ========== 花园 2.0：四季 / 日夜 / 访客图鉴 / 场景互动 ========== */
+const GARDEN_SEASONS={
+ spring:{n:'春',e:'🌸',sky1:'#c4e6ff',sky2:'#fff1f5',h1a:'#bbe4b2',h1b:'#9bd596',h2a:'#90d896',h2b:'#72c584',l1:'#b9eca3',l2:'#63be78',tom:'#ff8f77',tom2:'#ff6b50',flower:['#ff9fb5','#ffc078','#ffd76e','#d2a6ff','#ffffff']},
+ summer:{n:'夏',e:'☀️',sky1:'#9ad4ff',sky2:'#e9f9d8',h1a:'#a9dca1',h1b:'#8acd86',h2a:'#7fca88',h2b:'#5cb673',l1:'#a2e38f',l2:'#43aa60',tom:'#ff8c6f',tom2:'#ef5b43',flower:['#ff7f9e','#ffad5c','#ffe066','#9c8cff','#ffffff']},
+ autumn:{n:'秋',e:'🍂',sky1:'#ffe1b8',sky2:'#fff5e2',h1a:'#dbd59a',h1b:'#c8bf78',h2a:'#d1b77a',h2b:'#b8935b',l1:'#ffe08a',l2:'#e58a4b',tom:'#ff9a5e',tom2:'#e86436',flower:['#ff9a6b','#ffd166','#f4a261','#ffe9c9','#fff']},
+ winter:{n:'冬',e:'❄️',sky1:'#dcebf9',sky2:'#f8fcff',h1a:'#e6f0f2',h1b:'#d4e4ea',h2a:'#e0eef6',h2b:'#c3d8e4',l1:'#e3efe3',l2:'#9bbdb6',tom:'#ff9c8a',tom2:'#e87868',flower:['#ffffff','#dbeafe','#ffe4ef','#c7e9ff','#f5f3ff']}
+};
+const GARDEN_VISITORS=[
+ {id:'butterfly',e:'🦋',n:'蝴蝶',at:3,desc:'花开的时候它就来了，停在花瓣上歇脚。'},
+ {id:'bird',e:'🐦',n:'报喜鸟',at:6,desc:'清晨会绕着树梢飞一圈，像在说今天也会顺利。'},
+ {id:'rabbit',e:'🐰',n:'小兔',at:14,desc:'喜欢蹲在左边的草地上，听见声音就竖起耳朵。'},
+ {id:'koi',e:'🐟',n:'锦鲤',at:18,desc:'在池塘里慢悠悠地摆尾，据说会带来好运。'},
+ {id:'frog',e:'🐸',n:'小青蛙',at:26,desc:'坐在荷叶上打盹，偶尔「呱」一声。'},
+ {id:'mushroom',e:'🍄',n:'蘑菇',at:32,desc:'雨后会在树根旁冒出来，红红的很可爱。'},
+ {id:'snail',e:'🐌',n:'小蜗牛',at:46,desc:'走得慢，但一直在往前爬。'},
+ {id:'hedgehog',e:'🦔',n:'小刺猬',at:60,desc:'喜欢躲在草丛里，背上驮着几颗小果子。'},
+ {id:'firefly',e:'✨',n:'萤火虫',at:70,desc:'天色暗下来时，会提着小灯笼在花园里巡逻。'},
+ {id:'owl',e:'🦉',n:'猫头鹰',at:100,desc:'夜晚的守护者，安静地陪你守着时间。'},
+ {id:'deer',e:'🦌',n:'小鹿',at:150,desc:'花园足够繁茂时才会来访，它很害羞。'}
+];
+const GARDEN_POKE={
+ sky:['阳光落在叶子上，暖暖的。','今天的天空很适合认真做一件事。','云慢慢飘过去了，你也可以慢慢来。','月光替花园盖了一层安静的被子。','星星都出来啦，做完这一点就去休息吧。'],
+ tree:['叶子上有小小的露珠，闪闪发光。','树又长高了一点点，它记得你的每个番茄。','沙沙——树在给你鼓掌呢。','别急，树也是一天一天长起来的。','摇一摇，落下几片叶子，像一场小小的雨。'],
+ pond:['池塘里的水纹一圈一圈散开。','鱼儿刚才好像探出头看了你一眼。','水很清，心也可以慢慢静下来。','扑通——一颗小石子掉进了池塘。','池塘在轻轻呼吸。'],
+ flower:['花瓣轻轻晃了晃，像在跟你打招呼。','这朵花是替你开的。','凑近闻一闻，有青草和阳光的味道。','花开得正好，不用急着赶路。','它说：今天也要好好照顾自己呀。'],
+ animal:['小动物们探头看了你一眼，又害羞地缩回去了。','它好像很喜欢你。','嘘——它在打盹呢。','它在这里过得很开心，因为有你的花园。']
+};
+function gardenAutoSeason(){ const mo=new Date().getMonth()+1; return (mo>=3&&mo<=5)?'spring':((mo>=6&&mo<=8)?'summer':((mo>=9&&mo<=11)?'autumn':'winter')); }
+function gardenSeasonKey(){ const v=S.gardenSeason||'auto'; return v==='auto'?gardenAutoSeason():v; }
+function gardenTod(){ if(S.gardenNight) return 'night'; const hr=new Date().getHours(); return hr<6?'night':(hr<10?'morning':(hr<17?'day':(hr<20?'dusk':'night'))); }
+function gardenWatered(){ return S.gardenWatered===dkey(new Date()); }
+let _gardenSayT=null;
+function gardenSay(txt,ms){
+ const b=$('#gardenBubble'); if(!b) return;
+ b.textContent=txt; b.classList.add('show');
+ clearTimeout(_gardenSayT); _gardenSayT=setTimeout(function(){ b.classList.remove('show'); },ms||3200);
+}
+function gardenPoke(kind,ev){
+ const area=document.querySelector('.garden-stage'); if(!area) return;
+ const arr=GARDEN_POKE[kind]||GARDEN_POKE.tree;
+ const txt=arr[Math.floor(Math.random()*arr.length)];
+ gardenSay(txt,3400);
+ let x=0.5,y=0.55;
+ if(ev&&area.getBoundingClientRect){ const r=area.getBoundingClientRect(); if(r.width&&r.height){ x=(ev.clientX-r.left)/r.width; y=(ev.clientY-r.top)/r.height; } }
+ x=clamp(x,.14,.86); y=clamp(y,.16,.82);
+ for(let i=0;i<8;i++){
+   const sp=document.createElement('i'); sp.className='g-poke-spark';
+   sp.style.left=(x*100)+'%'; sp.style.top=(y*100)+'%';
+   const ang=Math.random()*Math.PI*2, dist=18+Math.random()*26;
+   sp.style.setProperty('--sx',(Math.cos(ang)*dist).toFixed(0)+'px');
+   sp.style.setProperty('--sy',(Math.sin(ang)*dist-8).toFixed(0)+'px');
+   sp.style.background=['#ffd76e','#ff9ab0','#bfe7ff','#fff3b0'][i%4];
+   area.appendChild(sp); setTimeout(function(){ sp.remove(); },680);
+ }
+}
+function renderGardenAlbum(total){
+ const grid=$('#gardenAlbum'); if(!grid) return;
+ const unlocked=GARDEN_VISITORS.filter(function(v){ return total>=v.at; }).length;
+ const meta=$('#gardenAlbumMeta');
+ if(meta) meta.textContent='已遇见 '+unlocked+' / '+GARDEN_VISITORS.length+' · 浇水 '+(+S.gardenCare||0)+' 天';
+ grid.innerHTML=GARDEN_VISITORS.map(function(v){
+   const ok=total>=v.at;
+   return '<button type="button" class="ga-item '+(ok?'on':'lock')+'" data-v="'+v.id+'"><span class="ga-e">'+(ok?v.e:'❔')+'</span><span class="ga-n">'+(ok?v.n:'？？？')+'</span><span class="ga-d">'+(ok?v.desc:('再完成 '+(v.at-total)+' 个番茄来访'))+'</span></button>';
+ }).join('');
+}
 function renderGarden(){
   const m=metrics(),total=m.total;
   let si=0; STAGES.forEach(function(s,i){ if(total>=s.t) si=i; });
@@ -4716,50 +4836,118 @@ function renderGarden(){
   const pct=next?clamp((total-stage.t)/(next.t-stage.t)*100,0,100):100;
   $('#treeBar').style.width=pct+'%';
 
-  /* ---- 花园场景：晴空、远山、池塘、花丛、番茄树、蝴蝶与萤火，随专注数量一点点变热闹 ---- */
+  const sk=gardenSeasonKey(), SZ=GARDEN_SEASONS[sk]||GARDEN_SEASONS.spring;
+  const tod=gardenTod(), night=tod==='night', dusk=tod==='dusk';
+  const watered=gardenWatered();
   const fruits=clamp(Math.floor(total/4),0,18);
   const flowers=total<1?0:clamp(Math.floor(total/2)+1,1,28);
   const butterflies=total<3?0:(total<15?1:(total<35?2:(total<70?3:4)));
   const blossoms=total>=35?clamp(Math.floor((total-35)/3)+2,2,14):0;
-  let seed=(total*2654435+97)>>>0;
+  const visitorCount=GARDEN_VISITORS.filter(function(v){ return total>=v.at; }).length;
+  let seed=(total*2654435+97+sk.length*131+(night?911:0))>>>0;
   const rnd=function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
   const h=Math.min(1,.26+total/140), canopy=0.34+0.66*Math.min(1,total/110);
   const trunkX=172, groundY=238;
+  const sky1=night?'#22315f':(dusk?'#f3a56f':SZ.sky1), sky2=night?'#50639a':(dusk?'#ffe4c4':SZ.sky2);
+  const leaf1=night?SZ.l2:SZ.l1;
   let svg='';
   svg+='<defs>'+
-    '<radialGradient id="gSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#ffc978"/><stop offset="100%" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>'+
-    '<linearGradient id="gPond" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bfe7ff"/><stop offset="100%" stop-color="#7fc4ee"/></linearGradient>'+
-    '<linearGradient id="gHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a9dba6"/><stop offset="100%" stop-color="#8ccd8c"/></linearGradient>'+
-    '<linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8ed08c"/><stop offset="100%" stop-color="#6fbf78"/></linearGradient>'+
+    '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+sky1+'"/><stop offset="100%" stop-color="'+sky2+'"/></linearGradient>'+
+    '<radialGradient id="gSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="55%" stop-color="#ffc978"/><stop offset="100%" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="gMoonGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff7d6" stop-opacity=".95"/><stop offset="55%" stop-color="#e8eeff" stop-opacity=".35"/><stop offset="100%" stop-color="#e8eeff" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="gPond" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+(night?'#5b7fb4':'#bfe7ff')+'"/><stop offset="100%" stop-color="'+(night?'#37527f':'#7fc4ee')+'"/></linearGradient>'+
+    '<linearGradient id="gHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+SZ.h1a+'"/><stop offset="100%" stop-color="'+SZ.h1b+'"/></linearGradient>'+
+    '<linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+SZ.h2a+'"/><stop offset="100%" stop-color="'+SZ.h2b+'"/></linearGradient>'+
     '<linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9a7856"/><stop offset="100%" stop-color="#7c5d3f"/></linearGradient>'+
-    '<radialGradient id="gLeaf" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#a6e39b"/><stop offset="100%" stop-color="#62b76a"/></radialGradient>'+
-    '<radialGradient id="gTomato" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ff9a7e"/><stop offset="55%" stop-color="#ff6f52"/><stop offset="100%" stop-color="#e8503e"/></radialGradient>'+
+    '<radialGradient id="gLeaf" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="'+leaf1+'"/><stop offset="100%" stop-color="'+SZ.l2+'"/></radialGradient>'+
+    '<radialGradient id="gTomato" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="'+SZ.tom+'"/><stop offset="55%" stop-color="'+SZ.tom+'"/><stop offset="100%" stop-color="'+SZ.tom2+'"/></radialGradient>'+
+    '<linearGradient id="gRainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffb3c7"/><stop offset="30%" stop-color="#ffe08a"/><stop offset="60%" stop-color="#a8e6b0"/><stop offset="100%" stop-color="#a8c8ff"/></linearGradient>'+
   '</defs>';
-  svg+='<g class="g-sun-group"><circle cx="296" cy="56" r="46" fill="url(#gSun)" opacity=".85" class="g-pulse"/><circle cx="296" cy="56" r="20" fill="#ffd985"/></g>';
-  svg+='<g class="gcloud gc1" opacity=".85"><ellipse cx="70" cy="52" rx="30" ry="12" fill="#fff"/><ellipse cx="92" cy="44" rx="20" ry="12" fill="#fff"/><ellipse cx="50" cy="46" rx="16" ry="9" fill="#fff"/></g>';
-  svg+='<g class="gcloud gc2" opacity=".6"><ellipse cx="200" cy="34" rx="26" ry="10" fill="#fff"/><ellipse cx="220" cy="28" rx="17" ry="9" fill="#fff"/></g>';
-  svg+='<path d="M0 176 Q60 128 128 164 T262 150 Q316 132 360 168 L360 290 L0 290 Z" fill="#b9dfb8" opacity=".45"/>';
+  svg+='<rect x="0" y="0" width="360" height="290" fill="url(#gSky)"/>';
+  /* 太阳 / 月亮与星星（夜晚的月亮星星最后画，保证在夜色遮罩之上） */
+  if(!night){
+    svg+='<g class="g-sun-group" data-gact="sky"><circle cx="296" cy="56" r="46" fill="url(#gSun)" opacity=".85" class="g-pulse" pointer-events="auto"/><circle cx="296" cy="56" r="'+(sk==='winter'?16:20)+'" fill="'+(dusk?'#ffb56b':'#ffd985')+'"/></g>';
+    if(dusk){ svg+='<circle cx="296" cy="62" r="36" fill="none" stroke="#ffcf8a" stroke-width="2" opacity=".35"/>'; }
+  }
+  if(watered){
+    svg+='<path class="g-rainbow" d="M24 212 Q180 8 336 212" fill="none" stroke="url(#gRainbow)" stroke-width="9" stroke-linecap="round" opacity=".48"/>';
+  }
+  svg+='<g class="gcloud gc1" opacity="'+(night?'.35':'.85')+'"><ellipse cx="70" cy="52" rx="30" ry="12" fill="#fff"/><ellipse cx="92" cy="44" rx="20" ry="12" fill="#fff"/><ellipse cx="50" cy="46" rx="16" ry="9" fill="#fff"/></g>';
+  svg+='<g class="gcloud gc2" opacity="'+(night?'.24':'.6')+'"><ellipse cx="200" cy="34" rx="26" ry="10" fill="#fff"/><ellipse cx="220" cy="28" rx="17" ry="9" fill="#fff"/></g>';
+  if(total>=6){
+    const bc=total>=35?3:2;
+    for(let i=0;i<bc;i++){
+      const by=48+i*15+rnd()*8, sc=.75+rnd()*.45;
+      svg+='<g class="g-bird" data-gact="animal" style="animation-duration:'+(16+rnd()*7).toFixed(1)+'s;animation-delay:'+(-rnd()*18).toFixed(1)+'s"><path transform="translate('+(40+i*28)+' '+by.toFixed(0)+') scale('+sc.toFixed(2)+')" d="M0 4 Q6 -4 12 3 Q18 -4 24 4" fill="none" stroke="'+(night?'#cbd6f5':'#5a6a7a')+'" stroke-width="1.8" stroke-linecap="round"/></g>';
+    }
+  }
+  svg+='<path d="M0 176 Q60 128 128 164 T262 150 Q316 132 360 168 L360 290 L0 290 Z" fill="'+(sk==='winter'?'#f4f9ff':SZ.h1a)+'" opacity="'+(sk==='winter'?'.8':'.45')+'"/>';
   svg+='<path d="M0 196 Q80 158 170 190 T360 182 L360 290 L0 290 Z" fill="url(#gHill1)" class="g-hill"/>';
+  if(sk==='winter'){
+    svg+='<path d="M0 196 Q80 158 170 190 T360 182 L360 190 Q300 172 230 186 T80 176 L0 190 Z" fill="#ffffff" opacity=".65"/>';
+  }
   svg+='<path d="M0 222 Q90 198 190 220 T360 214 L360 290 L0 290 Z" fill="url(#gHill2)" class="g-hill"/>';
-  svg+='<g class="g-pond"><ellipse cx="298" cy="250" rx="52" ry="20" fill="url(#gPond)" opacity=".92"/><ellipse cx="298" cy="250" rx="52" ry="20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><ellipse class="g-ripple r1" cx="288" cy="248" rx="18" ry="5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/><ellipse class="g-ripple r2" cx="306" cy="253" rx="24" ry="6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/></g>';
-  for(let i=0;i<9;i++){ const gx=18+rnd()*320, gy=246+rnd()*24; svg+='<path d="M'+gx.toFixed(0)+' '+gy.toFixed(0)+' q3 -8 6 0 M'+(gx+4).toFixed(0)+' '+gy.toFixed(0)+' q2 -6 5 0" stroke="#4ea35e" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>'; }
-  const flowerCols=['#ff8fa3','#ffb36b','#ffd166','#c79bff','#ffffff','#ff7a8a'];
+  /* 池塘 + 荷叶 + 锦鲤 + 青蛙（可点击） */
+  svg+='<g class="g-pond" data-gact="pond"><ellipse cx="298" cy="250" rx="52" ry="20" fill="url(#gPond)" opacity=".94"/><ellipse cx="298" cy="250" rx="52" ry="20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>';
+  svg+='<ellipse class="g-ripple r1" cx="288" cy="248" rx="18" ry="5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><ellipse class="g-ripple r2" cx="307" cy="254" rx="14" ry="4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>';
+  if(total>=4){
+    svg+='<g class="g-lily" transform="translate(270 246)"><ellipse rx="9" ry="3.6" fill="#66b56e"/><path d="M0 0 L9 0 L5 3 Z" fill="#8ed0a0"/></g>';
+    if(total>=26) svg+='<g class="g-frog" data-gact="animal" transform="translate(270 238)"><ellipse cx="0" cy="0" rx="6.5" ry="5" fill="#7bc47b"/><circle cx="-3.5" cy="-4.5" r="2.6" fill="#7bc47b"/><circle cx="3.5" cy="-4.5" r="2.6" fill="#7bc47b"/><circle cx="-3.5" cy="-4.6" r="1.1" fill="#26332a"/><circle cx="3.5" cy="-4.6" r="1.1" fill="#26332a"/><path d="M-2 2 q2 1.6 4 0" stroke="#3f7d4d" stroke-width="1" fill="none"/></g>';
+  }
+  if(total>=18){
+    for(let i=0;i<3;i++){
+      const kx=288+rnd()*22-11, ky=246+rnd()*8;
+      const col=['#ff9d5c','#ffcf6e','#ff7f7f'][i];
+      svg+='<g class="g-koi" data-gact="animal" style="animation-delay:'+(-i*1.8).toFixed(1)+'s;animation-duration:'+(4.6+i*.9).toFixed(1)+'s"><g transform="translate('+kx.toFixed(1)+' '+ky.toFixed(1)+') rotate('+(i===1?-8:5)+')"><ellipse rx="6" ry="2.7" fill="'+col+'"/><path d="M6 0 L11 -3 L10 1 L12 4 Z" fill="'+col+'"/><circle cx="-4" cy="-.6" r=".8" fill="#3a2a22"/><ellipse cx="0" cy="0" rx="2" ry="1.1" fill="#fff" opacity=".45"/></g></g>';
+    }
+  }
+  svg+='</g>';
+  for(let i=0;i<9;i++){ const gx=18+rnd()*320, gy=246+rnd()*24; svg+='<path d="M'+gx.toFixed(0)+' '+gy.toFixed(0)+' q3 -8 6 0 M'+(gx+4).toFixed(0)+' '+gy.toFixed(0)+' q2 -6 5 0" stroke="#4ea35e" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".5"/>'; }
+  /* 花朵 */
+  const flowerCols=SZ.flower;
   for(let i=0;i<flowers;i++){
     const fx=20+rnd()*318, fy=230+rnd()*42, col=flowerCols[i%flowerCols.length], sz=3.2+rnd()*1.6, fh=(12+sz*2);
-    svg+='<g class="gflower" style="animation-delay:'+(-rnd()*3).toFixed(2)+'s">'+
+    svg+='<g class="gflower" data-gact="flower" style="animation-delay:'+(-rnd()*3).toFixed(2)+'s">'+
       '<path d="M'+fx.toFixed(1)+' '+fy.toFixed(1)+' q'+(rnd()*3-1.5).toFixed(1)+' -'+(fh*0.55).toFixed(1)+' 0 -'+fh.toFixed(1)+'" stroke="#4fa260" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
       '<circle cx="'+(fx-sz*1.5).toFixed(1)+'" cy="'+(fy-fh+1).toFixed(1)+'" r="'+(sz*0.85).toFixed(1)+'" fill="'+col+'"/>'+
       '<circle cx="'+(fx+sz*1.5).toFixed(1)+'" cy="'+(fy-fh+1).toFixed(1)+'" r="'+(sz*0.85).toFixed(1)+'" fill="'+col+'"/>'+
       '<circle cx="'+fx.toFixed(1)+'" cy="'+(fy-fh-sz*1.6).toFixed(1)+'" r="'+(sz*0.85).toFixed(1)+'" fill="'+col+'"/>'+
       '<circle cx="'+fx.toFixed(1)+'" cy="'+(fy-fh+1).toFixed(1)+'" r="'+(sz*0.55).toFixed(1)+'" fill="#ffe27a"/></g>';
   }
+  /* 兔子 / 蘑菇 / 蜗牛 / 刺猬（随进度到访） */
+  if(total>=14){
+    const rb='<g class="g-rabbit" data-gact="animal" transform="translate(56 226)"><ellipse cx="0" cy="6" rx="8" ry="6.5" fill="#fff8f2"/><circle cx="5" cy="-2" r="5" fill="#fff8f2"/><ellipse cx="3" cy="-10" rx="1.8" ry="5" fill="#fff8f2"/><ellipse cx="7" cy="-10" rx="1.8" ry="5" fill="#fff8f2"/><circle cx="6.5" cy="-2.5" r=".9" fill="#4a3a32"/><circle cx="-6" cy="8" r="2.4" fill="#fff"/><circle cx="2" cy="4" r="2" fill="#ffd9df"/></g>';
+    svg+=rb;
+    if(total>=46) svg+='<g class="g-rabbit" data-gact="animal" style="animation-delay:-1.2s" transform="translate(82 236) scale(.72)"><ellipse cx="0" cy="6" rx="8" ry="6.5" fill="#fff1e3"/><circle cx="5" cy="-2" r="5" fill="#fff1e3"/><ellipse cx="3" cy="-10" rx="1.8" ry="5" fill="#fff1e3"/><ellipse cx="7" cy="-10" rx="1.8" ry="5" fill="#fff1e3"/><circle cx="6.5" cy="-2.5" r=".9" fill="#4a3a32"/></g>';
+  }
+  if(total>=32){
+    const mc=total>=70?3:2;
+    for(let i=0;i<mc;i++){
+      const mx=246+rnd()*58, my=228+rnd()*10, ms=.8+rnd()*.3;
+      svg+='<g class="g-mushroom" data-gact="animal" transform="translate('+mx.toFixed(0)+' '+my.toFixed(0)+') scale('+ms.toFixed(2)+')"><rect x="-2" y="-5" width="4" height="8" rx="2" fill="#fff4e3"/><path d="M-8 -4 Q0 -14 8 -4 Z" fill="#f07171"/><circle cx="-3" cy="-6" r="1.2" fill="#fff"/><circle cx="3" cy="-7" r="1.4" fill="#fff"/><circle cx="1" cy="-4" r=".9" fill="#fff"/></g>';
+    }
+  }
+  if(total>=46){
+    svg+='<g class="g-snail" data-gact="animal" transform="translate(32 266)"><ellipse cx="-2" cy="1" rx="7" ry="2.4" fill="#d8c7a8"/><circle cx="1" cy="-3" r="4.2" fill="#c79a63"/><path d="M1 -3 q2 1 -0.5 2.6" stroke="#8b653d" stroke-width="1.1" fill="none"/><line x1="6" y1="-1" x2="9" y2="-5" stroke="#b79d7a" stroke-width="1"/><line x1="7.5" y1="-1" x2="10.5" y2="-6" stroke="#b79d7a" stroke-width="1"/></g>';
+  }
+  if(total>=60){
+    svg+='<g class="g-hedgehog" data-gact="animal" transform="translate(304 232)"><path d="M-12 6 Q-13 -4 -4 -6 Q2 -10 8 -4 Q14 0 12 6 Z" fill="#9a7558"/><path d="M-8 -4 l2 -4 l2 3 l2 -4 l2 3 l2 -4 l2 3 l2 -3" stroke="#7b5a41" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="10" cy="1" r="1" fill="#2e241e"/><circle cx="12" cy="3" r="1.5" fill="#f3c5a8"/></g>';
+  }
+  if(total>=100){
+    svg+='<g class="g-owl" data-gact="animal" transform="translate(286 178)"><ellipse cx="0" cy="0" rx="8" ry="10" fill="#8d6f58"/><circle cx="-3.2" cy="-3" r="3.2" fill="#fff6e8"/><circle cx="3.2" cy="-3" r="3.2" fill="#fff6e8"/><circle cx="-3.2" cy="-3" r="1.4" fill="#3b2d24"/><circle cx="3.2" cy="-3" r="1.4" fill="#3b2d24"/><path d="M0 0 l-2.2 2.6 L2.2 2.6 Z" fill="#f0b25c"/><path d="M-6 -8 q2 -4 4 -1 M6 -8 q-2 -4 -4 -1" stroke="#6f5341" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>';
+  }
+  if(total>=150){
+    svg+='<g class="g-deer" data-gact="animal" transform="translate(318 220)"><ellipse cx="0" cy="2" rx="12" ry="6" fill="#c79b6b"/><path d="M8 0 Q12 -10 12 -16" stroke="#c79b6b" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="13" cy="-18" r="4.2" fill="#c79b6b"/><circle cx="14.5" cy="-19" r=".9" fill="#3a2b22"/><path d="M12 -22 l-3 -6 m3 3 l4 -4 m-6 1 l-3 -3" stroke="#a87c52" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M-6 7 l0 10 m5 -10 l0 10 m6 -10 l0 10 m5 -10 l0 10" stroke="#b2855a" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-11" cy="0" rx="2.6" ry="2" fill="#fff6ea"/></g>';
+  }
+  /* 番茄树（0 个番茄时只显示种子） */
+  if(total>=1){
   svg+='<ellipse cx="'+trunkX+'" cy="'+(groundY+6)+'" rx="'+(44+22*h).toFixed(0)+'" ry="9" fill="#2f5a35" opacity=".16"/>';
   const tw=6+10*h, topY=groundY-(64+56*h);
-  svg+='<g class="g-tree-sway" style="transform-origin:'+trunkX+'px '+groundY+'px">';
+  svg+='<g class="g-tree-sway" data-gact="tree" style="transform-origin:'+trunkX+'px '+groundY+'px">';
   svg+='<path d="M'+trunkX+' '+groundY+' C'+(trunkX-2)+' '+(groundY-30).toFixed(0)+' '+(trunkX+2)+' '+(topY+20).toFixed(0)+' '+trunkX+' '+topY.toFixed(0)+'" stroke="url(#gTrunk)" stroke-width="'+tw.toFixed(1)+'" stroke-linecap="round" fill="none"/>';
   if(total>=5){
-    svg+='<path d="M'+trunkX+' '+(groundY-34*h).toFixed(0)+' Q'+(trunkX-30)+' '+(groundY-50*h).toFixed(0)+' '+(trunkX-46)+' '+(groundY-64*h).toFixed(0)+'" stroke="#83634a" stroke-width="'+(tw*0.45).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
-    svg+='<path d="M'+trunkX+' '+(groundY-44*h).toFixed(0)+' Q'+(trunkX+30)+' '+(groundY-58*h).toFixed(0)+' '+(trunkX+48)+' '+(groundY-72*h).toFixed(0)+'" stroke="#83634a" stroke-width="'+(tw*0.45).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
+    svg+='<path d="M'+trunkX+' '+(groundY-40*h).toFixed(0)+' Q'+(trunkX-30)+' '+(groundY-58*h).toFixed(0)+' '+(trunkX-46)+' '+(groundY-74*h).toFixed(0)+'" stroke="#83634a" stroke-width="'+(tw*0.45).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
+    svg+='<path d="M'+trunkX+' '+(groundY-50*h).toFixed(0)+' Q'+(trunkX+30)+' '+(groundY-66*h).toFixed(0)+' '+(trunkX+48)+' '+(groundY-82*h).toFixed(0)+'" stroke="#83634a" stroke-width="'+(tw*0.45).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
   }
   if(total>=15){
     svg+='<path d="M'+trunkX+' '+(groundY-54*h).toFixed(0)+' Q'+(trunkX-14)+' '+(groundY-68*h).toFixed(0)+' '+(trunkX-26)+' '+(groundY-96*h).toFixed(0)+'" stroke="#83634a" stroke-width="'+(tw*0.38).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
@@ -4774,27 +4962,65 @@ function renderGarden(){
     if(total<70&&i>5) return;
     const cx=trunkX+c[0]*R, cyy=cy+c[1]*R, rr0=c[2]*R;
     svg+='<circle cx="'+cx.toFixed(1)+'" cy="'+cyy.toFixed(1)+'" r="'+rr0.toFixed(1)+'" fill="url(#gLeaf)" opacity="'+(0.9-i*0.03).toFixed(2)+'" class="g-leaf" style="animation-delay:'+(-i*0.5).toFixed(2)+'s"/>';
+    if(sk==='winter'||watered){
+      svg+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+(cyy-rr0*0.55).toFixed(1)+'" rx="'+(rr0*0.52).toFixed(1)+'" ry="'+(rr0*0.2).toFixed(1)+'" fill="#ffffff" opacity="'+(sk==='winter'?'.5':'.22')+'"/>';
+    }
   });
-  for(let i=0;i<blossoms;i++){
+  const extraBlossom=sk==='spring'?6:0;
+  for(let i=0;i<blossoms+extraBlossom;i++){
     const a=rnd()*Math.PI*2, d=Math.sqrt(rnd())*R*.78, bx=trunkX+Math.cos(a)*d, by=cy+Math.sin(a)*d*.82;
-    svg+='<g class="g-blossom" style="animation-delay:'+(-rnd()*4).toFixed(2)+'s"><circle cx="'+(bx-3.2).toFixed(1)+'" cy="'+(by-1.4).toFixed(1)+'" r="2.5" fill="#ffe0ea"/><circle cx="'+(bx+3.2).toFixed(1)+'" cy="'+(by-1.4).toFixed(1)+'" r="2.5" fill="#ffe0ea"/><circle cx="'+(bx-1.8).toFixed(1)+'" cy="'+(by-3.8).toFixed(1)+'" r="2.5" fill="#fff0f4"/><circle cx="'+(bx+1.8).toFixed(1)+'" cy="'+(by-3.8).toFixed(1)+'" r="2.5" fill="#fff0f4"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="3.4" fill="#fffafc"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="1.4" fill="#ffc0d4"/></g>';
+    svg+='<g class="g-blossom" style="animation-delay:'+(-rnd()*4).toFixed(2)+'s"><circle cx="'+(bx-3.2).toFixed(1)+'" cy="'+(by-1.4).toFixed(1)+'" r="2.5" fill="'+(sk==='winter'?'#ffffff':'#ffe0ea')+'"/><circle cx="'+(bx+3.2).toFixed(1)+'" cy="'+(by-1.4).toFixed(1)+'" r="2.5" fill="'+(sk==='winter'?'#ffffff':'#ffe0ea')+'"/><circle cx="'+bx.toFixed(1)+'" cy="'+(by-3.6).toFixed(1)+'" r="2.5" fill="'+(sk==='winter'?'#ffffff':'#ffe0ea')+'"/><circle cx="'+bx.toFixed(1)+'" cy="'+(by-1.4).toFixed(1)+'" r="1.8" fill="#ffd166"/></g>';
   }
   const fp=[[-.5,.1],[-.15,-.42],[.32,-.28],[.58,.18],[.1,.34],[-.3,.42],[-.7,-.24],[.72,-.12],[0,-.72],[-.42,-.62],[.45,-.62],[-.12,-.05],[.28,.05],[-.62,.38],[.66,.44],[.08,.62],[-.82,.12],[.88,.22]];
   for(let i=0;i<fruits;i++){
     const c=fp[i%fp.length], fx=trunkX+c[0]*R*.9, fy=cy+c[1]*R*.86, tr=i%3===0?1:0, fr=7+tr;
-    svg+='<g class="g-fruit" style="animation-delay:'+(-i*0.37).toFixed(2)+'s"><circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+fr+'" fill="url(#gTomato)"/><circle cx="'+(fx-2.2).toFixed(1)+'" cy="'+(fy-2.4).toFixed(1)+'" r="2.1" fill="#fff" opacity=".55"/><path d="M'+fx.toFixed(1)+' '+(fy-fr-1).toFixed(1)+' l-3.5 -2.2 M'+fx.toFixed(1)+' '+(fy-fr-1).toFixed(1)+' l3.5 -2.2 M'+fx.toFixed(1)+' '+(fy-fr-1).toFixed(1)+' v-2.6" stroke="#3f8f4a" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>';
+    svg+='<g class="g-fruit" style="animation-delay:'+(-i*0.37).toFixed(2)+'s"><circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+fr+'" fill="url(#gTomato)"/><circle cx="'+(fx-2.2).toFixed(1)+'" cy="'+(fy-2.4).toFixed(1)+'" r="2.1" fill="#fff" opacity=".55"/><path d="M'+(fx-3.4).toFixed(1)+' '+(fy-5.6).toFixed(1)+' q3.4 1.8 6.8 0" stroke="#4b9a5b" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>';
+  }
+  if(watered){
+    for(let i=0;i<7;i++){
+      const dx=50+rnd()*250, dy=180+rnd()*46;
+      svg+='<circle class="g-dew" cx="'+dx.toFixed(0)+'" cy="'+dy.toFixed(0)+'" r="'+(1.3+rnd()).toFixed(1)+'" fill="#ffffff" opacity=".8"/>';
+    }
   }
   svg+='</g></g>';
-  const bfCols=['#ffb3c7','#ffd27f','#b8c8ff','#b9f0d0'];
+  }
+  const bfCols=sk==='winter'?['#ffffff','#cfe4ff','#e8f3ff','#ffffff']:['#ffb3c7','#ffd27f','#b8c8ff','#b9f0d0'];
   for(let i=0;i<butterflies;i++){
     const bx=(60+rnd()*250).toFixed(0), by=(118+rnd()*84).toFixed(0), col=bfCols[i%bfCols.length];
-    svg+='<g class="g-bfly" style="--dx:'+(rnd()*30-15).toFixed(0)+'px;animation-duration:'+(7+rnd()*4).toFixed(1)+'s;animation-delay:'+(-rnd()*6).toFixed(1)+'s"><g transform="translate('+bx+' '+by+')"><path class="g-wing wl" d="M0 0 C-10 -10 -16 -2 -8 3 C-4 5 -1 3 0 0Z" fill="'+col+'"/><path class="g-wing wr" d="M0 0 C10 -10 16 -2 8 3 C4 5 1 3 0 0Z" fill="'+col+'"/><path d="M0 -2 v6" stroke="#5b4a4a" stroke-width="1.6" stroke-linecap="round"/></g></g>';
+    svg+='<g class="g-bfly" data-gact="animal" style="--dx:'+(rnd()*30-15).toFixed(0)+'px;animation-duration:'+(7+rnd()*4).toFixed(1)+'s;animation-delay:'+(-rnd()*6).toFixed(1)+'s"><g transform="translate('+bx+' '+by+')"><path class="g-wing wl" d="M0 0 C-10 -10 -16 -2 -8 3 C-4 5 -2 3 0 0Z" fill="'+col+'"/><path class="g-wing wr" d="M0 0 C10 -10 16 -2 8 3 C4 5 2 3 0 0Z" fill="'+col+'"/><path d="M0 -1 L0 6" stroke="#6b5a4a" stroke-width="1.2" stroke-linecap="round"/></g></g>';
   }
-  if(total>=70){
-    for(let i=0;i<10;i++){
-      const sx=(24+rnd()*312).toFixed(0), sy=(96+rnd()*130).toFixed(0);
-      svg+='<circle class="g-spark" cx="'+sx+'" cy="'+sy+'" r="'+(1.2+rnd()*1.5).toFixed(1)+'" fill="#fff3b0" style="animation-delay:'+(-rnd()*4).toFixed(1)+'s"/>';
+  /* 季节氛围粒子 */
+  const petalN=sk==='winter'?16:12;
+  for(let i=0;i<petalN;i++){
+    const px=rnd()*360, py=-10+rnd()*40, dur=(7+rnd()*6).toFixed(1), delay=(-rnd()*10).toFixed(1), drift=(rnd()*50-25).toFixed(0);
+    if(sk==='winter'){
+      svg+='<circle class="g-fall g-snow" cx="'+px.toFixed(0)+'" cy="'+py.toFixed(0)+'" r="'+(1.2+rnd()*1.4).toFixed(1)+'" fill="#fff" style="--drift:'+drift+'px;--dur:'+dur+'s;--delay:'+delay+'s"/>';
+    }else if(sk==='autumn'){
+      const ac=['#f4a261','#e76f51','#ffd166','#d98c4a'][i%4];
+      svg+='<g class="g-fall g-leaf-fall" style="--drift:'+drift+'px;--dur:'+dur+'s;--delay:'+delay+'s"><path transform="translate('+px.toFixed(0)+' '+py.toFixed(0)+')" d="M0 0 Q4 -4 8 0 Q4 4 0 0Z" fill="'+ac+'"/></g>';
+    }else if(sk==='summer'){
+      svg+='<circle class="g-fall g-pollen" cx="'+px.toFixed(0)+'" cy="'+py.toFixed(0)+'" r="'+(1+rnd()).toFixed(1)+'" fill="#fff3a8" style="--drift:'+drift+'px;--dur:'+dur+'s;--delay:'+delay+'s"/>';
+    }else{
+      svg+='<g class="g-fall g-petal" style="--drift:'+drift+'px;--dur:'+dur+'s;--delay:'+delay+'s"><ellipse transform="translate('+px.toFixed(0)+' '+py.toFixed(0)+')" rx="2.6" ry="1.4" fill="'+(i%3===0?'#ffd6e3':'#ffb7cb')+'"/></g>';
     }
+  }
+  /* 夜色遮罩（月亮、星星、萤火虫画在遮罩之上） */
+  if(night||dusk){
+    svg+='<rect x="0" y="0" width="360" height="290" fill="'+(night?'#13254f':'#5b3a2a')+'" opacity="'+(night?'.18':'.06')+'" pointer-events="none"/>';
+  }
+  if(night){
+    svg+='<g class="g-sun-group" data-gact="sky"><circle cx="298" cy="54" r="42" fill="url(#gMoonGlow)" class="g-pulse"/><path d="M304 38 A18 18 0 1 0 312 66 A14 14 0 1 1 304 38Z" fill="#fff4cf"/></g>';
+    for(let i=0;i<16;i++){
+      const sx=rnd()*330+10, sy=rnd()*105+8;
+      svg+='<circle class="g-star" cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" r="'+(0.8+rnd()*1.2).toFixed(1)+'" fill="#fff7cf" style="animation-delay:'+(-rnd()*4).toFixed(1)+'s"/>';
+    }
+  }else if(dusk){
+    for(let i=0;i<5;i++){ const sx=rnd()*320+15, sy=rnd()*70+5; svg+='<circle class="g-star" cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" r="'+(0.8+rnd()*.8).toFixed(1)+'" fill="#fff7cf" style="animation-delay:'+(-rnd()*4).toFixed(1)+'s"/>'; }
+  }
+  const ffN=(total>=70)?12:((night&&total>=15)?6:0);
+  for(let i=0;i<ffN;i++){
+    const fx=rnd()*320+20, fy=130+rnd()*110, dur=(3.6+rnd()*3).toFixed(1), dx=(rnd()*24-12).toFixed(0);
+    svg+='<g class="g-firefly" style="--dx:'+dx+'px;--dur:'+dur+'s;animation-delay:'+(-rnd()*5).toFixed(1)+'s"><circle cx="'+fx.toFixed(0)+'" cy="'+fy.toFixed(0)+'" r="5" fill="#fff3a0" opacity=".22"/><circle cx="'+fx.toFixed(0)+'" cy="'+fy.toFixed(0)+'" r="1.6" fill="#ffec8a"/></g>';
   }
   if(total<1){
     svg+='<g class="g-seed"><ellipse cx="'+trunkX+'" cy="'+(groundY-4)+'" rx="6" ry="4.5" fill="#a9885c"/></g>';
@@ -4804,13 +5030,24 @@ function renderGarden(){
 
   const chips=$('#gardenChips');
   if(chips){
-    chips.innerHTML='<span class="g-chip">🍅 今日 <b>'+m.today+'</b></span>'+
+    chips.innerHTML='<span class="g-chip">'+SZ.e+' '+SZ.n+'</span>'+
+      '<span class="g-chip">🍅 今日 <b>'+m.today+'</b></span>'+
       '<span class="g-chip">🌸 花朵 <b>'+flowers+'</b></span>'+
       '<span class="g-chip">🦋 蝴蝶 <b>'+butterflies+'</b></span>'+
-      (fruits?'<span class="g-chip">🍅 果实 <b>'+fruits+'</b></span>':'<span class="g-chip g-chip-soft">'+stage.sub+'</span>');
+      '<span class="g-chip">🐾 访客 <b>'+visitorCount+'/'+GARDEN_VISITORS.length+'</b></span>'+
+      (fruits?'<span class="g-chip">🍅 果实 <b>'+fruits+'</b></span>':'')+
+      (watered?'<span class="g-chip g-chip-soft">💧 今日已浇水</span>':'');
   }
-  const gw=$('#gardenWeather'); if(gw) gw.textContent=total>=150?'🌳 果园繁茂':(total>=70?'🍅 硕果累累':(total>=35?'🌸 花开正盛':(total>=1?'☀️ 晴朗':'🌱 待播种')));
-
+  const gw=$('#gardenWeather');
+  if(gw) gw.textContent=SZ.e+' '+SZ.n+' · '+(night?'🌙 夜色':(dusk?'🌆 黄昏':(total>=150?'🌳 果园繁茂':(total>=70?'🍅 硕果累累':(total>=35?'🌸 花开正盛':(total>=1?'☀️ 晴朗':'🌱 待播种'))))));
+  /* 工具栏状态 */
+  if(typeof $==='function'){
+    $$('#gardenSeasons button').forEach(function(b){ b.classList.toggle('on',(S.gardenSeason||'auto')===b.dataset.season); });
+    const wb=$('#gardenWaterBtn'); if(wb){ wb.textContent=watered?'💧 已浇水':'💧 浇水'; wb.classList.toggle('done',watered); }
+    const nb=$('#gardenNightBtn'); if(nb){ nb.textContent=S.gardenNight?'☀️ 白天':'🌙 夜景'; nb.classList.toggle('on',!!S.gardenNight); }
+  }
+  renderGardenAlbum(total);
+  const gb=$('#gardenBubble'); if(gb&&!gb.textContent) gb.textContent='';
   const year=new Date().getFullYear(),wrap=$('#yearGrid');
   if(!own('feat:year')){
     wrap.innerHTML=''; $('#yearSum').textContent='未解锁';
@@ -5714,6 +5951,74 @@ function ensureV233Dom(){
   }
 }
 ensureV233Dom();
+
+function ensureV234Dom(){
+  const scene=document.querySelector('#v-garden .garden-scene');
+  if(scene){
+    const stage=scene.querySelector('.garden-stage');
+    if(stage&&!$('#gardenBubble')){ const b=document.createElement('div'); b.className='garden-bubble'; b.id='gardenBubble'; stage.appendChild(b); }
+    if(!$('#gardenToolbar')){
+      const tb=document.createElement('div'); tb.className='garden-toolbar'; tb.id='gardenToolbar';
+      tb.innerHTML='<div class="garden-seasons" id="gardenSeasons"><button type="button" data-season="auto">自动</button><button type="button" data-season="spring">🌸 春</button><button type="button" data-season="summer">☀️ 夏</button><button type="button" data-season="autumn">🍂 秋</button><button type="button" data-season="winter">❄️ 冬</button></div>'+
+        '<div class="g-tool-actions"><button type="button" class="g-tool-btn" id="gardenWaterBtn">💧 浇水</button><button type="button" class="g-tool-btn" id="gardenNightBtn">🌙 夜景</button></div>';
+      const head=scene.querySelector('.garden-head');
+      if(head&&head.parentNode) head.parentNode.insertBefore(tb,head.nextSibling); else scene.insertBefore(tb,scene.firstChild);
+      $$('#gardenSeasons button').forEach(function(btn){
+        btn.onclick=function(){
+          S.gardenSeason=btn.dataset.season; save();
+          try{ renderGarden(); }catch(e){}
+          const k=gardenSeasonKey();
+          const meta=(GARDEN_SEASONS[k]||GARDEN_SEASONS.spring);
+          if(typeof gardenSay==='function') gardenSay(btn.dataset.season==='auto'?('已跟随当前季节：'+meta.n+'日花园'):('花园已切换到 '+meta.e+' '+meta.n+'日模式'),2600);
+          toast(btn.dataset.season==='auto'?'🌸 季节已设为自动跟随':'已切换到 '+meta.e+' '+meta.n+' 季花园');
+        };
+      });
+      const wb=$('#gardenWaterBtn');
+      if(wb) wb.onclick=function(){
+        if(gardenWatered()){ toast('今天已经浇过水啦，明天再来 💧'); gardenSay('今天的水已经喝够啦，叶子亮晶晶的～'); return; }
+        S.gardenWatered=dkey(new Date()); S.gardenCare=(+S.gardenCare||0)+1; save();
+        try{ renderGarden(); }catch(e){}
+        if(stage){ stage.classList.add('watering'); setTimeout(function(){ stage.classList.remove('watering'); },1200); }
+        gardenSay('哗啦啦——喝饱水啦，今天也要好好长大 💧',3600);
+        toast('💧 浇水完成，花园喝饱啦');
+      };
+      const nb=$('#gardenNightBtn');
+      if(nb) nb.onclick=function(){
+        S.gardenNight=!S.gardenNight; save();
+        try{ renderGarden(); }catch(e){}
+        toast(S.gardenNight?'🌙 已切换到花园夜景':'☀️ 已恢复自然光线');
+        gardenSay(S.gardenNight?'夜色降临，星星和萤火虫都出来了 ✨':'阳光回来了，花园又亮起来啦 ☀️',3000);
+      };
+    }
+    const svg=$('#treeSvg');
+    if(svg&&!svg._boundPoke){
+      svg._boundPoke=true;
+      svg.addEventListener('click',function(e){
+        const g=e.target&&e.target.closest?e.target.closest('[data-gact]'):null;
+        const kind=g?g.getAttribute('data-gact'):'tree';
+        gardenPoke(kind,e);
+      });
+    }
+  }
+  const albumHost=$('#v-garden .garden-scene');
+  if(albumHost&&!$('#gardenAlbumCard')){
+    const card=document.createElement('div'); card.className='card chart garden-album-card'; card.id='gardenAlbumCard';
+    card.innerHTML='<div class="sec-head"><h2>🐾 花园访客图鉴</h2><span id="gardenAlbumMeta">已遇见 0 / '+GARDEN_VISITORS.length+'</span></div>'+
+      '<div class="garden-album-sub">完成更多番茄，会有小访客陆续来到你的花园；点一点已解锁的访客看看它的故事。</div>'+
+      '<div class="garden-album-grid" id="gardenAlbum"></div>';
+    albumHost.parentNode.insertBefore(card,albumHost.nextSibling);
+    const grid=card.querySelector('#gardenAlbum');
+    if(grid) grid.addEventListener('click',function(e){
+      const it=e.target&&e.target.closest?e.target.closest('.ga-item'):null; if(!it) return;
+      const v=GARDEN_VISITORS.find(function(x){ return x.id===it.dataset.v; }); if(!v) return;
+      const total=metrics().total;
+      if(total>=v.at){ toast(v.e+' '+v.n+'：'+v.desc); gardenSay(v.e+' '+v.n+' 来啦：'+v.desc,3600); }
+      else { toast('再完成 '+(v.at-total)+' 个番茄，'+v.e+' '+v.n+' 就会来做客啦'); }
+    });
+  }
+  try{ if(document.querySelector('#v-garden.active')&&typeof renderGarden==='function') renderGarden(); }catch(e){}
+}
+ensureV234Dom();
 
 const PRESETS={classic:[25,5,15,4],deep:[50,10,20,2],sprint:[15,3,10,4],pomodoro2:[35,8,20,3]};
 
