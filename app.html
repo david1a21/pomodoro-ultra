@@ -1626,7 +1626,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 @keyframes crownBob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-8deg)}50%{transform:translateX(-50%) translateY(-2px) rotate(4deg)}}
 .pet-aura{position:absolute;inset:-5px;border-radius:50%;border:1.6px dashed var(--accent);opacity:.55;animation:spin 9s linear infinite;pointer-events:none}
 .pet-bubble{
-  position:absolute;left:50%;top:6px;z-index:8;max-width:min(228px,76vw);padding:7px 11px;border-radius:13px;
+  position:absolute;left:50%;top:-6px;z-index:8;max-width:min(236px,78vw);padding:7px 11px;border-radius:13px;
   background:var(--card2);color:var(--text);font-size:11px;font-weight:650;line-height:1.45;text-align:center;
   box-shadow:0 8px 20px rgba(40,30,20,.14),0 0 0 1px var(--line);
   opacity:0;pointer-events:none;transform:translate(-50%,6px) scale(.9);transform-origin:50% 100%;
@@ -1734,9 +1734,63 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 .pet-sheet-prev{display:flex;justify-content:center;margin-bottom:8px}
 .pet-sheet-prev svg{width:108px;height:108px;overflow:visible}
 
+/* ============================================================
+   v2.3.1 · 伙伴 3.0（成长阶段形态 / 多互动 / 专注提醒）+ 订阅折叠
+   ============================================================ */
+.pet.wiggle{animation:petWiggle .8s ease-in-out}
+@keyframes petWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg) scale(1.04)}45%{transform:rotate(8deg) scale(1.05)}70%{transform:rotate(-5deg) scale(1.02)}}
+.pet.nod{animation:petNod .7s ease-in-out}
+@keyframes petNod{0%,100%{transform:translateY(0)}30%{transform:translateY(-4px) scale(1.04)}60%{transform:translateY(0) scale(.98)}}
+.pet.eat{animation:petEat .8s ease-in-out}
+@keyframes petEat{0%,100%{transform:scale(1)}20%{transform:scale(1.1,.9)}40%{transform:scale(.94,1.08)}60%{transform:scale(1.07,.95)}80%{transform:scale(.98,1.02)}}
+.pet.play{animation:petPlay 1s cubic-bezier(.34,1.56,.64,1)}
+@keyframes petPlay{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-12deg) scale(1.08)}60%{transform:translateY(-4px) rotate(10deg)}80%{transform:translateY(-7px) rotate(-4deg)}100%{transform:translateY(0) rotate(0)}}
+.pet.evolve{animation:petEvolve 1.5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes petEvolve{0%{transform:scale(.8) rotate(-8deg);filter:brightness(1)}25%{transform:scale(1.22) rotate(6deg);filter:brightness(1.45) drop-shadow(0 0 16px var(--accent))}50%{transform:scale(1.05) rotate(-4deg);filter:brightness(1.15)}75%{transform:scale(1.15) rotate(3deg);filter:brightness(1.25) drop-shadow(0 0 12px var(--accent))}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+.ps-stage-halo{animation:psHalo 2.8s ease-in-out infinite}
+@keyframes psHalo{0%,100%{opacity:.35}50%{opacity:.9}}
+.ps-stage-glow{animation:psGlow 3.2s ease-in-out infinite}
+@keyframes psGlow{0%,100%{opacity:.05}50%{opacity:.16}}
+.ps-stage-wings path{transform-box:fill-box;transform-origin:center;animation:psWing 2.4s ease-in-out infinite alternate}
+.ps-stage-crown{animation:psCrown 2.6s ease-in-out infinite}
+@keyframes psCrown{0%,100%{opacity:.85;filter:brightness(1)}50%{opacity:1;filter:brightness(1.18) drop-shadow(0 0 4px #ffe08a)}}
+.ps-stage-bow path{animation:psBow 3s ease-in-out infinite alternate}
+@keyframes psBow{from{opacity:.7}to{opacity:1}}
+.pet-fx{position:absolute;z-index:9;font-size:19px;line-height:1;pointer-events:none;animation:petFxUp 1.15s ease-out forwards;filter:drop-shadow(0 2px 4px rgba(0,0,0,.14))}
+@keyframes petFxUp{0%{opacity:0;transform:translateY(6px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-48px) scale(1.18) rotate(10deg)}}
+.pet-home-stage.stage-react{animation:stageReact .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes stageReact{0%{transform:scale(1)}30%{transform:scale(1.06) rotate(-2deg)}60%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
+.pet-home-stage.evolve{animation:stageEvolve 1.5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes stageEvolve{0%{box-shadow:inset 0 0 0 1px var(--line)}30%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent),0 10px 26px color-mix(in srgb,var(--accent) 35%,transparent);transform:scale(1.04)}100%{box-shadow:inset 0 0 0 1px var(--line);transform:scale(1)}}
+.pet-home-say{display:none;margin-top:10px;padding:9px 12px;border-radius:13px;background:color-mix(in srgb,var(--accent) 10%,var(--track));border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:11.5px;line-height:1.55;color:var(--text);font-weight:600}
+.pet-home-say.show{display:block;animation:fadeUp .25s ease}
+.pet-home-say::before{content:"💬 ";opacity:.8}
+.pet-stage-track{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;margin:7px 0 1px;position:relative}
+.pet-stage-track::before{content:"";position:absolute;left:9%;right:9%;top:9px;height:2px;background:var(--track);border-radius:2px}
+.pst{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:0}
+.pst i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;background:var(--track);color:var(--muted);box-shadow:0 0 0 2px var(--card2);transition:background .3s,transform .3s}
+.pst.done i{background:color-mix(in srgb,var(--accent) 28%,var(--track));color:var(--accent)}
+.pst.now i{background:var(--accent);color:#fff;box-shadow:0 0 0 2px var(--card2),0 3px 8px color-mix(in srgb,var(--accent) 42%,transparent);animation:pstPulse 2.2s ease-in-out infinite}
+.pst b{font-size:7.5px;font-weight:600;color:var(--muted);white-space:nowrap;letter-spacing:-.2px}
+.pst.now b{color:var(--accent);font-weight:800}
+.pst.done b{color:var(--text)}
+@keyframes pstPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.pet-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.pet-actions .ghost.sm{width:100%;padding:8px 4px;border-radius:12px;font-size:11px;white-space:nowrap}
+.pet-actions .ghost.sm:active{transform:scale(.95)}
+.pet-actions-hint{font-size:9.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.4}
+:root[data-motion="reduced"] .pet.wiggle,:root[data-motion="reduced"] .pet.nod,:root[data-motion="reduced"] .pet.eat,:root[data-motion="reduced"] .pet.play,:root[data-motion="reduced"] .pet.evolve,:root[data-motion="reduced"] .pet-fx,:root[data-motion="reduced"] .ps-stage-halo,:root[data-motion="reduced"] .ps-stage-glow,:root[data-motion="reduced"] .ps-stage-wings path,:root[data-motion="reduced"] .ps-stage-crown,:root[data-motion="reduced"] .pst.now i,:root[data-motion="reduced"] .pet-home-stage.stage-react,:root[data-motion="reduced"] .pet-home-stage.evolve{animation:none!important}
+
+/* 伙伴小屋舞台：随成长阶段变化的底色与光感 */
+.pet-home-stage[data-stage="1"]{background:radial-gradient(circle at 50% 32%,#eaf5dc,var(--track))}
+.pet-home-stage[data-stage="2"]{background:radial-gradient(circle at 50% 32%,#fff0d0,var(--track));box-shadow:inset 0 0 0 1px var(--line),0 6px 16px rgba(255,180,90,.12)}
+.pet-home-stage[data-stage="3"]{background:radial-gradient(circle at 50% 32%,#fff0c9,#ffe4dd 70%,var(--track));box-shadow:inset 0 0 0 1.5px #f5cf70,0 8px 20px rgba(255,180,90,.18)}
+.pet-home-stage[data-stage="4"]{background:radial-gradient(circle at 50% 30%,#fff6d6,#ffe0d8 55%,#f4dcff);box-shadow:inset 0 0 0 2px #f0c061,0 10px 26px rgba(255,170,90,.26)}
+.pet-home-stage .pet-crown{display:none}
+
 </style>
 <script>
-window.APP_VERSION='2.3.0';
+window.APP_VERSION='2.3.1';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2109,7 +2163,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.0</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.1</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2475,9 +2529,9 @@ function petSmile(cx,cy,w,col){
   col=col||'#5b4033';
   return '<path d="M'+(cx-w)+' '+cy+' Q'+cx+' '+(cy+w*.62)+' '+(cx+w)+' '+cy+'" stroke="'+col+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
 }
-function petSVG(id){
+function petSVG(id, stage){
   if(id==='none'||!PET_ART[id]) return '';
-  const c=PET_ART[id], gid='pg'+(++_petSeq), g2id='pb'+_petSeq, sp=c.special;
+  const c=PET_ART[id], gid='pg'+(++_petSeq), g2id='pb'+_petSeq, sp=c.special, ac=c.accent||c.b2||'#ffb07a';
   let defs='<defs><radialGradient id="'+gid+'" cx="38%" cy="28%" r="82%"><stop offset="0%" stop-color="'+c.b+'"/><stop offset="100%" stop-color="'+c.b2+'"/></radialGradient><linearGradient id="'+g2id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+c.b+'"/><stop offset="100%" stop-color="'+c.b2+'"/></linearGradient></defs>';
   let body='';
   if(sp==='rocket'){
@@ -2581,54 +2635,207 @@ function petSVG(id){
       (c.snout?'<ellipse cx="60" cy="66" rx="7" ry="5" fill="#4a3a30"/><ellipse cx="60" cy="64" rx="3" ry="2" fill="#2b2018"/>':'')+
       '</g>';
   }
-  return '<svg viewBox="0 0 120 120" class="ps-svg" aria-hidden="true">'+defs+body+'</svg>';
+  const stg=Math.max(0,Math.min(4,stage||0));
+  const k=[0.9,0.95,1,1.045,1.085][stg];
+  const wgid='pw'+_petSeq;
+  defs=defs.replace('</defs>','<linearGradient id="'+wgid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff9e8"/><stop offset="55%" stop-color="#ffe08a"/><stop offset="100%" stop-color="'+ac+'"/></linearGradient></defs>');
+  let back='', front='';
+  if(stg>=1){
+    front+='<path class="ps-spark" d="M22 28 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd35c"/>'+
+      '<path class="ps-spark s2" d="M100 26 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff3b0"/>';
+  }
+  if(stg>=2){
+    front+='<g class="ps-stage-bow" transform="translate(98 22) rotate(12)"><path d="M0 0 L-14 -8 L-14 8 Z" fill="#ff8a65" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 0 L14 -8 L14 8 Z" fill="#ff8a65" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle r="4" fill="#ffe08a" stroke="#fff" stroke-width="1.5"/></g>'+
+      '<circle cx="27" cy="78" r="4.2" fill="#ffd35c" opacity=".9" class="ps-spark s2"/>';
+  }
+  if(stg>=3){
+    back+='<ellipse cx="60" cy="9" rx="24" ry="5.5" fill="none" stroke="#ffd35c" stroke-width="3.2" opacity=".8" class="ps-stage-halo"/>'+
+      '<g class="ps-stage-wings"><path d="M56 46 C22 16 0 36 8 62 C14 82 38 86 60 72 Z" fill="url(#'+wgid+')" stroke="#ffd35c" stroke-width="1.6" opacity=".78"/><path d="M64 46 C98 16 120 36 112 62 C106 82 82 86 60 72 Z" fill="url(#'+wgid+')" stroke="#ffd35c" stroke-width="1.6" opacity=".78"/><path d="M54 52 C30 32 14 44 18 60 C22 72 38 76 54 66 Z" fill="#fff" opacity=".32"/><path d="M66 52 C90 32 106 44 102 60 C98 72 82 76 66 66 Z" fill="#fff" opacity=".32"/></g>';
+  }
+  if(stg>=4){
+    back+='<g class="ps-stage-wings big"><path d="M56 42 C14 4 -10 32 2 66 C10 92 40 92 60 74 Z" fill="url(#'+wgid+')" stroke="#ffd35c" stroke-width="1.8" opacity=".55"/><path d="M64 42 C106 4 130 32 118 66 C110 92 80 92 60 74 Z" fill="url(#'+wgid+')" stroke="#ffd35c" stroke-width="1.8" opacity=".55"/></g>';
+    front+='<circle cx="60" cy="62" r="54" fill="url(#'+wgid+')" opacity=".16" class="ps-stage-glow"/>'+
+      '<g class="ps-stage-crown" transform="translate(60 8) scale(1.05)"><path d="M-11 3 L-12 -9 L-5 -3 L0 -12 L5 -3 L12 -9 L11 3 Z" fill="#ffd35c" stroke="#e8961a" stroke-width="1.3" stroke-linejoin="round"/><circle cx="0" cy="-1" r="2" fill="#ff7a59"/><circle cx="-8" cy="-3" r="1.2" fill="#fff"/><circle cx="8" cy="-3" r="1.2" fill="#fff"/></g>'+
+      '<path class="ps-spark" d="M14 42 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd35c"/>'+
+      '<path class="ps-spark s2" d="M104 38 l1.8 4.5 4.5 1.8 -4.5 1.8 -1.8 4.5 -1.8 -4.5 -4.5 -1.8 4.5 -1.8z" fill="#ffd35c"/>'+
+      '<path class="ps-spark" d="M98 96 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#fff3b0"/>';
+  }
+  return '<svg viewBox="0 0 120 120" class="ps-svg ps-stage-'+stg+'" aria-hidden="true">'+defs+back+'<g class="ps-all" transform="translate(60 104) scale('+k+') translate(-60 -104)">'+body+'</g>'+front+'</svg>';
 }
 
-/* 伙伴亲密度 / 对话 / 互动 */
-let _petReactT=null, _petBubbleT=null;
-function petHome(){ if(!DB.petHome) DB.petHome={xp:0,day:'',pets:0}; if(!DB.petHome.day){ DB.petHome.day=''; DB.petHome.pets=0; } return DB.petHome; }
-function petLevel(xp){ return Math.min(99,1+Math.floor(xp/20)); }
-function petTitle(lv){ return lv>=10?'灵魂搭子':(lv>=6?'默契搭档':(lv>=3?'熟悉的伙伴':'初次见面')); }
+/* 伙伴 3.0：成长阶段 / 亲密度 / 丰富对话与互动 */
+const PET_STAGES=[
+  {n:'萌芽期',min:0,max:25,icon:'🌱',desc:'刚认识你，还有点害羞'},
+  {n:'成长期',min:25,max:70,icon:'🌿',desc:'越来越黏人，会主动找你搭话'},
+  {n:'活泼期',min:70,max:140,icon:'✨',desc:'活力满满，围着计时环转圈'},
+  {n:'闪耀期',min:140,max:250,icon:'⭐',desc:'眼里有光，会认真给你打气'},
+  {n:'传说期',min:250,max:Infinity,icon:'👑',desc:'最默契的终身搭子，无所不能'}
+];
+const PET_FAV={cat:'小鱼干',dog:'骨头饼干',fox:'小饭团',panda:'竹子小饼',dragon:'火龙果',penguin:'小银鱼',owl:'坚果',axolotl:'小虾米',turtle:'生菜叶',plant:'阳光露水',jelly:'海盐汽水',moon:'月光糖',rocket:'星尘能量棒',whale:'磷虾小饼',butterfly:'花蜜',mushroom:'森林露珠',sunflower:'葵花籽'};
+function petStageIdx(xp){ xp=Math.max(0,+xp||0); for(let i=PET_STAGES.length-1;i>=0;i--){ if(xp>=PET_STAGES[i].min) return i; } return 0; }
+function petStageInfo(xp){ const i=petStageIdx(xp),sg=PET_STAGES[i],nx=PET_STAGES[i+1]||null; return {i:i,n:sg.n,icon:sg.icon,desc:sg.desc,min:sg.min,next:nx?nx.min:null,nextName:nx?nx.n:'',pct:nx?Math.max(0,Math.min(100,Math.round((xp-sg.min)/(nx.min-sg.min)*100))):100}; }
+let _petLastLine='';
+function _pickLine(a){ if(!a||!a.length) return ''; let t=a[Math.floor(Math.random()*a.length)]; if(a.length>1&&t===_petLastLine){ t=a[(a.indexOf(t)+1)%a.length]; } _petLastLine=t; return t; }
 function petLines(kind){
-  const map={
-    idle:['今天也一起加油吧～','点我一下，我会更开心','准备好了吗？我在等你','慢慢来，不着急','专注一点点，也是在前进'],
-    focus:['我在旁边陪着你哦','别看我，看你的事～','这一小段，只做一件事','我帮你看着时间','嘘——进入专注啦'],
-    brk:['休息一下，喝口水吧','伸个懒腰～','看看远处，眼睛会谢谢你','我陪你发会儿呆'],
-    done:['太棒啦！击个掌 ✋','又完成一个，好厉害！','你专注的样子最好看','奖励自己休息一下吧～'],
-    happy:['嘿嘿，好舒服～','再摸摸～','亲密度 +1 ✨','我一直都在哦']
+  const hr=new Date().getHours();
+  const tod=hr<6?'night':(hr<11?'morning':(hr<14?'noon':(hr<18?'afternoon':(hr<23?'evening':'night'))));
+  const P={
+    greet:{
+      morning:['早上好呀，今天也从一个小番茄开始吧 ☀️','睡醒啦？我已经等你一会儿了～','新的一天，先来一件小事吧'],
+      noon:['中午好～吃饱了再一起专注吧','午安，想先眯一会儿还是继续加油？'],
+      afternoon:['下午好，犯困的话先喝口水～','又见面啦，今天状态怎么样？'],
+      evening:['晚上好，今天辛苦啦 🌙','夜猫子模式启动？我陪你安静一会儿'],
+      night:['这么晚还没睡呀，我轻轻陪着你 🌙','夜深了，做完这一轮就去休息吧'],
+      any:['我在这儿呢，今天也一起加油吧 🐾','伸个懒腰，然后开始吧！','看见你回来我就开心～']
+    },
+    idle:['今天也一起加油吧～','点我一下，我会更开心','准备好了吗？我在等你','慢慢来，不着急','专注一点点，也是在前进','发什么呆呢？在想什么呀','我刚刚数了数计时环上的光，好漂亮','要不要先定一个很小的目标？','喝口水吧，别忙到忘了自己','你认真做事的时候特别帅/美','我一直都在这里，不会走的','想聊天的话，点「聊天」呀！','今天有什么想完成的事吗？','没事，发会儿呆也是休息'],
+    focus:['我在旁边陪着你哦','别看我，看你的事～','这一小段，只做一件事','我帮你看着时间','嘘——进入专注啦','把这一页看完，我们再说别的','我安静陪着你，你也安心做事'],
+    reminder:['眼睛回来啦，这一轮还没结束哦 👀','别刷手机啦，我盯着你呢！','深呼吸，把注意力放回眼前这件事','再坚持一小会儿，我陪你一起','说好的只做这一件事，不许偷偷溜走哦','分心也没关系，现在回来就好 💪','把手机翻过去吧，我帮你看着时间','计时环还在走，别让它白走呀','我在计时环里给你加油 📣','这一分钟也值得认真对待','要不要把下一步写下来，然后只做那一步？','慢慢来，但别停下来','你已经坐在这里了，很棒，继续～','抬头看一眼进度，再低头做眼前的事','如果卡住了，先做最简单的那一步'],
+    last:['最后不到一分钟啦，冲刺！🔥','马上就好，稳住这一下！','再坚持几十秒，就完成啦 ⏳'],
+    brk:['休息一下，喝口水吧 💧','伸个懒腰～','看看远处，眼睛会谢谢你','我陪你发会儿呆','休息不是偷懒，是为了下一轮更稳','起来走两步吧，肩膀会舒服很多'],
+    done:['太棒啦！击个掌 ✋','又完成一个，好厉害！','你专注的样子最好看','奖励自己休息一下吧～','这一颗番茄真香 🍅','完成！我在心里给你放了一朵烟花 🎉','稳扎稳打，今天又前进了一步','辛苦啦，记得到处走走'],
+    happy:['嘿嘿，好舒服～','再摸摸～','亲密度 +1 ✨','我一直都在哦','被你摸得暖乎乎的 💛'],
+    pet:['嘿嘿，好舒服～','再摸摸～','你的手好暖呀','蹭蹭你 💛','被你摸得有点害羞啦','最喜欢你了！','别停呀，再摸一下～','我今天也乖乖的','偷偷告诉你，你的专注时长我都记着呢'],
+    petFull:['今天摸够啦，明天再来～','被摸 5 次已经晕乎乎的啦，明天继续 💛','再摸就要收费啦，嘿嘿（骗你的）'],
+    feedFull:['吃不下啦，肚子圆滚滚的～','留着明天再喂我吧，嘿嘿'],
+    playFull:['玩累啦，让我歇一会儿～','今天玩够咯，我们专注一会儿吧'],
+    feed:['啊呜，最爱这个了！','谢谢你，我吃得饱饱的 💛','咔嚓咔嚓，真香～','这是我最喜欢的食物之一！','吃饱啦，现在力气满满','你喂的比什么都好吃','幸福就是现在这样～','嗝～稍微有点撑'],
+    play:['接住啦！再来再来～','嘿嘿，你抛得真准','跑起来跑起来！','玩得超开心！再陪我一会儿','我跳得高不高？','球球滚到哪里去了呀','和你玩什么都好玩'],
+    talk:['今天有什么让你开心的小事吗？','如果不想说话，我就安静陪着你','你平时喜欢听什么歌呀？','我觉得专注的你很酷','好想去看一次海呀','别给自己太大压力，你已经做得很好了','今天的目标是什么？说出来会更有动力','我刚刚做了个梦，梦见我们在花园里晒太阳','你喜欢下雨天还是晴天？','喝口水、眨眨眼，然后继续吧','无论今天完成多少，你都很棒','我学了一句新的话：一次只做一件事','如果累了，就看看窗外吧','陪我聊会儿天，是不是放松了一点？','你笑起来一定很好看','我永远不会嫌你话多','明天的你，会感谢今天认真专注的你','想不想试试新的专注模式？','我发现一个秘密：开始五分钟之后就不难了','慢慢来，我们有的是时间'],
+    levelup:['我们更亲密了一点！','升到新等级啦，好开心～','嘿嘿，我好像更喜欢你了','看出来了吗？我长大了一点点'],
+    evolve:['我进化到新形态啦！快看看我～','感觉全身充满了力量 ✨','谢谢你一直陪着我，我会变得更好看！','哇，我长大啦！'],
+    start:['开始啦！我们只做这一件事','我进入陪伴模式，加油！','手机放远一点，我陪你专心做事','冲呀！我会帮你守着时间'],
+    pause:['暂停一下也没关系，记得回来哦','休息一会儿，我在这里等你','喝口水，活动一下再继续吧'],
+    back:['回来啦！我们继续把这一轮做完吧','刚才去哪儿啦？我一直在等你哦','收收心，接着专注吧 👀'],
+    skip:['没关系，调整好状态再出发','跳过也算一种选择，下一轮我们再来'],
+    breakDone:['休息结束，我满血回来啦！','准备好下一轮了吗？'],
+    night:['早点休息吧，明天我再陪你','夜深了，记得别熬太晚 🌙'],
+    morning:['早上好！今天也要元气满满']
   };
-  const a=map[kind]||map.idle; return a[Math.floor(Math.random()*a.length)];
+  if(kind==='greet'||kind==='idle'||kind==='talk'){ if(kind==='greet'){ const arr=(P.greet[tod]||[]).concat(P.greet.any); return _pickLine(arr); } return _pickLine(P[kind]||P.idle); }
+  return _pickLine(P[kind]||P.idle);
 }
+let _petReactT=null, _petBubbleT=null, _petEvolveT=null;
+function petHome(){
+  if(!DB.petHome) DB.petHome={xp:0,day:'',pets:0};
+  const h=DB.petHome, today=dkey(new Date());
+  if(!h.acts||h.acts.d!==today) h.acts={d:today,tap:0,feed:0,play:0,talk:0};
+  if(h.day!==today){ h.day=today; h.pets=0; }
+  return h;
+}
+function petLevel(xp){ return Math.min(99,1+Math.floor(xp/20)); }
+function petTitle(lv){ return lv>=18?'灵魂搭子':(lv>=12?'默契搭档':(lv>=6?'熟悉的伙伴':(lv>=3?'慢慢熟悉的伙伴':'初次见面'))); }
 function petMood(){ try{ if(st&&st.running) return isFocus()?'focus':'brk'; if(st&&!isFocus()) return 'brk'; }catch(e){} return 'idle'; }
 function showPetBubble(txt,ms){
-  const b=$('#petBubble'); if(!b) return;
-  b.textContent=txt; b.classList.add('show');
-  clearTimeout(_petBubbleT); _petBubbleT=setTimeout(function(){ b.classList.remove('show'); },ms||3200);
+  const b=$('#petBubble'), hs=$('#petHomeSay');
+  if(b){ b.textContent=txt; b.classList.add('show'); if(b.parentNode) b.parentNode.classList.add('pet-speaking'); }
+  if(hs){ hs.textContent=txt; hs.classList.add('show'); }
+  clearTimeout(_petBubbleT);
+  _petBubbleT=setTimeout(function(){
+    if(b){ b.classList.remove('show'); if(b.parentNode&&!b.parentNode.classList.contains('pet-force')) b.parentNode.classList.remove('pet-speaking'); }
+    if(hs) hs.classList.remove('show');
+  },ms||3200);
 }
-function petReact(kind){
-  const el=$('#pet'); if(!el||el.style.display==='none') return;
-  el.classList.remove('tap','happy');
-  void el.offsetWidth;
-  el.classList.add(kind==='celebrate'?'happy':'tap');
-  clearTimeout(_petReactT); _petReactT=setTimeout(function(){ el.classList.remove('tap','happy'); },900);
-  showPetBubble(petLines(kind==='celebrate'?'done':'happy'),2800);
+function petBurst(ch){
+  try{
+    const fv=$('#v-focus'), host=(fv&&fv.classList.contains('active'))?$('#ringWrap'):($('#petHomeStage')||$('#ringWrap'));
+    if(!host) return;
+    const s=document.createElement('span'); s.className='pet-fx'; s.textContent=ch||'💛';
+    s.style.left=(30+Math.random()*40)+'%'; s.style.bottom=(fv&&fv.classList.contains('active'))?'34%':'10%';
+    host.appendChild(s); setTimeout(function(){ try{ s.remove(); }catch(e){} },1200);
+  }catch(e){}
 }
-function petTap(){
-  const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'){ toast('去「市场 → 伙伴」挑一个搭子吧 🐾'); return; }
-  const h=petHome(), today=dkey(new Date());
-  if(h.day!==today){ h.day=today; h.pets=0; }
-  if(h.pets<3){ h.pets++; h.xp+=2; save(); renderPetHome(); }
-  petReact('tap');
-  if(h.pets>=3&&h.xp>0&&h.pets===3) showPetBubble('今天摸够啦，明天再来～',2600);
+function petReact(kind,lineKind){
+  const el=$('#pet');
+  if(el&&el.style.display!=='none'){
+    el.classList.remove('tap','happy','wiggle','spin','eat','play','evolve','nod');
+    void el.offsetWidth;
+    const cls=(kind==='tap')?(Math.random()<.5?'tap':'wiggle'):(kind==='celebrate'?'happy':(kind==='wiggle'?'wiggle':(kind==='talk'?'nod':kind||'tap')));
+    el.classList.add(cls);
+    clearTimeout(_petReactT); _petReactT=setTimeout(function(){ el.classList.remove('tap','happy','wiggle','spin','eat','play','evolve','nod'); },1100);
+  }
+  if(lineKind!==false){
+    const map={tap:'pet',celebrate:'done',happy:'happy',feed:'feed',play:'play',talk:'talk',nod:'talk'};
+    showPetBubble(petLines(lineKind||map[kind]||'happy'),kind==='talk'?4200:3200);
+  }
+  const hs=$('#petHomeStage'); if(hs&&kind){ hs.classList.remove('stage-react'); void hs.offsetWidth; hs.classList.add('stage-react'); setTimeout(function(){ hs.classList.remove('stage-react'); },900); }
 }
+function petAddXp(n){
+  const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return null;
+  const h=petHome(), oldXp=h.xp||0, oldLv=petLevel(oldXp), oldSt=petStageIdx(oldXp);
+  h.xp=Math.max(0,oldXp+(+n||0));
+  const newLv=petLevel(h.xp), newSt=petStageIdx(h.xp);
+  save(); renderPet();
+  if(newSt>oldSt){
+    const sg=PET_STAGES[newSt];
+    toast('✨ '+pet.n+' 进化到「'+sg.n+'」形态！');
+    showPetBubble(petLines('evolve'),4600); renderPetHome();
+    petBurst('✨'); petBurst('⭐');
+    const el=$('#pet'); if(el){ el.classList.add('evolve'); clearTimeout(_petEvolveT); _petEvolveT=setTimeout(function(){ el.classList.remove('evolve'); },1600); }
+    const hs=$('#petHomeStage'); if(hs){ hs.classList.add('evolve'); clearTimeout(_petEvolveT); _petEvolveT=setTimeout(function(){ hs.classList.remove('evolve'); },1600); }
+    celebrate();
+  }else if(newLv>oldLv){
+    showPetBubble(petLines('levelup'),3200);
+  }
+  return {oldXp:oldXp,newXp:h.xp,oldSt:oldSt,newSt:newSt,oldLv:oldLv,newLv:newLv};
+}
+function petAct(kind){
+  const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·'){ toast('去「市场 → 伙伴」挑一个搭子吧 🐾'); return; }
+  const h=petHome(), a=h.acts;
+  const caps={tap:5,feed:3,play:2,talk:8}, xps={tap:2,feed:5,play:6,talk:1};
+  const fav=PET_FAV[pet.id]||'小零食';
+  if(kind==='talk'){
+    const line=petLines('talk'); petBurst('💬'); petReact('nod',false); showPetBubble(line,4600);
+    if(a.talk<caps.talk){ a.talk++; petAddXp(1); } else { save(); renderPetHome(); }
+    return;
+  }
+  if(a[kind]>=caps[kind]){
+    const msg=(kind==='tap'?petLines('petFull'):(kind==='feed'?petLines('feedFull'):petLines('playFull')));
+    petReact(kind==='feed'?'eat':(kind==='play'?'play':'happy'),false); showPetBubble(msg,3200); renderPetHome(); return;
+  }
+  a[kind]++;
+  const r=petAddXp(xps[kind]);
+  if(kind==='feed'){ petBurst('🍖'); petReact('eat',false); if(!(r&&r.newSt>r.oldSt)) showPetBubble(petLines('feed'),3600); }
+  else if(kind==='play'){ petBurst(Math.random()<.5?'🎾':'✨'); petReact('play',false); if(!(r&&r.newSt>r.oldSt)) showPetBubble(petLines('play'),3600); }
+  else { petBurst('💛'); petReact(Math.random()<.5?'tap':'wiggle',false); if(!(r&&r.newSt>r.oldSt)) showPetBubble(petLines('pet'),3200); }
+  save(); renderPetHome();
+}
+function petTap(){ petAct('tap'); }
 function petGain(n,kind){
-  const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none') return;
-  const h=petHome(); h.xp+=n; save(); renderPetHome(); if(kind) petReact(kind);
+  const r=petAddXp(n);
+  if(kind){ if(r&&r.newSt>r.oldSt) petReact('celebrate',false); else petReact(kind); }
+  return r;
+}
+function petOnStart(){
+  const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return;
+  petReact('happy',false); showPetBubble(petLines(isFocus()?'start':'brk'),3600); petBurst('✨');
+}
+function petOnPause(){
+  const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return;
+  petReact('happy',false); showPetBubble(petLines('pause'),3400);
+}
+function petOnReset(){ const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return; showPetBubble('重新开始也没关系，我还在呢',3000); }
+function petAwayBack(){ const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return; petReact('happy',false); showPetBubble(petLines('back'),4200); }
+function petOnSkip(skipped,focus){ const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return; if(skipped) showPetBubble(petLines('skip'),3600); else if(!focus) showPetBubble(petLines('breakDone'),3200); }
+let _petChatN=0;
+function petChatTick(){
+  try{
+    if(document.hidden) return;
+    const pet=PETS.find(x=>x.id===S.pet); if(!pet||pet.id==='none'||pet.e==='·') return;
+    const b=$('#petBubble'); if(b&&b.classList.contains('show')) return;
+    const fv=$('#v-focus'), onFocus=fv&&fv.classList.contains('active');
+    _petChatN++;
+    if(st&&st.running&&isFocus()){
+      if(_petChatN%2===0){ const rem=Math.ceil((st.endAt-nowMs())/1000); showPetBubble(rem<=60?petLines('last'):petLines('reminder'),4600); }
+    }else if(onFocus&&_petChatN%3===0){
+      showPetBubble(petLines('idle'),3600);
+    }
+  }catch(e){}
 }
 let _lastPetMood='';
 function renderPet(){
   const pet=PETS.find(x=>x.id===S.pet), el=$('#pet'); if(!el) return;
-  const tier=subTier();
+  const tier=subTier(), h=petHome(), stg=petStageIdx(h.xp);
   const mood=petMood();
   if(pet&&pet.id!=='none'&&pet.e!=='·'&&mood!==_lastPetMood){
     const prev=_lastPetMood; _lastPetMood=mood;
@@ -2638,9 +2845,9 @@ function renderPet(){
     el.style.display='none'; el.innerHTML=''; const b=$('#petBubble'); if(b) b.classList.remove('show');
   }else{
     el.style.display='block';
-    el.innerHTML=petSVG(pet.id)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':'');
+    el.innerHTML=petSVG(pet.id,stg)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':'');
     el.classList.toggle('is-focus',petMood()==='focus');
-    el.title='点我互动 · '+pet.n;
+    el.dataset.stage=stg; el.title='点我互动 · '+pet.n;
   }
   renderPetHome();
 }
@@ -2648,28 +2855,38 @@ function renderPetHome(){
   const box=$('#petHomeCard'); if(!box) return;
   const pet=PETS.find(x=>x.id===S.pet), hp=$('#petHomeStage'), tier=subTier();
   if(!pet||pet.id==='none'||pet.e==='·'){
-    if(hp) hp.innerHTML='<div class="pet-empty">🐾<small>还没有伙伴</small></div>';
+    if(hp){ hp.removeAttribute('data-stage'); hp.innerHTML='<div class="pet-empty">🐾<small>还没有伙伴</small></div>'; }
     if($('#petHomeName')) $('#petHomeName').textContent='未选择伙伴';
     if($('#petHomeLvl')) $('#petHomeLvl').textContent='去市场挑一个搭子';
     if($('#petHomeBar')) $('#petHomeBar').style.width='0%';
+    if($('#petStageTrack')) $('#petStageTrack').innerHTML='';
     if($('#petHomeMood')) $('#petHomeMood').textContent='在「市场 → 伙伴」领养一只，它会陪着你完成每一个番茄。';
+    if($('#petActionsHint')) $('#petActionsHint').textContent='';
     return;
   }
-  const h=petHome(), lv=petLevel(h.xp), pct=Math.round((h.xp%20)/20*100);
-  if(hp) hp.innerHTML=petSVG(pet.id)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':'');
-  if($('#petHomeName')) $('#petHomeName').innerHTML=pet.n+' <em>Lv.'+lv+' · '+petTitle(lv)+'</em>'+(tier>=3?' <span class="vip-tag ultra">ULTRA</span>':(tier>=2?' <span class="vip-tag pro">PRO</span>':''));
-  if($('#petHomeLvl')) $('#petHomeLvl').textContent='亲密度 '+h.xp+' / '+((lv)*20)+' · 再 '+((lv*20)-h.xp)+' 点升级';
-  if($('#petHomeBar')) $('#petHomeBar').style.width=pct+'%';
-  if($('#petHomeMood')) $('#petHomeMood').textContent=(st&&st.running?'它正认真陪着你专注：《'+(DB.now.name||'未命名')+'》':petLines(petMood()));
-  const pb=$('#petHomePet'); if(pb) pb.onclick=petTap;
-  const sb=$('#petHomeShop'); if(sb) sb.onclick=function(){ S._shopPet=1; goView('shop'); renderShop('pet'); };
+  const h=petHome(), lv=petLevel(h.xp), sg=petStageInfo(h.xp), stg=sg.i;
+  if(hp){ hp.dataset.stage=stg; hp.innerHTML=petSVG(pet.id,stg)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':''); }
+  if($('#petHomeName')) $('#petHomeName').innerHTML=pet.n+' <em>Lv.'+lv+' · '+sg.n+' '+sg.icon+'</em>'+(tier>=3?' <span class="vip-tag ultra">ULTRA</span>':(tier>=2?' <span class="vip-tag pro">PRO</span>':''));
+  if($('#petHomeLvl')) $('#petHomeLvl').textContent=sg.next?(('阶段：'+sg.n+' · 亲密度 '+h.xp+' / '+sg.next+' · 还差 '+(sg.next-h.xp)+' 点进化「'+sg.nextName+'」')):(('阶段：'+sg.n+' · 亲密度 '+h.xp+' · 已是最终形态'));
+  if($('#petHomeBar')) $('#petHomeBar').style.width=sg.pct+'%';
+  const tr=$('#petStageTrack');
+  if(tr) tr.innerHTML=PET_STAGES.map(function(x,i){ return '<span class="pst '+(i<stg?'done':(i===stg?'now':''))+'" title="'+x.n+'"><i>'+(i<=stg?x.icon:'·')+'</i><b>'+x.n+'</b></span>'; }).join('');
+  if($('#petHomeMood')) $('#petHomeMood').textContent=(st&&st.running?'它正认真陪着你专注：《'+(DB.now.name||'未命名')+'》':sg.desc+' · '+petLines('idle'));
+  const a=h.acts||{tap:0,feed:0,play:0,talk:0};
+  if($('#petActionsHint')) $('#petActionsHint').textContent='今日互动：摸摸 '+a.tap+'/5 · 喂食 '+a.feed+'/3 · 玩耍 '+a.play+'/2 · 聊天 '+a.talk+'/8 · 专注时它会悄悄提醒你';
+  const bind=function(id,fn){ const e=$('#'+id); if(e) e.onclick=fn; };
+  bind('petHomePet',function(){ petAct('tap'); });
+  bind('petHomeFeed',function(){ petAct('feed'); });
+  bind('petHomePlay',function(){ petAct('play'); });
+  bind('petHomeTalk',function(){ petAct('talk'); });
+  bind('petHomeShop',function(){ S._shopPet=1; goView('shop'); renderShop('pet'); });
 }
 
 /* ========== 订阅面板渲染与兑换 ========== */
 function renderSub(){
   const tier=subTier(), plan=subPlanObj(), sb=DB.sub;
   const st=$('#subStatus');
-  if(st){ st.textContent=tier&&plan?(plan.n+(sb&&sb.expire?' · 剩 '+Math.max(1,Math.ceil((sb.expire-subNow())/86400000))+' 天':' · 永久')):'免费版'; st.classList.toggle('vip',tier>0); }
+  if(st){ st.textContent=tier&&plan?(plan.n+(sb&&sb.expire?' · 剩 '+Math.max(1,Math.ceil((sb.expire-subNow())/86400000))+' 天':' · 永久')):'未开通'; st.classList.toggle('vip',tier>0); }
   const badge=$('#vipBadge');
   if(badge){ if(tier&&plan){ badge.style.display='inline-flex'; badge.textContent='💎 '+plan.n; badge.className='vip-badge t'+tier; } else badge.style.display='none'; }
   const plans=$('#subPlans');
@@ -2680,7 +2897,9 @@ function renderSub(){
     }).join('');
   }
   const cur=$('#subCur');
-  if(cur){ if(tier&&plan&&sb){ cur.innerHTML=(sb.expire?'当前套餐：<b>'+plan.n+'</b> · 有效期至 '+new Date(sb.expire).getFullYear()+'.'+String(new Date(sb.expire).getMonth()+1).padStart(2,'0')+'.'+String(new Date(sb.expire).getDate()).padStart(2,'0'):'当前套餐：<b>'+plan.n+'</b> · 永久有效'); } else cur.textContent='当前为免费版 · 输入兑换码即可开通（无需真实支付）'; }
+  if(cur){ if(tier&&plan&&sb){ cur.innerHTML=(sb.expire?'当前套餐：<b>'+plan.n+'</b> · 有效期至 '+new Date(sb.expire).getFullYear()+'.'+String(new Date(sb.expire).getMonth()+1).padStart(2,'0')+'.'+String(new Date(sb.expire).getDate()).padStart(2,'0'):'当前套餐：<b>'+plan.n+'</b> · 永久有效'); } else cur.textContent='当前未开通 · 输入兑换码即可开通'; }
+  const fh=document.querySelector('#v-me .fold[data-me="sub"] .fold-head');
+  if(fh){ let fb=$('#subFoldBadge'); if(!fb){ fb=document.createElement('span'); fb.className='fb idle'; fb.id='subFoldBadge'; const fc=fh.querySelector('.fc'); fh.insertBefore(fb,fc||null); } fb.textContent=tier&&plan?('💎 '+plan.n):'未开通'; fb.className='fb'+(tier?'':' idle'); }
   const rs=$('#subRedeemBtn');
   if(rs&&!rs._bound){ rs._bound=1; rs.onclick=doRedeemSub; const inp=$('#subCodeInput'); if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); doRedeemSub(); } }); }
 }
@@ -3661,6 +3880,7 @@ function start(){
   st.runId=st.runId||uid();
   requestWake(); saveTimer(); renderStatic(); renderClock(true);
   buzz(12);
+  try{ if(typeof petOnStart==='function') petOnStart(); }catch(e){}
   toast('开始「'+sessionName()+'」加油 ✨');
 }
 function pause(){
@@ -3669,12 +3889,13 @@ function pause(){
   st._rem=st.remaining;
   if(S.strict){ DB.pauses++; }
   releaseWake(); saveTimer(); renderStatic();
+  try{ if(typeof petOnPause==='function') petOnPause(); }catch(e){}
   toast(S.strict?'严格模式：本次暂停已记录':'已暂停');
 }
 function toggle(){ st.running?pause():start(); }
 function reset(){
   st.running=false; st.remaining=st.total; st.endAt=0; st.pauses=0; st.runId=''; lastSec='';
-  releaseWake(); saveTimer(); renderStatic(); renderClock(true); toast('已重置 ⏱');
+  releaseWake(); saveTimer(); renderStatic(); renderClock(true); try{ if(typeof petOnReset==='function') petOnReset(); }catch(e){} toast('已重置 ⏱');
 }
 function sessionName(){ return (DB.now.name&&DB.now.name.trim()) || info(st.mode).n; }
 function curTask(){ const t=DB.tasks.find(x=>x.id===S.curTask&&!x.done); return t?t.text:''; }
@@ -3710,7 +3931,7 @@ function finish(skipped){
       toast('🌙 长休息完成，满血回来');
     } else if(skipped) toast('已跳过，继续下一阶段');
     else toast('休息结束，回来继续 🎯');
-    save(); checkAch(); chime(); buzz(focus?[12,60,12]:14);
+    save(); checkAch(); chime(); buzz(focus?[12,60,12]:14); try{ if(typeof petOnSkip==='function') petOnSkip(skipped,focus); }catch(e){}
     notify('专注一下',focus?(skipped?'已跳过本阶段':'「'+sessionName()+'」完成，去休息吧'):'休息结束，该回来啦');
     const next=focus?((st.cycle>0&&st.cycle%S.every===0)?'long':'short'):'focus';
     setMode(next,true);
@@ -4402,7 +4623,7 @@ function renderShop(cat){
     else { act='已拥有'; cls+=' own'; }
     return '<div class="good" data-key="'+key+'" data-pre="'+cfg.pre+'" data-id="'+g.id+'" data-p="'+g.p+'">'+
       (g.r?'<span class="rare">'+g.r+'</span>':'')+
-      '<div class="prev'+(cfg.pre==='pet'?' pet-prev':'')+'" style="background:'+g.g+'">'+(cfg.pre==='pet'? (petSVG(g.id)||g.e) : g.e)+'</div>'+
+      '<div class="prev'+(cfg.pre==='pet'?' pet-prev':'')+'" style="background:'+g.g+'">'+(cfg.pre==='pet'? (petSVG(g.id,S.pet===g.id?petStageIdx(petHome().xp):0)||g.e) : g.e)+'</div>'+
       '<div class="nm">'+g.n+'</div><div class="ds">'+g.d+'</div>'+
       '<div class="ft"><span class="price">'+(freeDefault?'默认解锁':(g.p?g.p+' 🍅':'免费'))+'</span><button class="'+cls+'">'+act+'</button></div></div>';
   }).join('');
@@ -4444,7 +4665,7 @@ function renderShop(cat){
     };
     card.onclick=function(){
       const key=card.dataset.key;
-      const sheetPrev=cfg.pre==='pet'?('<div class="pet-sheet-prev">'+(petSVG(card.dataset.id)||card.querySelector('.prev').textContent)+'</div>'):('<div style="text-align:center;font-size:48px;margin-bottom:10px">'+card.querySelector('.prev').textContent+'</div>');
+      const sheetPrev=cfg.pre==='pet'?('<div class="pet-sheet-prev">'+(petSVG(card.dataset.id,S.pet===card.dataset.id?petStageIdx(petHome().xp):0)||card.querySelector('.prev').textContent)+'</div>'):('<div style="text-align:center;font-size:48px;margin-bottom:10px">'+card.querySelector('.prev').textContent+'</div>');
       openSheet(card.querySelector('.nm').textContent,
         sheetPrev+
         '<div class="tiny muted" style="text-align:center;line-height:1.8">'+card.querySelector('.ds').textContent+
@@ -5014,29 +5235,34 @@ function ensureV230Dom(){
 
   // 伙伴小屋 + 订阅套餐（我的页）
   const me=$('#v-me'), quick=me&&me.querySelector('.me-quick');
+  const oldPh=$('#petHomeCard');
+  if(oldPh&&!$('#petHomeTalk')) oldPh.remove();
   if(me&&quick&&!$('#petHomeCard')){
     const ph=document.createElement('div'); ph.className='card pet-home'; ph.id='petHomeCard';
     ph.innerHTML='<div class="sec-head"><h2>🐾 伙伴小屋</h2><button class="me-mini" id="petHomeShop">换伙伴</button></div>'+
       '<div class="pet-home-body"><div class="pet-home-stage" id="petHomeStage"></div>'+
       '<div class="pet-home-info"><div class="pet-home-name" id="petHomeName">未选择伙伴</div><div class="pet-home-lvl" id="petHomeLvl"></div>'+
       '<div class="goalbar prog pet-bar"><i id="petHomeBar" style="width:0%"></i></div>'+
-      '<div class="pet-home-mood" id="petHomeMood"></div>'+
-      '<button class="ghost sm" id="petHomePet">👋 摸摸它</button></div></div>';
+      '<div class="pet-stage-track" id="petStageTrack"></div>'+
+      '<div class="pet-home-mood" id="petHomeMood"></div></div></div>'+
+      '<div class="pet-home-say" id="petHomeSay"></div>'+
+      '<div class="pet-actions"><button class="ghost sm" id="petHomePet" type="button">👋 摸摸</button><button class="ghost sm" id="petHomeFeed" type="button">🍖 喂食</button><button class="ghost sm" id="petHomePlay" type="button">🎾 玩耍</button><button class="ghost sm" id="petHomeTalk" type="button">💬 聊天</button></div>'+
+      '<div class="pet-actions-hint" id="petActionsHint"></div>';
     quick.parentNode.insertBefore(ph, quick.nextSibling);
-    ph.querySelector('#petHomePet').onclick=petTap;
     ph.querySelector('#petHomeShop').onclick=function(){ goView('shop'); try{ renderShop('pet'); }catch(e){} };
   }
   if(me&&!$('#subCard')){
     const house=$('#petHomeCard'), anchorEl=house||quick;
     const sc=document.createElement('div'); sc.className='card sub-card'; sc.id='subCard';
-    sc.innerHTML='<div class="sec-head"><h2>💎 订阅套餐</h2><span id="subStatus">免费版</span></div>'+
-      '<div class="sub-note">兑换码制 · 无需真实付费，输入兑换码即可开通</div>'+
+    sc.innerHTML='<div class="sec-head"><h2>套餐与兑换</h2><span id="subStatus">未开通</span></div>'+
+      '<div class="sub-note">兑换码制 · 选择套餐后输入兑换码即可开通</div>'+
       '<div class="sub-swipe">左右滑动查看 3 档套餐 →</div>'+
       '<div class="sub-plans" id="subPlans"></div>'+
       '<div class="sub-redeem"><input id="subCodeInput" placeholder="输入兑换码，如 ZHUANZHU-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn-main" id="subRedeemBtn">兑换</button></div>'+
       '<div class="sub-cur" id="subCur"></div>';
     if(anchorEl&&anchorEl.parentNode) anchorEl.parentNode.insertBefore(sc, anchorEl.nextSibling); else if(me) me.insertBefore(sc, me.firstChild);
   }
+  const oldNote=document.querySelector('#subCard .sub-note'); if(oldNote) oldNote.textContent='兑换码制 · 选择套餐后输入兑换码即可开通';
   // 昵称旁会员徽章
   const nm=$('#nickText');
   if(nm&&nm.parentNode&&!$('#vipBadge')){
@@ -5073,6 +5299,11 @@ function ensureV230Dom(){
   // 首次渲染
   try{ renderSub(); }catch(e){}
   try{ renderPet(); }catch(e){}
+  // 伙伴自言自语 / 专注提醒 / 开机问候（只启动一次）
+  if(!window._petChatInt){ window._petChatInt=setInterval(function(){ try{ if(typeof petChatTick==='function') petChatTick(); }catch(e){} },60000); }
+  if(!window._petGreetT){ window._petGreetT=setTimeout(function(){
+    try{ const p=PETS.find(x=>x.id===S.pet); if(p&&p.id!=='none'&&p.e!=='·'&&!document.hidden){ showPetBubble(petLines('greet'),4200); } }catch(e){}
+  },1500); }
 }
 
 ensureV22Dom();
@@ -5237,6 +5468,7 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('visibilitychange',function(){
   tick();
   if(document.hidden&&st.running&&S.strict){ DB.pauses++; save(); notify('严格模式','检测到离开页面，请回来继续专注'); }
+  if(!document.hidden&&st.running&&typeof petAwayBack==='function'){ try{ petAwayBack(); }catch(e){} }
 });
 window.addEventListener('focus',tick);
 
@@ -5254,7 +5486,7 @@ function polishFold(viewId, groups){
   groups.forEach(function(g,gi){
     const els=g.els.map(function(x){ return typeof x==='string'?view.querySelector(x):x; }).filter(Boolean);
     if(!els.length) return;
-    const fold=document.createElement('div'); fold.className='fold';
+    const fold=document.createElement('div'); fold.className='fold'; if(g.me) fold.dataset.me=g.me;
     const head=document.createElement('button'); head.className='fold-head';
     head.innerHTML='<span class="fi">'+g.icon+'</span><span class="ft"><b>'+g.title+'</b><small>'+g.sub+'</small></span><span class="fc">⌄</span>';
     const body=document.createElement('div'); body.className='fold-body';
@@ -6151,20 +6383,23 @@ function polishInit(){
   /* 「我的」页：分组收进折叠头（点标题展开/收起，状态记在 DB.folds） */
   const me=$('#v-me');
   polishFold('v-me',[
-    {icon:'🏆',title:'成就与徽章',sub:'20 枚 · 看看解锁了哪些',open:false,
+    {icon:'🏆',title:'成就与徽章',sub:'20 枚 · 看看解锁了哪些',open:false,me:'ach',
      els:[cardOf('#achGrid')]},
-    {icon:'⏱️',title:'时长与提醒',sub:'预设 · 6 项时长 · 提示音 · 6 个开关',open:false,
+    {icon:'⏱️',title:'时长与提醒',sub:'预设 · 6 项时长 · 提示音 · 6 个开关',open:false,me:'time',
      els:[cardOf('#presets'),cardOf('#chimePick')]},
-    {icon:'🎨',title:'外观与扩展',sub:'自定义配色 · 专注模式库 · 标签管理',open:false,
+    {icon:'🎨',title:'外观与扩展',sub:'自定义配色 · 专注模式库 · 标签管理',open:false,me:'look',
      els:['#meAppear','.me-two']},
-    {icon:'☁️',title:'同步与更新',sub:'坚果云同步 · 版本与热更新',open:false,
+    {icon:'☁️',title:'同步与更新',sub:'坚果云同步 · 版本与热更新',open:false,me:'cloud',
      els:['#meCloud','#meUpdate']},
-    {icon:'💾',title:'备份与关于',sub:'导入 / 清空 / 恢复 · 音频素材来源',open:false,
-     els:['#meData']}
+    {icon:'💾',title:'备份与关于',sub:'导入 / 清空 / 恢复 · 音频素材来源',open:false,me:'data',
+     els:['#meData']},
+    {icon:'💎',title:'订阅套餐',sub:'轻享 · Pro · Ultra 三档，兑换码开通',open:false,me:'sub',
+     els:['#subCard'],onOpen:function(){ if(typeof renderSub==='function') renderSub(); }}
   ]);
   $$('#v-me .fold').forEach(function(f,i){
-    f.dataset.me=['ach','time','look','cloud','data'][i]||'x';
+    if(!f.dataset.me) f.dataset.me=['ach','time','look','cloud','data','sub'][i]||'x';
   });
+  try{ if(typeof renderSub==='function') renderSub(); }catch(e){}
 
   /* 版本行 = 隐藏入口：放在分组之外，始终可见 */
   const ver=document.createElement('div');
@@ -6202,25 +6437,25 @@ function meInit(){
       if(on){ const i=$('#nickInput'); if(i) i.focus(); }
     };
   }
-  const folds=$$('#v-me .fold');
+  const byFold=function(k){ return document.querySelector('#v-me .fold[data-me="'+k+'"]'); };
   /* 桌面首次进入：常用设置直接可见，手机仍保持全收起（不写入记忆） */
   if(window.matchMedia&&window.matchMedia('(min-width:700px)').matches){
-    const t=folds[1];
+    const t=byFold('time');
     if(t&&DB.folds['v-me:1']==null){
       t.classList.add('open');
       const b=t.querySelector('.fold-body'); if(b) b.hidden=false;
     }
   }
-  const openFold=function(i){
-    const f=folds[i]; if(!f) return;
+  const openFold=function(k){
+    const f=byFold(k); if(!f) return;
     if(!f.classList.contains('open')) f.querySelector('.fold-head').click();
     setTimeout(function(){ f.scrollIntoView({behavior:'smooth',block:'start'}); },90);
   };
   const bind=function(id,fn){ const e=$(id); if(e) e.onclick=fn; };
   bind('#qDur',openDurationSheet);
   bind('#qTheme',function(){ goView('shop'); renderShop('theme'); });
-  bind('#qAch',function(){ openFold(0); });
-  bind('#qData',function(){ openFold(4); });
+  bind('#qAch',function(){ openFold('ach'); });
+  bind('#qData',function(){ openFold('data'); });
 }
 
 /* ============================================================
