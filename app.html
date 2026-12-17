@@ -31,6 +31,8 @@
 
 /* ---------- 2. 主题色板 ---------- */
 :root{--bg:#f7f4ef;--bgA:#ffe3d2;--bgB:#dfe8ff;--bgC:#f0e2ff;--card:rgba(255,255,255,.86);--card2:#fff;--text:#2b2723;--muted:#8d857b;--line:rgba(40,32,24,.075);--track:rgba(40,32,24,.06);--accent:#ff7a59;--accent2:#ffab6d;--glow:rgba(255,122,89,.32);--on:#fff}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html{background:var(--bg)}
 :root[data-theme="night"]{--bg:#15141c;--bgA:#3a2450;--bgB:#1d3358;--bgC:#3a2352;--card:rgba(39,37,52,.88);--card2:#2b283a;--text:#f5f2fa;--muted:#ada6bd;--line:rgba(255,255,255,.085);--track:rgba(255,255,255,.075);--accent:#a78bfa;--accent2:#f0abfc;--glow:rgba(167,139,250,.3)}
 :root[data-theme="sakura"]{--bg:#fff5f7;--bgA:#ffd9e6;--bgB:#ffe9ef;--bgC:#f3ddff;--card:rgba(255,255,255,.88);--card2:#fff;--text:#4a2f3b;--muted:#a98d99;--line:rgba(90,40,60,.08);--track:rgba(90,40,60,.055);--accent:#f472a6;--accent2:#ffb3c8;--glow:rgba(244,114,166,.3)}
 :root[data-theme="mint"]{--bg:#f1fbf7;--bgA:#c9f5e2;--bgB:#d9f3ff;--bgC:#e7ffe9;--card:rgba(255,255,255,.88);--card2:#fff;--text:#1f3b34;--muted:#7fa096;--line:rgba(20,80,65,.08);--track:rgba(20,80,65,.055);--accent:#22b98a;--accent2:#7ee0b8;--glow:rgba(34,185,138,.28)}
@@ -92,7 +94,7 @@ svg{display:block}
 /* ---------- 4. 布局骨架 ---------- */
 .app{
   width:min(100%,520px);margin:0 auto;
-  padding:18px 16px calc(94px + env(safe-area-inset-bottom));
+  padding:calc(18px + var(--sat)) calc(16px + var(--sar)) calc(94px + var(--sab)) calc(16px + var(--sal));
   display:flex;flex-direction:column;gap:12px;
   position:relative;z-index:1;
 }
@@ -631,7 +633,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 
 /* ---------- 17. 底部导航 ---------- */
 .tabbar{
-  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  position:fixed;left:50%;bottom:calc(12px + var(--sab));transform:translateX(-50%);
   width:min(calc(100% - 24px),500px);z-index:15;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
   padding:6px;border-radius:var(--r-lg);background:var(--card2);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.13);
 }
@@ -646,7 +648,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .sheet{
   position:fixed;left:50%;bottom:0;width:min(100%,520px);transform:translate(-50%,103%);z-index:31;
   background:var(--card2);border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;
-  padding:10px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -16px 44px rgba(0,0,0,.18);
+  padding:10px 18px calc(24px + var(--sab));box-shadow:0 -16px 44px rgba(0,0,0,.18);
   transition:transform .4s cubic-bezier(.32,1.2,.5,1);max-height:88vh;overflow-y:auto;
 }
 .sheet.show{transform:translate(-50%,0)}
@@ -665,7 +667,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .mode-row .m{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .mode-row button{width:24px;height:24px;border-radius:8px;color:var(--muted);font-size:12px}
 .toast{
-  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:50;padding:9px 17px;border-radius:999px;
+  position:fixed;left:50%;bottom:calc(88px + var(--sab));transform:translate(-50%,14px);z-index:50;padding:9px 17px;border-radius:999px;
   background:var(--card2);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.16);
   font-size:12px;font-weight:650;opacity:0;pointer-events:none;transition:all .35s;white-space:nowrap;
   max-width:90vw;overflow:hidden;text-overflow:ellipsis;
@@ -723,7 +725,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 /* ---------- 20. 沉浸 / 减动效 ---------- */
 body.zen header,body.zen .tabbar,body.zen .modes,body.zen .now,body.zen .mini-grid,
 body.zen .mixer,body.zen .tasks,body.zen .fold,body.zen .verrow{display:none}
-body.zen .app{padding-top:6px;gap:0}
+body.zen .app{padding-top:calc(6px + var(--sat));gap:0}
 body.zen .timer-card{border:0;box-shadow:none;background:transparent;padding-top:28px}
 :root[data-motion="reduced"] .pet,:root[data-motion="reduced"] .o1,:root[data-motion="reduced"] .halo,
 :root[data-motion="reduced"] .snd.on::after{animation:none}
@@ -731,7 +733,7 @@ body.zen .timer-card{border:0;box-shadow:none;background:transparent;padding-top
 
 /* ---------- 21. 小屏 ---------- */
 @media (max-width:370px){
-  .app{padding:14px 12px calc(90px + env(safe-area-inset-bottom));gap:10px}
+  .app{padding:calc(14px + var(--sat)) calc(12px + var(--sar)) calc(90px + var(--sab)) calc(12px + var(--sal));gap:10px}
   .ring-wrap{width:min(232px,74vw)}
   .time{font-size:clamp(44px,14vw,54px)}
   .timer-card{padding:20px 15px 17px}
@@ -751,7 +753,7 @@ body.zen .timer-card{border:0;box-shadow:none;background:transparent;padding-top
 
 /* ---------- 22. 大屏起步：≥700px 统一双栏 ---------- */
 @media (min-width:700px){
-  .app{width:min(calc(100% - 48px),760px);padding-top:24px;gap:14px}
+  .app{width:min(calc(100% - 48px),760px);padding-top:calc(24px + var(--sat));gap:14px}
   .tabbar{width:min(760px,calc(100% - 48px))}
   .goods{grid-template-columns:repeat(3,minmax(0,1fr))}
   .snd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1327,7 +1329,7 @@ html.app-ready #bootSplash{opacity:0;pointer-events:none}
 
 </style>
 <script>
-window.APP_VERSION='2.1.1';
+window.APP_VERSION='2.1.2';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -1693,7 +1695,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.1.1</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.1.2</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -3116,6 +3118,36 @@ function applyCustomPalette(){
   set('--ctext',dark?'hsl('+h+' 25% 94%)':'hsl('+h+' 22% 16%)');
   set('--cmuted',dark?'hsl('+h+' 14% 66%)':'hsl('+h+' 12% 56%)');
 }
+/* 原生壳层：内容铺到状态栏下方，状态栏图标颜色跟随主题；Android 额外回传状态栏高度给 CSS */
+function refreshAndroidInsets(){
+  try{
+    const C=window.Capacitor;
+    if(!C||!C.Plugins||!C.Plugins.SystemBars||!C.Plugins.SystemBars.getInsets) return;
+    if(C.getPlatform&&C.getPlatform()!=='android') return;
+    C.Plugins.SystemBars.getInsets().then(function(r){
+      const top=(r&&r.top!=null)?Math.max(0,+r.top||0):0;
+      document.documentElement.style.setProperty('--sat',top+'px');
+    }).catch(function(){});
+  }catch(e){}
+}
+function applySystemBars(dark){
+  try{
+    const C=window.Capacitor;
+    if(!C||!C.Plugins) return;
+    const plat=(C.getPlatform&&C.getPlatform())||'';
+    if(plat==='web'||!plat) return;
+    const SB=C.Plugins.StatusBar;
+    if(SB&&SB.setStyle){
+      if(plat==='android'&&SB.setOverlaysWebView) SB.setOverlaysWebView({overlay:true});
+      SB.setStyle({style:dark?'DARK':'LIGHT'});
+    }
+    if(plat==='android') refreshAndroidInsets();
+  }catch(e){}
+}
+if(typeof window!=='undefined'){
+  window.addEventListener('resize',function(){ refreshAndroidInsets(); });
+  window.addEventListener('orientationchange',function(){ setTimeout(refreshAndroidInsets,180); });
+}
 function applyAppearance(){
   const root=document.documentElement;
   root.dataset.theme=S.theme; root.dataset.ring=S.ring; root.dataset.pet=S.pet;
@@ -3130,7 +3162,11 @@ function applyAppearance(){
   $('#nickText').textContent=S.nick||'专注的人';
   $('#bioText').textContent=S.bio||'今天也要好好专注呀';
   const meta=document.querySelector('meta[name=theme-color]');
-  if(meta) meta.setAttribute('content',isDarkTheme()?'#15141c':'#f7f4ef');
+  if(meta){
+    const bgv=(getComputedStyle(root).getPropertyValue('--bg')||'').trim();
+    meta.setAttribute('content',bgv||(isDarkTheme()?'#15141c':'#f7f4ef'));
+  }
+  applySystemBars(isDarkTheme());
   $$('#avatarPick button').forEach(b=>b.classList.toggle('on',b.dataset.e===(S.avatar||'🍅')));
   $('#customLock').textContent=own('feat:custom')?'已解锁':'需解锁';
 }
