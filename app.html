@@ -1938,6 +1938,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 .pf-acct-btn:active{transform:scale(.95)}
 #v-me .profile{position:relative}
 body.acct-open{overflow:hidden}
+.acct-modal[hidden]{display:none!important}
 .acct-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,22,16,.42);opacity:0;transition:opacity .22s;backdrop-filter:blur(2px)}
 .acct-modal.open{opacity:1}
 .acct-sheet{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.2);transform:translateY(14px);transition:transform .26s cubic-bezier(.32,1.2,.6,1)}
@@ -1975,7 +1976,7 @@ body.acct-open{overflow:hidden}
 
 </style>
 <script>
-window.APP_VERSION='2.3.13';
+window.APP_VERSION='2.3.14';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2348,7 +2349,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.13</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.14</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
