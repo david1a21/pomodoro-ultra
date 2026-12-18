@@ -1934,7 +1934,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 
 </style>
 <script>
-window.APP_VERSION='2.3.10';
+window.APP_VERSION='2.3.11';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2307,7 +2307,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.10</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.11</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -8114,16 +8114,23 @@ const AcctSync=(function(){
     try{
       const r=await dav('MKCOL',folderUrl(),{},null);
       if(r.status>=200&&r.status<300) return;
-      if(r.status===405||r.status===301||r.status===409) return;
+      if(r.status===405||r.status===301||r.status===409||r.status===200) return;
       if(r.status===401) throw new Error('坚果云账号或应用密码不对（401）');
     }catch(e){ if(/401/.test(errOf(e))) throw e; }
   }
   async function readRemote(){
     const r=await dav('GET',fileUrl(),{},null);
-    if(r.status===404) return null;
+    /* 坚果云在目录还不存在时对 GET 返回 409，这里按「云端还没有账号」处理，并顺手把目录建好 */
+    if(r.status===404||r.status===409){
+      try{ await ensureFolder(); }catch(e){}
+      return null;
+    }
     if(r.status===401) throw new Error('坚果云账号或应用密码不对（401）');
-    if(r.status!==200) throw new Error('读取云端账号失败 HTTP '+r.status);
-    try{ return JSON.parse(r.text); }catch(e){ throw new Error('云端账号文件已损坏'); }
+    if(r.status===200){
+      if(!r.text) return null;
+      try{ return JSON.parse(r.text); }catch(e){ throw new Error('云端账号文件已损坏，可退出后重新创建'); }
+    }
+    throw new Error('读取云端账号失败 HTTP '+r.status);
   }
   async function writeRemote(obj){
     await ensureFolder();
