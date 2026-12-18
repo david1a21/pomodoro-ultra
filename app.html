@@ -1933,7 +1933,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 
 </style>
 <script>
-window.APP_VERSION='2.3.8';
+window.APP_VERSION='2.3.9';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2306,7 +2306,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.8</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.9</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2406,7 +2406,7 @@ const DEFAULTS = {
   updUrl:'', updAuto:true, updChannel:'stable',
   syncUser:'', syncPass:'', syncAuto:false, syncMin:10,
   syncPath:'/专注一下Ultra/pomoultra-backup.json',
-  cloudServer:'https://pomodoro-ultra.pages.dev', cloudEmail:'', cloudToken:'', cloudRev:0,
+  cloudServer:'https://pomodoro-ultra.pages.dev', cloudServerApi:'', cloudEmail:'', cloudToken:'', cloudRev:0,
   lastSync:0, lastSyncDir:'', deviceName:'',
   /* —— 新增：分享工坊 —— */
   share:{theme:'cream',bg:'auto',ratio:'3:4',title:'把时间，交给值得的事',showStats:true,showChart:true,showQuote:true,showSigned:true}
@@ -6047,13 +6047,15 @@ function ensureV235Dom(){
       '<div class="field"><div class="lab"><span>密码</span><em>至少 8 位</em></div><input id="cloudPass" type="password" autocomplete="current-password" placeholder="至少 8 位，只有你自己知道"></div></div>'+
       '<div class="field"><div class="lab"><span>注册口令</span><em>仅首次创建需要</em></div><input id="cloudCode" type="password" autocomplete="off" placeholder="填写首次注册口令"></div>'+
       '<div class="me-btns"><button class="btn-main" id="cloudRegister">创建账号并上传</button><button class="btn-ghost" id="cloudLogin">登录并合并</button></div>'+
+      '<div class="field"><div class="lab"><span>服务地址</span><em>留空自动切换</em></div><input id="cloudServerApi" type="url" inputmode="url" autocomplete="off" placeholder="https://pomodoro-ultra.pages.dev"></div>'+
     '</div>'+
     '<div id="cloudLoggedIn" hidden>'+
       '<div class="cloud-acct-line">已登录：<b id="cloudWho"></b></div>'+
       '<div class="me-btns"><button class="btn-main" id="cloudSyncBtn">☁️ 立即双向同步</button></div>'+
       '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudUpload">上传本机</button><button class="btn-ghost" id="cloudPull">下载并合并</button><button class="btn-ghost" id="cloudLogout">退出登录</button></div>'+
     '</div>'+
-    '<div class="tiny muted cloud-state" id="cloudStateText">未登录 · 数据仍只在本机</div>';
+    '<div class="tiny muted cloud-state" id="cloudStateText">未登录 · 数据仍只在本机</div>'+
+    '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudTestServer">测试连接</button></div>';
   me.parentNode.insertBefore(card,me);
 }
 ensureV235Dom();
@@ -8046,7 +8048,7 @@ const UserSync=(function(){
 const CloudSync=(function(){
   const DEFAULT_BASE='https://pomodoro-ultra.pages.dev';
   let busy=false, timer=null, lastTone='';
-  function base(){ return (S.cloudServer||DEFAULT_BASE).replace(/\/+$/,''); }
+  function base(){ return (S.cloudServerApi||S.cloudServer||DEFAULT_BASE).replace(/\/+$/,''); }
   function updateUI(){
     const logged=!!S.cloudToken;
     const lo=$('#cloudLoggedOut'), li=$('#cloudLoggedIn');
@@ -8063,27 +8065,69 @@ const CloudSync=(function(){
     if(el){ el.textContent=msg; el.dataset.tone=tone||''; }
     updateUI();
   }
-  async function api(path,method,body){
+  /* 多个服务端点：优先用户指定 → 上次成功的 → 内置备用，逐个尝试，避免单点被墙 */
+  const BASES=['https://pomodoro-ultra.pages.dev','https://pomodoro-ultra-sync.petrichor09.workers.dev'];
+  function candidates(){
+    const out=[];
+    const push=function(u){ u=(u||'').trim().replace(/\/+$/,''); if(u&&out.indexOf(u)<0) out.push(u); };
+    push(S.cloudServerApi);
+    push(S.cloudServer);
+    BASES.forEach(push);
+    return out;
+  }
+  async function raw(b,path,method,body){
     const ctl=new AbortController();
-    const to=setTimeout(function(){ ctl.abort(); },16000);
+    const to=setTimeout(function(){ ctl.abort(); },15000);
     let r;
     try{
       const headers={'Content-Type':'application/json'};
       if(S.cloudToken) headers['Authorization']='Bearer '+S.cloudToken;
-      r=await fetch(base()+path,{method:method||'GET',headers:headers,body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
+      r=await fetch(b+path,{method:method||'GET',headers:headers,body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
     }catch(e){
       clearTimeout(to);
-      throw new Error(e&&e.name==='AbortError'?'连接超时，请检查网络':'连不上同步服务，请稍后再试');
+      const err=new Error(e&&e.name==='AbortError'?'连接超时':'网络不可达');
+      err.net=true; err.base=b; throw err;
     }
     clearTimeout(to);
     let d=null;
     try{ d=await r.json(); }catch(e){}
     if(!r.ok||!d||d.ok===false){
       const err=new Error((d&&d.message)||('请求失败 HTTP '+r.status));
-      err.status=r.status; err.code=d&&d.error; err.data=d;
+      err.status=r.status; err.code=d&&d.error; err.data=d; err.base=b;
       throw err;
     }
     return d;
+  }
+  async function api(path,method,body){
+    const list=candidates();
+    let last=null;
+    for(let i=0;i<list.length;i++){
+      try{
+        const d=await raw(list[i],path,method,body);
+        if(S.cloudServerApi!==list[i]){ S.cloudServerApi=list[i]; save(); }
+        return d;
+      }catch(e){
+        last=e;
+        if(e.status){ throw e; }   /* 服务端已响应（401/409 等），不再换地址 */
+      }
+    }
+    const e2=new Error('连不上同步服务（已尝试 '+list.length+' 个地址），可填写自定义服务地址');
+    e2.net=true; e2.last=last; throw e2;
+  }
+  async function testServer(){
+    const list=candidates();
+    const rows=[];
+    for(let i=0;i<list.length;i++){
+      try{
+        const d=await raw(list[i],'/api/health','GET');
+        rows.push('✅ '+list[i].replace(/^https:\/\//,'')+(d&&d.users!==undefined?' · 账号数 '+d.users:''));
+        S.cloudServerApi=list[i]; save();
+      }catch(e){
+        rows.push('❌ '+list[i].replace(/^https:\/\//,'')+' · '+(e.status?('HTTP '+e.status):(e.message||'不可达')));
+      }
+    }
+    state('连接测试：'+rows.join('　｜　'), rows[0].indexOf('✅')===0?'ok':'err');
+    return rows;
   }
   function summarize(stat){
     const parts=['记录 +'+(stat.sessions||0),'任务 +'+(stat.tasks||0),'已购 +'+(stat.owned||0)];
@@ -8242,7 +8286,7 @@ const CloudSync=(function(){
   }
   function refresh(){ updateUI(); }
   return {register:register,login:login,logout:logout,upload:upload,pullMerge:pullMerge,syncNow:syncNow,
-    schedule:schedule,boot:boot,refresh:refresh,state:state,isBusy:function(){ return busy; }};
+    schedule:schedule,boot:boot,refresh:refresh,state:state,testServer:testServer,isBusy:function(){ return busy; }};
 })();
 
 /* ========== 云同步 / 热更新 的界面绑定 ========== */
@@ -8265,6 +8309,8 @@ const CloudUI=(function(){
       CloudSync.login(em,pw);
     });
     bind('#cloudSyncBtn',function(){ CloudSync.syncNow(false); });
+    bind('#cloudTestServer',function(){ CloudSync.testServer(); });
+    const sv=$('#cloudServerApi'); if(sv){ sv.value=S.cloudServerApi||''; sv.onchange=function(){ S.cloudServerApi=sv.value.trim().replace(/\/+$/,''); save(); }; }
     bind('#cloudUpload',function(){ CloudSync.upload(false); });
     bind('#cloudPull',function(){ CloudSync.pullMerge(false); });
     bind('#cloudLogout',function(){ CloudSync.logout(); });
