@@ -1939,6 +1939,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 #v-me .profile{position:relative}
 body.acct-open{overflow:hidden}
 .acct-modal[hidden]{display:none!important}
+.acct-modal:not(.open){pointer-events:none}
 .acct-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,22,16,.42);opacity:0;transition:opacity .22s;backdrop-filter:blur(2px)}
 .acct-modal.open{opacity:1}
 .acct-sheet{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.2);transform:translateY(14px);transition:transform .26s cubic-bezier(.32,1.2,.6,1)}
@@ -1976,7 +1977,7 @@ body.acct-open{overflow:hidden}
 
 </style>
 <script>
-window.APP_VERSION='2.3.14';
+window.APP_VERSION='2.3.15';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2349,7 +2350,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.14</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.15</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -7864,7 +7865,9 @@ const HotUpdate=(function(){
         js=r[0]; css=r[1];
       }
       if(js.length<20000) throw new Error('下载内容不完整');
+      try{ const prev=await idbGet(KEY_BUNDLE); if(prev&&prev.js) await idbSet('bundle_prev',prev); }catch(e){}
       await idbSet(KEY_BUNDLE,{version:m.version,js:js,css:css,ts:Date.now(),notes:m.notes||''});
+      try{ await idbSet('bundle_trial',{v:m.version,ts:Date.now()}); }catch(e){}
       say('v'+m.version+' 已下载，正在重启界面…','ok');
       toast('✅ 新版本已就绪，2 秒后自动刷新');
       setTimeout(function(){ location.reload(); },1200);
@@ -7882,8 +7885,29 @@ const HotUpdate=(function(){
     const badge=$('#updVer'); if(badge) badge.textContent='v'+current();
     const inp=$('#updUrl'); if(inp) inp.value=S.updUrl||window.__UPD_BASE__||'';
     if(window.__HOT&&window.__HOT.version) say('当前运行热更新版本 v'+window.__HOT.version,'ok');
-    if(S.updAuto&&base()&&navigator.onLine&&Net.hasNative()){   /* 纯网页版不必自检：刷新即最新，且浏览器会被跨域拦 */
-      setTimeout(function(){ check(true).catch(function(){}); },4000);
+    /* 启动自检：上一版热更新若没跑进正常状态，自动回滚，避免出现「点了没反应」 */
+    (async function(){
+      try{
+        const trial=await idbGet('bundle_trial');
+        if(!trial||!trial.v) return;
+        await new Promise(function(r){ setTimeout(r,1800); });
+        const tabs=document.querySelectorAll('#tabbar .tab').length;
+        const view=document.querySelector('.view.active');
+        const ok=!!(tabs>=5&&view&&window.__APP_BOOTED__);
+        if(ok){ idbDel('bundle_trial').catch(function(){}); return; }
+        const prev=await idbGet('bundle_prev');
+        if(prev&&prev.js){ await idbSet(KEY_BUNDLE,prev); await idbDel('bundle_trial'); toast('已自动回滚到上一个可用版本'); setTimeout(function(){ location.reload(); },800); }
+        else { await idbDel(KEY_BUNDLE); await idbDel('bundle_trial'); setTimeout(function(){ location.reload(); },800); }
+      }catch(e){}
+    })();
+    if(S.updAuto&&base()&&navigator.onLine&&Net.hasNative()){
+      /* 有新版直接静默装好再重载，不必用户去设置里点「立即应用」 */
+      setTimeout(async function(){
+        try{
+          const m=await check(true);
+          if(m){ toast('⚡ 正在安装 v'+m.version+'…'); await apply(); }
+        }catch(e){}
+      },4000);
     }
   }
   return {boot:boot,check:check,apply:apply,rollback:rollback,current:current,version:current()};
@@ -8522,6 +8546,7 @@ const CloudUI=(function(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
+  window.__APP_BOOTED__=true;
 })();
 })();
 window.addEventListener('DOMContentLoaded',function(){
