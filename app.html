@@ -1975,9 +1975,19 @@ body.acct-open{overflow:hidden}
   .acct-sheet{border-radius:24px;max-height:84vh;padding-bottom:18px}
 }
 
+/* v2.3.16 旧坚果云卡片并入账号二级界面，设置里不再重复展示 */
+#meCloud{display:none!important}
+.acct-auto{margin:2px 0 10px;padding:10px 12px;border-radius:13px;background:var(--track)}
+#acctModal .set-row small{display:block;margin-top:2px}
+
+/* v2.3.16 旧坚果云卡片并入账号二级界面，设置里不再重复展示 */
+#meCloud{display:none!important}
+.acct-auto{margin:2px 0 10px;padding:10px 12px;border-radius:13px;background:var(--track)}
+#acctModal .set-row small{display:block;margin-top:2px}
+
 </style>
 <script>
-window.APP_VERSION='2.3.15';
+window.APP_VERSION='2.3.16';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2350,7 +2360,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.15</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.16</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -6121,6 +6131,7 @@ function ensureV235Dom(){
      '</div>'+
      '<div id="cloudLoggedIn" hidden>'+
        '<div class="cloud-acct-line"><span>同步账号</span><b id="cloudWho"></b></div>'+
+      '<div class="set-row acct-auto"><div>自动同步<small id="acctAutoHint">每 10 分钟，先合并再上传</small></div><div class="sw" id="acctAutoSw" role="switch"></div></div>'+
        '<div class="me-btns"><button class="btn-main" id="cloudSyncBtn">☁️ 立即双向同步</button></div>'+
        '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudUpload">上传本机</button><button class="btn-ghost" id="cloudPull">下载并合并</button><button class="btn-ghost" id="cloudLogout">退出登录</button></div>'+
        '<div class="acct-tip">头像、昵称、简介、专注记录、花园与访客进度、伙伴亲密度、订阅与全部已购内容都会一起同步。</div>'+
@@ -6168,6 +6179,8 @@ function renderAcctPanel(){
   }
   const tx=$('#pfAcctTx'); if(tx) tx.textContent=S.acctEmail?'已登录':'账号';
   const pb=$('#pfAcctBtn'); if(pb) pb.classList.toggle('on',!!S.acctEmail);
+  const asw=$('#acctAutoSw'); if(asw) asw.classList.toggle('on',!!S.syncAuto);
+  const ah=$('#acctAutoHint'); if(ah) ah.textContent='每 '+(S.syncMin||10)+' 分钟，先合并再上传';
   try{ if(typeof AcctSync==='object') AcctSync.refresh(); }catch(e){}
 }
 function openAcct(){
@@ -7363,15 +7376,15 @@ function polishInit(){
      els:[cardOf('#presets'),cardOf('#chimePick')]},
     {icon:'🎨',title:'外观与扩展',sub:'自定义配色 · 专注模式库 · 标签管理',open:false,me:'look',
      els:['#meAppear','.me-two']},
-    {icon:'☁️',title:'同步与更新',sub:'坚果云同步 · 版本与热更新',open:false,me:'cloud',
-     els:['#meCloud','#meUpdate']},
+    {icon:'🔄',title:'版本与更新',sub:'热更新 · 更新源 · 回退内置版',open:false,me:'upd',
+     els:['#meUpdate']},
     {icon:'💾',title:'备份与关于',sub:'导入 / 清空 / 恢复 · 音频素材来源',open:false,me:'data',
      els:['#meData']},
     {icon:'💎',title:'订阅套餐',sub:'轻享 · Pro · Ultra 三档，兑换码开通',open:false,me:'sub',
      els:['#subCard'],onOpen:function(){ if(typeof renderSub==='function') renderSub(); }}
   ]);
   $$('#v-me .fold').forEach(function(f,i){
-    if(!f.dataset.me) f.dataset.me=['ach','time','look','cloud','data','sub'][i]||'x';
+    if(!f.dataset.me) f.dataset.me=['ach','time','look','upd','data','sub'][i]||'x';
   });
   try{ if(typeof renderSub==='function') renderSub(); }catch(e){}
 
@@ -8464,6 +8477,14 @@ const CloudUI=(function(){
     bind('#cloudUpload',function(){ AcctSync.upload(false); });
     bind('#cloudPull',function(){ AcctSync.pullMerge(false); });
     bind('#cloudLogout',function(){ AcctSync.logout(); });
+    const asw=$('#acctAutoSw');
+    if(asw) asw.onclick=function(){
+      S.syncAuto=!S.syncAuto; save();
+      asw.classList.toggle('on',S.syncAuto);
+      try{ UserSync.schedule(); }catch(e){}
+      try{ AcctSync.schedule(); }catch(e){}
+      toast(S.syncAuto?'自动同步已开启（每 '+(S.syncMin||10)+' 分钟）':'自动同步已关闭');
+    };
     try{ AcctSync.refresh(); }catch(e){}
 
     const uu=$('#updUrl');
