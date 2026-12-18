@@ -7638,8 +7638,10 @@ const HotUpdate=(function(){
   }
 
   const current=function(){ return (window.__HOT&&window.__HOT.version)||window.APP_VERSION||'2.1.0'; };
+  /* 更新源：用户手动填写的优先；否则用内置备用源（新豆包源，避免旧源 CDN 缓存卡住版本） */
+  const SRC_FALLBACK='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
   const base=function(){
-    const u=(S.updUrl||window.__UPD_BASE__||'').trim();
+    const u=(S.updUrl||'').trim()||SRC_FALLBACK;
     return u.replace(/\/+$/,'');
   };
   function cmp(a,b){
