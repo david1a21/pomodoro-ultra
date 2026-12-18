@@ -2812,9 +2812,34 @@ body.acct-open{overflow:hidden}
 :root[data-skin="hybrid"][data-dark="1"] .tag.on{color:#fff;background:var(--accent);border-color:transparent}
 :root[data-skin="hybrid"][data-dark="1"] .cl-acts button.on{color:var(--accent)}
 
+
+/* ---------- v2.3.21：顶部更新提示小横栏（可关闭，不强制更新） ---------- */
+#updBar{
+  position:fixed; left:50%; top:calc(var(--sat,0px) + 8px);
+  transform:translate(-50%,-160%); opacity:0; pointer-events:none;
+  z-index:99990; display:flex; align-items:center; gap:8px;
+  width:min(calc(100% - 24px),520px); box-sizing:border-box;
+  padding:7px 8px 7px 14px; border-radius:999px;
+  background:var(--card2,#fff); color:var(--text,#2b2723);
+  border:1px solid var(--line,rgba(40,32,24,.08));
+  box-shadow:0 10px 28px rgba(30,20,10,.16),0 1px 2px rgba(30,20,10,.07);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+  transition:transform .42s cubic-bezier(.22,1.18,.36,1), opacity .28s ease;
+}
+#updBar.show{ transform:translate(-50%,0); opacity:1; pointer-events:auto; }
+#updBar .ub-dot{ flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent,#ff7a59); box-shadow:0 0 0 3px var(--glow,rgba(255,122,89,.25)); animation:ubPulse 1.8s ease-in-out infinite; }
+@keyframes ubPulse{ 0%,100%{ transform:scale(1); opacity:1 } 50%{ transform:scale(.72); opacity:.6 } }
+#updBar .ub-txt{ flex:1; min-width:0; font-size:13px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#updBar .ub-txt b{ font-weight:700; }
+#updBar .ub-txt small{ margin-left:6px; font-size:11.5px; font-weight:400; color:var(--muted,#8d857b); }
+#updBar .ub-go{ flex:none; border:none; cursor:pointer; padding:6px 13px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:.2px; color:#fff; background:linear-gradient(180deg,var(--accent2,#ffab6d),var(--accent,#ff7a59)); box-shadow:0 3px 9px var(--glow,rgba(255,122,89,.3)); transition:transform .15s ease, filter .15s ease; -webkit-tap-highlight-color:transparent; }
+#updBar .ub-go:active{ transform:scale(.95); filter:brightness(.95); }
+#updBar .ub-x{ flex:none; width:28px; height:28px; border:none; cursor:pointer; border-radius:50%; background:transparent; color:var(--muted,#8d857b); font-size:13px; line-height:1; transition:background .15s ease, transform .15s ease; -webkit-tap-highlight-color:transparent; }
+#updBar .ub-x:active{ transform:scale(.9); background:var(--track,rgba(40,32,24,.06)); }
+
 </style>
 <script>
-window.APP_VERSION='2.3.20';
+window.APP_VERSION='2.3.21';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3187,7 +3212,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.20</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.21</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -9324,6 +9349,31 @@ const HotUpdate=(function(){
     const badge=$('#updVer'); if(badge) badge.textContent='v'+current();
   }
 
+  /* v2.3.21：发现新版本时用顶部小横栏询问，不再直接强制更新；可点「忽略」关闭，同一版本不再打扰 */
+  const SKIP_KEY='pomoultra_upd_skip';
+  function skipped(v){ try{ return localStorage.getItem(SKIP_KEY)===String(v); }catch(e){ return false; } }
+  function skip(v){ try{ localStorage.setItem(SKIP_KEY,String(v)); }catch(e){} }
+  function hideBar(){
+    const b=$('#updBar'); if(!b) return;
+    b.classList.remove('show');
+    setTimeout(function(){ try{ b.remove(); }catch(e){} },420);
+  }
+  function banner(m){
+    if(!m||!m.version) return;
+    let b=$('#updBar');
+    if(!b){
+      b=document.createElement('div'); b.id='updBar'; b.setAttribute('role','status');
+      b.innerHTML='<i class="ub-dot"></i><div class="ub-txt"></div><button class="ub-go" type="button">立即更新</button><button class="ub-x" type="button" aria-label="关闭">✕</button>';
+      document.body.appendChild(b);
+      b.querySelector('.ub-go').addEventListener('click',function(){ hideBar(); apply(); });
+      b.querySelector('.ub-x').addEventListener('click',function(){ skip(m.version); hideBar(); });
+    }
+    const txt=b.querySelector('.ub-txt');
+    txt.innerHTML='发现新版本 <b>v'+String(m.version).replace(/[<>&]/g,'')+'</b>'+(m.notes?'<small>'+String(m.notes).replace(/[<>&]/g,'').slice(0,28)+(String(m.notes).length>28?'…':'')+'</small>':'');
+    b.dataset.ver=m.version;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.classList.add('show'); }); });
+  }
+
   /* 更新源两种形态：
      A. 目录型：<base>/payload/version.json + app.js + app.css
      B. 单文件型：一个 HTML，里面用 <script id="pomoultra-update" type="application/json"> 带着整包
@@ -9375,7 +9425,7 @@ const HotUpdate=(function(){
       remote=m; remoteBundle=bundle;
       if(cmp(m.version,current())>0){
         say('发现新版本 v'+m.version+(m.notes?' · '+m.notes:''),'ok');
-        if(!silent) toast('🎉 发现新版本 v'+m.version+'，点「立即应用」更新');
+        if(!silent || !skipped(m.version)) banner(m);
         return m;
       }
       say('已是最新（v'+current()+' / 内置 v'+bundled+'）','ok');
@@ -9411,6 +9461,7 @@ const HotUpdate=(function(){
       try{ const prev=await idbGet(KEY_BUNDLE); if(prev&&prev.js) await idbSet('bundle_prev',prev); }catch(e){}
       await idbSet(KEY_BUNDLE,{version:m.version,js:js,css:css,ts:Date.now(),notes:m.notes||''});
       try{ await idbSet('bundle_trial',{v:m.version,ts:Date.now()}); }catch(e){}
+      try{ localStorage.removeItem(SKIP_KEY); }catch(e){}
       say('v'+m.version+' 已下载，正在重启界面…','ok');
       toast('✅ 新版本已就绪，2 秒后自动刷新');
       setTimeout(function(){ location.reload(); },1200);
@@ -9444,13 +9495,12 @@ const HotUpdate=(function(){
       }catch(e){}
     })();
     if(S.updAuto&&base()&&navigator.onLine&&Net.hasNative()){
-      /* 有新版直接静默装好再重载，不必用户去设置里点「立即应用」 */
+      /* v2.3.21：有新版只弹顶部小横栏询问是否更新，用户点「立即更新」才安装，点「✕」则忽略该版本 */
       setTimeout(async function(){
         try{
-          const m=await check(true);
-          if(m){ toast('⚡ 正在安装 v'+m.version+'…'); await apply(); }
+          await check(true);
         }catch(e){}
-      },4000);
+      },3500);
     }
   }
   return {boot:boot,check:check,apply:apply,rollback:rollback,current:current,version:current()};
