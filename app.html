@@ -1985,9 +1985,363 @@ body.acct-open{overflow:hidden}
 .acct-auto{margin:2px 0 10px;padding:10px 12px;border-radius:13px;background:var(--track)}
 #acctModal .set-row small{display:block;margin-top:2px}
 
+/* ============================================================
+   v2.3.18 拟物界面（iOS 6 Skeuomorphic）
+   仅在 :root[data-skin="skeuo"] 下生效；原版界面完全保留。
+   ============================================================ */
+:root[data-skin="skeuo"]{
+  --bg:#c9c2b0; --bgA:#efe9da; --bgB:#d8cfbb; --bgC:#c2b9a5;
+  --card:#f4f1e8; --card2:#fbf9f3;
+  --text:#241f18; --muted:#6b5f4d;
+  --line:rgba(72,56,34,.34); --track:rgba(72,56,34,.10);
+  --accent:#2c78dc; --accent2:#63a6f5; --glow:rgba(44,120,220,.30); --on:#ffffff;
+  --r-xs:6px; --r-sm:8px; --r-md:10px; --r-lg:11px; --r-xl:12px;
+  --ringw:16;
+  --sh:0 1px 0 rgba(255,255,255,.85) inset,0 2px 0 rgba(120,100,70,.18),0 5px 12px rgba(70,55,30,.22);
+  --sh-lg:0 18px 44px rgba(40,30,15,.34);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",serif;
+}
+/* 亚麻布纹底 */
+:root[data-skin="skeuo"] body{
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 1px, rgba(0,0,0,0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, rgba(0,0,0,0) 1px 3px),
+    linear-gradient(#ddd6c5,#c3bba8);
+  font-family:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+:root[data-skin="skeuo"] body::before{display:none}
+:root[data-skin="skeuo"] .bg-float{display:none}
+
+/* 顶部导航条：深色玻璃栏 */
+:root[data-skin="skeuo"] header{
+  padding:9px 11px;border-radius:10px;
+  background:linear-gradient(#5b6675,#3a4350 48%,#2c3541 52%,#222a35);
+  border:1px solid #141a22;
+  box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 2px 4px rgba(0,0,0,.35);
+  color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.6);
+}
+:root[data-skin="skeuo"] .brand{color:#fff}
+:root[data-skin="skeuo"] .brand small{color:rgba(255,255,255,.62);text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+:root[data-skin="skeuo"] .logo{
+  border-radius:8px;border:1px solid #7a2e14;
+  background:linear-gradient(#ffb995,#f2704a 48%,#d94f28 52%,#f07a52);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 1px 2px rgba(0,0,0,.45);
+}
+:root[data-skin="skeuo"] .coin{
+  border-radius:8px;color:#fff;border:1px solid #18202a;
+  background:linear-gradient(#4d5868,#2a333f 52%,#222a35);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 1px 2px rgba(0,0,0,.4);
+}
+:root[data-skin="skeuo"] .coin b{color:#ffd479;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+:root[data-skin="skeuo"] .ib{
+  border-radius:8px;color:#e9edf3;border:1px solid #131a22;
+  background:linear-gradient(#5e6978,#3a4350 50%,#2c3541 52%,#3a4451);
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 1px 2px rgba(0,0,0,.4);
+}
+:root[data-skin="skeuo"] .ib:hover{color:#fff;transform:none;filter:brightness(1.12)}
+:root[data-skin="skeuo"] .ib:active,
+:root[data-skin="skeuo"] header button:active{transform:translateY(1px);filter:brightness(.9)}
+
+/* 卡片：带高光描边的纸面 */
+:root[data-skin="skeuo"] .card{
+  background:linear-gradient(#fffdf8,#f4f0e5 60%,#eee9dc);
+  border:1px solid rgba(74,58,36,.42);border-radius:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -1px 0 rgba(120,100,70,.22) inset,0 2px 0 rgba(110,90,60,.28),0 6px 12px rgba(70,55,30,.20);
+}
+:root[data-skin="skeuo"] .card.timer-card{
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%),
+    linear-gradient(#fbf8f0,#efeade 70%,#e7e1d2);
+  box-shadow:
+    0 0 0 4px rgba(255,255,255,.55) inset,
+    0 0 0 5px rgba(110,90,60,.30) inset,
+    0 1px 0 rgba(255,255,255,.95),
+    0 2px 0 rgba(110,90,60,.32),
+    0 7px 14px rgba(70,55,30,.24);
+}
+:root[data-skin="skeuo"] .sec-head h2{color:#3a3125;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+:root[data-skin="skeuo"] .sec-head>span{
+  padding:3px 9px;border-radius:7px;font-size:10px;font-weight:800;color:#fff;
+  background:linear-gradient(#7f8b9b,#4b5666 52%,#3a4451);
+  border:1px solid #232b35;box-shadow:0 1px 0 rgba(255,255,255,.28) inset;text-shadow:0 -1px 0 rgba(0,0,0,.5);
+}
+:root[data-skin="skeuo"] .txt-input,
+:root[data-skin="skeuo"] .field input,
+:root[data-skin="skeuo"] input[type="text"],
+:root[data-skin="skeuo"] input[type="email"],
+:root[data-skin="skeuo"] input[type="password"],
+:root[data-skin="skeuo"] input:not([type]),
+:root[data-skin="skeuo"] select,
+:root[data-skin="skeuo"] .sheet .fld input,
+:root[data-skin="skeuo"] .sheet .fld select,
+:root[data-skin="skeuo"] #acctModal .field input,
+:root[data-skin="skeuo"] #nowName,
+:root[data-skin="skeuo"] #nowIntent,
+:root[data-skin="skeuo"] .intent{
+  background:#fff;border:1px solid #9a9384;border-radius:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.24) inset,0 1px 0 rgba(255,255,255,.9);
+  color:#231e17;
+}
+:root[data-skin="skeuo"] .txt-input:focus,
+:root[data-skin="skeuo"] .field input:focus,
+:root[data-skin="skeuo"] #acctModal .field input:focus{
+  border-color:#3d86e0;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.24) inset,0 0 0 3px rgba(61,134,224,.25);
+}
+
+/* 按钮：糖果高光 */
+:root[data-skin="skeuo"] .btn-main{
+  border-radius:9px;color:#fff;font-weight:800;
+  background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);
+  border:1px solid #17509e;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 2px 0 #134b96,0 4px 8px rgba(20,55,120,.35);
+  text-shadow:0 -1px 0 rgba(0,0,0,.35);
+}
+:root[data-skin="skeuo"] .btn-main:hover{transform:none;filter:brightness(1.06)}
+:root[data-skin="skeuo"] .btn-main:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 0 0 #134b96,0 1px 3px rgba(0,0,0,.3)}
+:root[data-skin="skeuo"] .btn-ghost{
+  border-radius:9px;color:#2b241a;font-weight:700;
+  background:linear-gradient(#ffffff,#e9e9e6 49%,#d8d8d4 51%,#ececea);
+  border:1px solid #8b867c;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 0 #9a958b,0 3px 7px rgba(50,40,25,.22);
+}
+:root[data-skin="skeuo"] .btn-ghost:hover{color:#1b56a8;background:linear-gradient(#fff,#e9e9e6 49%,#d8d8d4 51%,#ececea)}
+:root[data-skin="skeuo"] .btn-ghost:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 #9a958b}
+:root[data-skin="skeuo"] .me-quick button{
+  border-radius:9px;
+  background:linear-gradient(#ffffff,#f1eee6 49%,#e4dfd2 51%,#f4f1e9);
+  border:1px solid #8b8375;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 0 #a09888,0 3px 7px rgba(60,45,25,.22);
+}
+:root[data-skin="skeuo"] .me-quick button:hover{transform:none;color:#1b56a8;border-color:#6f6758}
+
+/* 分段控件 / 胶囊：拟物滑条 */
+:root[data-skin="skeuo"] .chips2{gap:0;border-radius:9px;background:rgba(60,45,25,.10);padding:2px;border:1px solid rgba(80,64,40,.35);box-shadow:0 1px 2px rgba(0,0,0,.2) inset;width:fit-content;max-width:100%}
+:root[data-skin="skeuo"] .chips2 button{
+  border-radius:7px;color:#3b3327;background:transparent;border:1px solid transparent;font-weight:700;
+  box-shadow:none;padding:6px 12px;
+}
+:root[data-skin="skeuo"] .chips2 button.on,
+:root[data-skin="skeuo"] .chips2 button[data-on="1"]{
+  color:#fff;background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);
+  border:1px solid #17509e;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3);text-shadow:0 -1px 0 rgba(0,0,0,.3);
+}
+:root[data-skin="skeuo"] .modes{gap:0;border-radius:9px;background:rgba(60,45,25,.10);padding:2px;border:1px solid rgba(80,64,40,.35);box-shadow:0 1px 2px rgba(0,0,0,.2) inset}
+:root[data-skin="skeuo"] .mode{border-radius:7px;background:transparent;color:#3b3327;border:1px solid transparent;box-shadow:none}
+:root[data-skin="skeuo"] .mode.active{
+  color:#fff;background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);
+  border:1px solid #17509e;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3);text-shadow:0 -1px 0 rgba(0,0,0,.3);
+}
+:root[data-skin="skeuo"] .mode:hover{transform:none}
+:root[data-skin="skeuo"] .mode-add{box-shadow:none;border:1px dashed rgba(80,64,40,.4)}
+:root[data-skin="skeuo"] .chips2 button:active,
+:root[data-skin="skeuo"] .mode:active{transform:translateY(1px)}
+
+/* 计时器：更大的金属质感按钮 */
+:root[data-skin="skeuo"] .play{
+  border-radius:999px;color:#fff;font-weight:800;
+  background:linear-gradient(#ffc09a,#ff7a4f 48%,#e04f27 52%,#f3704a);
+  border:2px solid #9c3616;
+  box-shadow:0 2px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 4px 0 #94331a,0 8px 16px rgba(140,55,20,.42);
+  text-shadow:0 -1px 0 rgba(0,0,0,.35);
+}
+:root[data-skin="skeuo"] .play:hover{transform:none;filter:brightness(1.05)}
+:root[data-skin="skeuo"] .play:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 1px 0 #94331a,0 2px 5px rgba(0,0,0,.3)}
+:root[data-skin="skeuo"] .side{
+  width:50px;height:50px;border-radius:50%;color:#3a342b;
+  background:linear-gradient(#ffffff,#e6e4df 49%,#cfcdc6 51%,#eceae4);
+  border:1px solid #8a857a;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 3px 0 #a5a093,0 5px 10px rgba(50,40,25,.30);
+}
+:root[data-skin="skeuo"] .side:hover{transform:none;color:#1b56a8}
+:root[data-skin="skeuo"] .side:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 0 #a5a093}
+:root[data-skin="skeuo"] .dur-chip{
+  border-radius:8px;color:#3a3226;font-weight:700;
+  background:linear-gradient(#ffffff,#ebe8e0 49%,#dad6ca 51%,#efede6);
+  border:1px solid #8d8679;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(0,0,0,.22);
+}
+:root[data-skin="skeuo"] .ring .trk{stroke:rgba(96,78,52,.20)}
+:root[data-skin="skeuo"] .ring .bar{filter:drop-shadow(0 2px 2px rgba(30,50,100,.35))}
+:root[data-skin="skeuo"] .ring .head{stroke:var(--accent);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+:root[data-skin="skeuo"] .ring .ticks{opacity:.3}
+:root[data-skin="skeuo"] .goalbar{background:rgba(80,64,40,.16);box-shadow:0 1px 1px rgba(0,0,0,.2) inset;border-radius:99px}
+:root[data-skin="skeuo"] .task-hint{
+  border-radius:8px;background:linear-gradient(#fff,#e9e6dc);border:1px solid #9a9384;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(0,0,0,.18);color:#5a5142;
+}
+:root[data-skin="skeuo"] .task-hint.active{background:linear-gradient(#e6f1ff,#cfe2fb);border-color:#6d9ede;color:#1a56a8}
+
+/* 开关：iOS 6 拨动开关 */
+:root[data-skin="skeuo"] .sw{
+  width:54px;height:30px;border-radius:999px;
+  background:linear-gradient(#d9d8d4,#bdbcb7 50%,#cac9c4);
+  border:1px solid #8a857b;
+  box-shadow:0 2px 4px rgba(0,0,0,.28) inset,0 1px 0 rgba(255,255,255,.7);
+  transition:background .25s;
+}
+:root[data-skin="skeuo"] .sw::after{
+  top:1px;left:1px;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 50% 28%,#ffffff,#ececec 62%,#d2d2d2);
+  border:1px solid #8f8b83;
+  box-shadow:0 1px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.9) inset;
+  transition:transform .22s cubic-bezier(.3,1.4,.5,1);
+}
+:root[data-skin="skeuo"] .sw.on{
+  background:linear-gradient(#8fc3ff,#3f8ce8 48%,#215fbd 52%,#2f7be0);
+  border-color:#12478f;
+  box-shadow:0 2px 4px rgba(0,30,80,.45) inset,0 1px 0 rgba(255,255,255,.45);
+}
+:root[data-skin="skeuo"] .sw.on::after{transform:translateX(24px)}
+
+/* 底部 Tab 栏：黑色玻璃底座 + 蓝色选中键 */
+:root[data-skin="skeuo"] .tabbar{
+  padding:5px;border-radius:12px;gap:4px;
+  background:linear-gradient(#787878,#4a4a4a 48%,#333 52%,#4d4d4d);
+  border:1px solid #1a1a1a;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 6px 16px rgba(0,0,0,.42);
+}
+:root[data-skin="skeuo"] .tab{
+  border-radius:8px;color:#e4e4e4;text-shadow:0 -1px 0 rgba(0,0,0,.65);font-weight:700;padding:7px 2px;
+  border:1px solid transparent;background:transparent;transition:filter .15s,transform .1s;
+}
+:root[data-skin="skeuo"] .tab.on{
+  color:#fff;background:linear-gradient(#9fd0ff,#3f8ce8 47%,#1a5fc6 52%,#2f7be0);
+  border:1px solid #0f3f85;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -1px 0 rgba(0,0,0,.3) inset,0 1px 3px rgba(0,0,0,.5);
+  text-shadow:0 -1px 0 rgba(0,0,0,.45);
+}
+:root[data-skin="skeuo"] .tab:active{transform:translateY(1px);filter:brightness(.92)}
+
+/* 折叠分组头 */
+:root[data-skin="skeuo"] .fold-head{
+  border-radius:9px;
+  background:linear-gradient(#ffffff,#f1eee6 49%,#e3ded1 51%,#f3f0e8);
+  border:1px solid #8b8375;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 0 #a49c8c,0 3px 7px rgba(60,45,25,.20);
+}
+:root[data-skin="skeuo"] .fold-head:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 #a49c8c}
+:root[data-skin="skeuo"] .fold-head .fi{
+  border-radius:7px;background:linear-gradient(#8f9aab,#4c5768 52%,#3a4351);
+  border:1px solid #232b35;box-shadow:0 1px 0 rgba(255,255,255,.3) inset;
+}
+
+/* 弹层与提示 */
+:root[data-skin="skeuo"] .sheet{
+  border-radius:14px 14px 0 0;background:linear-gradient(#fbf9f3,#efeade);
+  border:1px solid #5a4d38;border-bottom:0;
+  box-shadow:0 -1px 0 rgba(255,255,255,.9) inset,0 -8px 30px rgba(30,20,10,.4);
+}
+:root[data-skin="skeuo"] .sheet h2{color:#3a3125;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+:root[data-skin="skeuo"] .toast{
+  border-radius:9px;color:#fff;font-weight:700;
+  background:linear-gradient(#5d6776,#333c48 50%,#242c37 52%,#3a4350);
+  border:1px solid #10161d;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 12px rgba(0,0,0,.45);
+  text-shadow:0 -1px 0 rgba(0,0,0,.5);
+}
+:root[data-skin="skeuo"] .acct-modal{background:rgba(20,14,8,.55)}
+:root[data-skin="skeuo"] .acct-sheet{
+  border-radius:14px 14px 0 0;background:linear-gradient(#fbf9f3,#efeade);
+  border:1px solid #5a4d38;border-bottom:0;
+  box-shadow:0 -1px 0 rgba(255,255,255,.9) inset,0 -10px 34px rgba(20,12,4,.45);
+}
+:root[data-skin="skeuo"] .acct-me,
+:root[data-skin="skeuo"] .acct-stat,
+:root[data-skin="skeuo"] .acct-tip,
+:root[data-skin="skeuo"] .acct-auto{
+  background:linear-gradient(#ffffff,#ece8dd);border:1px solid rgba(90,74,48,.32);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 3px rgba(60,45,25,.16) inset;
+  border-radius:9px;
+}
+:root[data-skin="skeuo"] .acct-badge{
+  color:#fff;background:linear-gradient(#7f8b9b,#4b5666 52%,#3a4451);border:1px solid #232b35;
+  border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.3) inset;
+}
+:root[data-skin="skeuo"] .acct-close{
+  border-radius:50%;background:linear-gradient(#fff,#dcdad4);border:1px solid #8b867c;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(0,0,0,.25);color:#3a3328;
+}
+:root[data-skin="skeuo"] .pf-acct-btn{
+  border-radius:7px;color:#3a3226;font-weight:750;
+  background:linear-gradient(#ffffff,#e9e6de 49%,#d8d4c9 51%,#eeece5);
+  border:1px solid #8b8375;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 2px rgba(0,0,0,.22);
+}
+:root[data-skin="skeuo"] .pf-acct-btn.on{
+  color:#fff;background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);border-color:#17509e;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3);text-shadow:0 -1px 0 rgba(0,0,0,.3);
+}
+:root[data-skin="skeuo"] .avatar,
+:root[data-skin="skeuo"] .acct-av{
+  border-radius:12px;border:2px solid #fff;
+  box-shadow:0 0 0 1px #8b8375,0 2px 0 rgba(110,90,60,.3),0 4px 8px rgba(60,45,25,.28);
+}
+:root[data-skin="skeuo"] .avatar::after{display:none}
+:root[data-skin="skeuo"] .tab,
+:root[data-skin="skeuo"] .ib,
+:root[data-skin="skeuo"] .side,
+:root[data-skin="skeuo"] .play{transition:transform .1s,filter .15s}
+
+/* 拟物主题选择器（外观配色卡内） */
+.skin-block{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.skin-lab{font-size:12px;font-weight:750;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.skin-lab em{font-style:normal;font-size:10px;color:var(--muted);font-weight:400}
+.skin-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skin-seg button{padding:12px 8px;border-radius:10px;background:var(--track);border:1px solid transparent;font-size:11.5px;font-weight:700;color:var(--muted);transition:all .2s;text-align:center;line-height:1.5}
+.skin-seg button .se-1{display:block;font-size:17px;margin-bottom:3px}
+.skin-seg button.on{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--card2)}
+.skin-desc{font-size:10.5px;color:var(--muted);line-height:1.65;margin-top:9px}
+:root[data-skin="skeuo"] .skin-seg{gap:0;padding:2px;border-radius:9px;background:rgba(60,45,25,.10);border:1px solid rgba(80,64,40,.35);box-shadow:0 1px 2px rgba(0,0,0,.2) inset}
+:root[data-skin="skeuo"] .skin-seg button{border-radius:7px;border:1px solid transparent;color:#3b3327;background:transparent}
+:root[data-skin="skeuo"] .skin-seg button.on{color:#fff;background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);border-color:#17509e;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3)}
+
+/* 拟物：每日一言卡与其余零散按钮统一成 iOS 6 糖果键 */
+:root[data-skin="skeuo"] .cl-acts button,
+:root[data-skin="skeuo"] #v-focus .cl-acts button,
+:root[data-skin="skeuo"] .cl-foot .cl-count,
+:root[data-skin="skeuo"] .cl-add{
+  border-radius:7px;color:#2b241a;font-weight:700;
+  background:linear-gradient(#ffffff,#e9e9e6 49%,#d8d8d4 51%,#ececea);
+  border:1px solid #8b867c;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 2px rgba(0,0,0,.22);
+}
+:root[data-skin="skeuo"] .cl-acts button.hot,
+:root[data-skin="skeuo"] #v-focus .cl-acts button.hot{
+  color:#fff;background:linear-gradient(#ffc09a,#ff7a4f 48%,#e04f27 52%,#f3704a);
+  border-color:#9c3616;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3);text-shadow:0 -1px 0 rgba(0,0,0,.3);
+}
+:root[data-skin="skeuo"] .cl-seg{padding:2px;border-radius:8px;background:rgba(60,45,25,.10);border:1px solid rgba(80,64,40,.35);box-shadow:0 1px 2px rgba(0,0,0,.2) inset;gap:0}
+:root[data-skin="skeuo"] .cl-seg button{border-radius:6px;color:#3b3327}
+:root[data-skin="skeuo"] .cl-seg button.on{color:#fff;background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3);text-shadow:0 -1px 0 rgba(0,0,0,.3)}
+:root[data-skin="skeuo"] .cl-cats button,
+:root[data-skin="skeuo"] .tag,
+:root[data-skin="skeuo"] .chip{
+  border-radius:7px;color:#3b3327;
+  background:linear-gradient(#ffffff,#eae7df 49%,#dad6cb 51%,#eeece5);
+  border:1px solid #938c7f;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(0,0,0,.18);
+}
+:root[data-skin="skeuo"] .cl-cats button.on,
+:root[data-skin="skeuo"] .tag.on,
+:root[data-skin="skeuo"] .chip.on{
+  color:#fff;background:linear-gradient(#8fc3ff,#3f8ce8 49%,#2a72d2 51%,#4694ee);border-color:#17509e;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(0,0,0,.3);
+}
+/* 进度条：内凹槽 */
+:root[data-skin="skeuo"] .lvlBar,
+:root[data-skin="skeuo"] .bar-track{background:rgba(80,64,40,.14)!important;box-shadow:0 1px 2px rgba(0,0,0,.24) inset;border-radius:99px}
+/* 卡片内小色块/输入槽 */
+:root[data-skin="skeuo"] .kpi .box,
+:root[data-skin="skeuo"] .mini,
+:root[data-skin="skeuo"] .field textarea{
+  background:linear-gradient(#f3f0e7,#ece8dc);border:1px solid rgba(90,74,48,.30);
+  box-shadow:0 1px 2px rgba(0,0,0,.16) inset;border-radius:8px;
+}
+:root[data-skin="skeuo"] .mini{background:none;border:0;box-shadow:none}
+:root[data-skin="skeuo"] .me-two .field,
+:root[data-skin="skeuo"] .set-row{border-bottom-color:rgba(90,74,48,.22)}
+:root[data-skin="skeuo"] ::selection{background:rgba(63,140,232,.35)}
+
 </style>
 <script>
-window.APP_VERSION='2.3.17';
+window.APP_VERSION='2.3.18';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2360,7 +2714,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.17</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.18</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2449,6 +2803,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const DEFAULTS = {
   focus:25, short:5, long:15, custom:45, every:4, goal:8,
   auto:true, sound:true, notify:false, strict:false, motion:false, review:false,
+  skin:'classic', sfx:true,
   volume:.6, theme:'cream', ring:'classic', pet:'none', chime:'soft',
   lightTheme:'cream', darkTheme:'night', breakEvery:0,
   hue:18, sat:80, customDark:false,
@@ -4505,7 +4860,10 @@ function applyAppearance(){
   const root=document.documentElement;
   root.dataset.theme=S.theme; root.dataset.ring=S.ring; root.dataset.pet=S.pet;
   root.dataset.motion=S.motion?'reduced':'full';
-  if(isDarkTheme()) root.dataset.dark='1'; else delete root.dataset.dark;
+  root.dataset.skin=(S.skin==='skeuo')?'skeuo':'classic';
+  const darkNow=isDarkTheme()&&S.skin!=='skeuo';
+  if(darkNow) root.dataset.dark='1'; else delete root.dataset.dark;
+  if(typeof Skeuo!=='undefined'){ try{ Skeuo.sync(); }catch(e){} }
   applyCustomPalette(); applyModeColor();
   $('#themeBtn').innerHTML=isDarkTheme()?SUN:MOON;
   if(typeof renderPet==='function') renderPet();
@@ -4521,9 +4879,9 @@ function applyAppearance(){
   const meta=document.querySelector('meta[name=theme-color]');
   if(meta){
     const bgv=(getComputedStyle(root).getPropertyValue('--bg')||'').trim();
-    meta.setAttribute('content',bgv||(isDarkTheme()?'#15141c':'#f7f4ef'));
+    meta.setAttribute('content',S.skin==='skeuo'?'#c9c2b0':(bgv||(isDarkTheme()?'#15141c':'#f7f4ef')));
   }
-  applySystemBars(isDarkTheme());
+  applySystemBars(darkNow);
   $$('#avatarPick button').forEach(b=>b.classList.toggle('on',!S.avatarImg&&b.dataset.e===(S.avatar||'🍅')));
   $('#customLock').textContent=own('feat:custom')?'已解锁':'需解锁';
   if(typeof renderSub==='function') renderSub();
@@ -6197,6 +6555,113 @@ function closeAcct(){
   document.body.classList.remove('acct-open');
 }
 ensureV235Dom();
+
+/* ========== v2.3.18 拟物界面（iOS 6 质感）与拟物音效 ========== */
+const Skeuo=(function(){
+  let ac=null;
+  function ctx(){
+    if(ac) return ac;
+    try{ const A=window.AudioContext||window.webkitAudioContext; if(!A) return null; ac=new A(); }catch(e){ ac=null; }
+    return ac;
+  }
+  function tone(freq,dur,type,vol,slide,delay){
+    const c=ctx(); if(!c) return;
+    if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
+    const t0=c.currentTime+(delay||0);
+    const o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(freq,t0);
+    if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,slide),t0+dur);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol||.08,t0+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+.03);
+  }
+  function noise(dur,vol,freq,q,delay){
+    const c=ctx(); if(!c) return;
+    if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
+    const len=Math.max(1,Math.floor(c.sampleRate*(dur||.03)));
+    const buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=c.createBufferSource(); src.buffer=buf;
+    const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq||2400; f.Q.value=q||1.2;
+    const g=c.createGain(); g.gain.value=vol||.14;
+    src.connect(f); f.connect(g); g.connect(c.destination);
+    src.start(c.currentTime+(delay||0));
+  }
+  const SND={
+    click:function(){ noise(.025,.16,2600,1.4); tone(1500,.035,'triangle',.05,1100); },
+    tab:function(){ noise(.02,.12,2200,1.2); tone(520,.07,'sine',.07,300); },
+    swOn:function(){ noise(.02,.14,3000,1.6); tone(1250,.05,'square',.03,1500,.02); },
+    swOff:function(){ noise(.02,.12,2000,1.6); tone(900,.05,'square',.03,700,.02); },
+    start:function(){ noise(.03,.16,1800,1.2); tone(600,.09,'triangle',.07,880,.01); tone(1200,.06,'sine',.04,1200,.08); },
+    pause:function(){ noise(.03,.14,1800,1.2); tone(880,.09,'triangle',.07,520,.01); },
+    wind:function(){ noise(.03,.12,1400,1.4); tone(700,.08,'sine',.05,420); },
+    complete:function(){ [523.25,659.25,783.99,1046.5].forEach(function(f,i){ tone(f,.42,'sine',.09,null,i*.11); noise(.02,.08,3200,1.5,i*.11); }); }
+  };
+  function play(name){
+    if(S.skin!=='skeuo'||S.sfx===false) return;
+    try{ (SND[name]||SND.click)(); }catch(e){}
+  }
+  function bindOnce(){
+    if(window.__skeuoBound) return; window.__skeuoBound=true;
+    document.addEventListener('pointerdown',function(e){
+      if(S.skin!=='skeuo'||S.sfx===false) return;
+      const t=e.target&&e.target.closest?e.target.closest('#playBtn,.sw,.tab,#resetBtn,#skipBtn,button,.mode'):null;
+      if(!t) return;
+      if(t.id==='playBtn'){
+        const starting=(t.textContent||'').indexOf('开始')>=0;
+        play(starting?'start':'pause'); return;
+      }
+      if(t.id==='resetBtn'){ play('wind'); return; }
+      if(t.id==='skipBtn'){ play('tab'); return; }
+      if(t.classList.contains('sw')){ play(t.classList.contains('on')?'swOff':'swOn'); return; }
+      if(t.classList.contains('tab')){ play('tab'); return; }
+      play('click');
+    },true);
+  }
+  function renderPicker(){
+    const host=document.querySelector('#meAppear');
+    if(!host||$('#skinSeg')) return;
+    const box=document.createElement('div');
+    box.className='skin-block'; box.id='skinBlock';
+    box.innerHTML=
+      '<div class="skin-lab"><span>界面质感</span><em>可随时切换，原版界面保留</em></div>'+
+      '<div class="skin-seg" id="skinSeg">'+
+        '<button type="button" data-skin="classic"><span class="se-1">🫧</span>原版 · 轻盈毛玻璃</button>'+
+        '<button type="button" data-skin="skeuo"><span class="se-1">🧭</span>拟物 · iOS 6</button>'+
+      '</div>'+
+      '<div class="skin-desc" id="skinDesc"></div>'+
+      '<div class="set-row" id="sfxRow" style="margin-top:8px;border-bottom:0;padding-bottom:0"><div>拟物音效<small>按键咔嗒、开关拨动、开始 / 暂停的机械声（本地合成，无需联网）</small></div><div class="sw" id="swSfx"></div></div>';
+    host.insertBefore(box, host.firstChild);
+    $$('#skinSeg button').forEach(function(b){
+      b.onclick=function(){
+        S.skin=b.dataset.skin==='skeuo'?'skeuo':'classic'; save(); applyAppearance();
+        toast(S.skin==='skeuo'?'🧭 已切换到拟物界面 · iOS 6':'🫧 已切回原版界面');
+      };
+    });
+    const sw=$('#swSfx');
+    if(sw) sw.onclick=function(){
+      S.sfx=!S.sfx; save();
+      if(S.sfx) play('swOn');
+      sync();
+      toast(S.sfx?'拟物音效已开启':'拟物音效已关闭');
+    };
+  }
+  function sync(){
+    const seg=$('#skinSeg'); if(!seg) return;
+    $$('#skinSeg button').forEach(function(b){ b.classList.toggle('on',(b.dataset.skin==='skeuo')===(S.skin==='skeuo')); });
+    const d=$('#skinDesc');
+    if(d) d.textContent=S.skin==='skeuo'
+      ? '亚麻布纹底、玻璃导航栏、糖果高光按钮、金属圆钮与 iOS 6 拨动开关，按下有回弹和机械声。深色主题在拟物下不生效，切回原版即可恢复。'
+      : '当前是原版轻盈界面；切到拟物后会整体换成 iOS 6 风格的亚麻底、玻璃栏、高光按钮与拟物音效。';
+    const sw=$('#swSfx'); if(sw) sw.classList.toggle('on',S.sfx!==false);
+    const row=$('#sfxRow'); if(row) row.style.display=S.skin==='skeuo'?'':'none';
+  }
+  function boot(){ bindOnce(); renderPicker(); }
+  return {boot:boot,sync:sync,play:play,renderPicker:renderPicker};
+})();
+Skeuo.boot();
+
 
 const PRESETS={classic:[25,5,15,4],deep:[50,10,20,2],sprint:[15,3,10,4],pomodoro2:[35,8,20,3]};
 
