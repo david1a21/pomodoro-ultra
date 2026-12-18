@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>专注一下 Ultra · 一个把专注当回事的番茄钟</title>
-<meta name="description" content="专注一下 Ultra 是一款跨平台番茄钟：计时引擎 v2、82 段真实环境录音混音台、坚果云同步、HTML 热更新，覆盖网页、Android、iOS、Windows 与 macOS。">
+<meta name="description" content="专注一下 Ultra 是一款跨平台番茄钟：计时引擎 v2、82 段真实环境录音混音台、Cloudflare 单人账号同步与坚果云同步、HTML 热更新，覆盖网页、Android、iOS、Windows 与 macOS。">
 <style>
 :root{
   --bg:#f7f4ef; --bg2:#fbf9f5; --ink:#211c17; --ink2:#5c544b; --ink3:#8d857b;
@@ -237,9 +237,9 @@ footer .f-logo img{width:22px;height:22px;border-radius:7px}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="pill"><b>v2.3.7</b><span class="dot"></span>花园 2.0 四季日夜 · 11 位访客图鉴 · 10000+ 伙伴语料 · 536 条古文真句</span>
+          <span class="pill"><b>v2.3.8</b><span class="dot"></span>Cloudflare 单人账号同步 · 花园 2.0 四季日夜 · 11 位访客图鉴</span>
           <h1>专注一下，<br>把一件事<span class="grad">做透</span>。</h1>
-          <p class="lead">一颗认真对待时间的番茄钟。有会自己校准的计时器、82 段真实环境录音组成的白噪音混音台，还有 17 只会长大、会说话、会提醒你专心的动态小伙伴，以及把记录安稳放到云端的坚果云同步——手机、平板、电脑，随处可专注。</p>
+          <p class="lead">一颗认真对待时间的番茄钟。有会自己校准的计时器、82 段真实环境录音组成的白噪音混音台，还有 17 只会长大、会说话、会提醒你专心的动态小伙伴，以及专属 Cloudflare 单人账号同步与坚果云同步——手机、平板、电脑，随处可专注。</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="./app.html" target="_blank" rel="noopener">立即打开网页版 <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="#platforms">查看全部平台</a>
@@ -285,9 +285,9 @@ footer .f-logo img{width:22px;height:22px;border-radius:7px}
         </article>
         <article class="feat rv">
           <div class="fico">☁️</div>
-          <h3>坚果云同步</h3>
-          <p>用坚果云的应用密码直连 WebDAV，不经过任何第三方服务器。除了专注记录与任务，还会合并你的昵称、自定义头像、简介、伙伴亲密度与成长进度、订阅套餐，以及所有已购/已解锁的主题、白噪音、伙伴与提示音——多台设备同时用也不会互相覆盖。支持定时自动同步。</p>
-          <div class="tags"><span>WebDAV</span><span>全量合并：头像 / 昵称 / 亲密度 / 已购</span><span>自动同步</span></div>
+          <h3>Cloudflare 单人账号同步 · 坚果云同步</h3>
+          <p>专属轻量账号系统跑在你自己的 Cloudflare Worker + D1 上，只有一个账号、密码只存哈希，登录后多设备共用一份云备份；也可以继续用坚果云应用密码直连 WebDAV。除了专注记录与任务，还会合并昵称、自定义头像、简介、伙伴亲密度与成长进度、花园进度、订阅套餐，以及所有已购/已解锁的主题、白噪音、伙伴与提示音——多台设备同时用也不会互相覆盖。支持定时自动同步。</p>
+          <div class="tags"><span>Cloudflare Worker + D1</span><span>WebDAV</span><span>全量合并：头像 / 昵称 / 亲密度 / 已购</span><span>自动同步</span></div>
         </article>
         <article class="feat dark rv">
           <div class="fico">⚡</div>
@@ -405,7 +405,11 @@ footer .f-logo img{width:22px;height:22px;border-radius:7px}
       <div class="faq rv">
         <details open>
           <summary><span>我的专注数据存在哪里？</span></summary>
-          <div class="a">默认只存在当前设备的浏览器 / App 本地存储里（<b>localStorage</b>），不上传、不需要注册。换设备可以手动导出 JSON 备份再导入，或者用坚果云同步。</div>
+          <div class="a">默认只存在当前设备的浏览器 / App 本地存储里（<b>localStorage</b>），不上传、不需要注册。换设备可以手动导出 JSON 备份再导入，也可以用专属 Cloudflare 单人账号同步或坚果云同步。</div>
+        </details>
+        <details>
+          <summary><span>Cloudflare 账号同步是什么？</span></summary>
+          <div class="a">这是只为一个人准备的轻量账号系统：服务部署在 Cloudflare Worker + D1 上，首次用注册口令创建唯一账号后注册入口自动关闭；密码以加盐哈希保存，登录令牌 90 天有效。登录后可以一键双向同步或定时自动同步，上传内容包含专注记录、任务、昵称头像、伙伴亲密度、花园进度与已购内容，不包含密码与令牌本身；多设备并发写入会先合并再重试，避免互相覆盖。</div>
         </details>
         <details>
           <summary><span>坚果云同步怎么配置？</span></summary>
@@ -451,7 +455,7 @@ footer .f-logo img{width:22px;height:22px;border-radius:7px}
 <footer>
   <div class="wrap">
     <div class="f-logo"><img src="assets/logo.png" alt=""><span>专注一下 Ultra</span></div>
-    <div>专注一下 Ultra · v2.3.7 · 一个把专注当回事的番茄钟</div>
+    <div>专注一下 Ultra · v2.3.8 · 一个把专注当回事的番茄钟</div>
     <div>© 2026 专注一下 Ultra · 环境录音来自开源项目 Moodist（CC0 / Pixabay）</div>
     <div><a href="https://github.com/david1a21/pomodoro-ultra" target="_blank" rel="noopener" style="color:var(--ink2);text-decoration:underline;text-underline-offset:3px">GitHub 仓库与安装包</a></div>
   </div>
