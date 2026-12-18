@@ -285,9 +285,9 @@ footer .f-logo img{width:22px;height:22px;border-radius:7px}
         </article>
         <article class="feat rv">
           <div class="fico">☁️</div>
-          <h3>Cloudflare 单人账号同步 · 坚果云同步</h3>
-          <p>专属轻量账号系统跑在你自己的 Cloudflare Worker + D1 上，只有一个账号、密码只存哈希，登录后多设备共用一份云备份；也可以继续用坚果云应用密码直连 WebDAV。除了专注记录与任务，还会合并昵称、自定义头像、简介、伙伴亲密度与成长进度、花园进度、订阅套餐，以及所有已购/已解锁的主题、白噪音、伙伴与提示音——多台设备同时用也不会互相覆盖。支持定时自动同步。</p>
-          <div class="tags"><span>Cloudflare Worker + D1</span><span>WebDAV</span><span>全量合并：头像 / 昵称 / 亲密度 / 已购</span><span>自动同步</span></div>
+          <h3>单人账号同步（坚果云承载）</h3>
+          <p>账号直接承载在你自己的坚果云里：填坚果云邮箱 + 应用密码，再设一个账号邮箱与登录密码就完成创建，多设备登录同一账号即可共用一份云备份，不经过任何第三方服务器。除了专注记录与任务，还会合并昵称、自定义头像、简介、伙伴亲密度与成长进度、花园进度、订阅套餐，以及所有已购/已解锁的主题、白噪音、伙伴与提示音——多台设备同时用也不会互相覆盖。支持定时自动同步。</p>
+          <div class="tags"><span>坚果云 WebDAV</span><span>WebDAV</span><span>全量合并：头像 / 昵称 / 亲密度 / 已购</span><span>自动同步</span></div>
         </article>
         <article class="feat dark rv">
           <div class="fico">⚡</div>
@@ -408,8 +408,8 @@ footer .f-logo img{width:22px;height:22px;border-radius:7px}
           <div class="a">默认只存在当前设备的浏览器 / App 本地存储里（<b>localStorage</b>），不上传、不需要注册。换设备可以手动导出 JSON 备份再导入，也可以用专属 Cloudflare 单人账号同步或坚果云同步。</div>
         </details>
         <details>
-          <summary><span>Cloudflare 账号同步是什么？</span></summary>
-          <div class="a">这是只为一个人准备的轻量账号系统：服务部署在 Cloudflare Worker + D1 上，首次用注册口令创建唯一账号后注册入口自动关闭；密码以加盐哈希保存，登录令牌 90 天有效。登录后可以一键双向同步或定时自动同步，上传内容包含专注记录、任务、昵称头像、伙伴亲密度、花园进度与已购内容，不包含密码与令牌本身；多设备并发写入会先合并再重试，避免互相覆盖。</div>
+          <summary><span>账号同步怎么用？</span></summary>
+          <div class="a">打开「我的 → 账号同步」，先填坚果云邮箱与应用密码（坚果云「账户信息 → 安全选项 → 应用管理」生成），再设一个账号邮箱和登录密码，点「创建账号并上传」。之后在其他设备上填同样的坚果云凭据与账号密码，点「登录并同步」即可合并。账号文件只存在你自己的坚果云里，同步前会先合并再写入，多设备不会互相覆盖。</div>
         </details>
         <details>
           <summary><span>坚果云同步怎么配置？</span></summary>

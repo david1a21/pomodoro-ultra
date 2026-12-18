@@ -1926,6 +1926,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 #cloudLoggedOut .me-btns{grid-template-columns:repeat(2,minmax(0,1fr))}
 #cloudLoggedIn .me-btns{grid-template-columns:repeat(3,minmax(0,1fr))}
 #cloudAcctCard .me-btns .btn-main,#cloudAcctCard .me-btns .btn-ghost{padding:11px 6px;font-size:12px}
+#cloudAcctCard .me-btns:has(#cloudTestServer){grid-template-columns:1fr}
 #cloudLoggedIn .me-btns .btn-main:only-child{grid-column:1 / -1}
 .cloud-acct-line{padding:10px 12px;border-radius:12px;background:var(--track);font-size:12px;color:var(--muted);margin-bottom:9px;word-break:break-all}
 .cloud-acct-line b{color:var(--text);font-weight:750}
@@ -1933,7 +1934,7 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 
 </style>
 <script>
-window.APP_VERSION='2.3.9';
+window.APP_VERSION='2.3.10';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2306,7 +2307,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.9</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.10</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -2406,7 +2407,7 @@ const DEFAULTS = {
   updUrl:'', updAuto:true, updChannel:'stable',
   syncUser:'', syncPass:'', syncAuto:false, syncMin:10,
   syncPath:'/专注一下Ultra/pomoultra-backup.json',
-  cloudServer:'https://pomodoro-ultra.pages.dev', cloudServerApi:'', cloudEmail:'', cloudToken:'', cloudRev:0,
+  acctEmail:'', acctRev:0,
   lastSync:0, lastSyncDir:'', deviceName:'',
   /* —— 新增：分享工坊 —— */
   share:{theme:'cream',bg:'auto',ratio:'3:4',title:'把时间，交给值得的事',showStats:true,showChart:true,showQuote:true,showSigned:true}
@@ -6040,14 +6041,18 @@ function ensureV235Dom(){
   if(!me||!me.parentNode) return;
   const card=document.createElement('div');
   card.className='card tight'; card.id='cloudAcctCard';
-  card.innerHTML='<div class="sec-head"><h2>☁️ Cloudflare 账号同步</h2><span id="cloudBadge">未登录</span></div>'+
-    '<div class="tiny muted cloud-note">专属于你的单人轻量账号：数据存在你自己的 Cloudflare D1 里，只有一份账号，密码只存哈希。手机、电脑、网页登录同一账号后，会合并同步专注时长、任务、昵称头像、伙伴亲密度、花园进度和所有已购内容。首次使用点「创建账号并上传」即可，创建后注册入口会自动关闭。</div>'+
+  card.innerHTML='<div class="sec-head"><h2>☁️ 账号同步</h2><span id="cloudBadge">未登录</span></div>'+
+    '<div class="tiny muted cloud-note">账号存在你自己的坚果云里：同一个坚果云账号 + 一个登录密码就能在多台设备间同步。数据只落在你的坚果云，不经过任何第三方服务器；专注记录、任务、昵称头像、伙伴亲密度、花园进度和所有已购内容都会合并，不会互相覆盖。先填好坚果云账号，再创建账号即可。</div>'+
+    '<div class="me-grid">'+
+      '<div class="field"><div class="lab"><span>坚果云账号</span><em>邮箱</em></div><input id="cloudDavUser" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
+      '<div class="field"><div class="lab"><span>坚果云应用密码</span><em>非登录密码</em></div><input id="cloudDavPass" type="password" autocomplete="off" placeholder="在坚果云应用管理里生成"></div>'+
+    '</div>'+
     '<div id="cloudLoggedOut">'+
-      '<div class="me-grid"><div class="field"><div class="lab"><span>邮箱</span><em>登录账号</em></div><input id="cloudEmail" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
-      '<div class="field"><div class="lab"><span>密码</span><em>至少 8 位</em></div><input id="cloudPass" type="password" autocomplete="current-password" placeholder="至少 8 位，只有你自己知道"></div></div>'+
-      '<div class="field"><div class="lab"><span>注册口令</span><em>仅首次创建需要</em></div><input id="cloudCode" type="password" autocomplete="off" placeholder="填写首次注册口令"></div>'+
-      '<div class="me-btns"><button class="btn-main" id="cloudRegister">创建账号并上传</button><button class="btn-ghost" id="cloudLogin">登录并合并</button></div>'+
-      '<div class="field"><div class="lab"><span>服务地址</span><em>留空自动切换</em></div><input id="cloudServerApi" type="url" inputmode="url" autocomplete="off" placeholder="https://pomodoro-ultra.pages.dev"></div>'+
+      '<div class="me-grid">'+
+        '<div class="field"><div class="lab"><span>账号邮箱</span><em>用来登录</em></div><input id="cloudEmail" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
+        '<div class="field"><div class="lab"><span>登录密码</span><em>至少 6 位</em></div><input id="cloudPass" type="password" autocomplete="new-password" placeholder="只有你自己知道"></div>'+
+      '</div>'+
+      '<div class="me-btns"><button class="btn-main" id="cloudRegister">创建账号并上传</button><button class="btn-ghost" id="cloudLogin">登录并同步</button></div>'+
     '</div>'+
     '<div id="cloudLoggedIn" hidden>'+
       '<div class="cloud-acct-line">已登录：<b id="cloudWho"></b></div>'+
@@ -7800,7 +7805,7 @@ const UserSync=(function(){
   }
   function payload(){
     const safeSettings=Object.assign({},DB.settings);
-    delete safeSettings.syncPass; delete safeSettings.cloudToken;
+    delete safeSettings.syncPass; delete safeSettings.acctEmail; delete safeSettings.acctRev;
     const safeDB=Object.assign({},DB,{settings:safeSettings});
     return JSON.stringify({app:'pomoultra',schema:2,deviceId:DB.deviceId,updatedAt:DB.updatedAt||Date.now(),syncedAt:Date.now(),
       settings:safeSettings,db:safeDB},null,0);
@@ -7980,7 +7985,7 @@ const UserSync=(function(){
   }
   function applyMerged(db,stat){
     const keep={syncUser:S.syncUser,syncPass:S.syncPass,syncPath:S.syncPath,syncAuto:S.syncAuto,syncMin:S.syncMin,
-      cloudServer:S.cloudServer,cloudToken:S.cloudToken,cloudEmail:S.cloudEmail,cloudRev:S.cloudRev};
+      acctEmail:S.acctEmail,acctRev:S.acctRev};
     Object.keys(db).forEach(function(k){ if(k!=='settings') DB[k]=db[k]; });
     DB.settings=Object.assign({},db.settings,keep);
     DB.settings=Object.assign({},DEFAULTS,DB.settings,keep);
@@ -8044,20 +8049,51 @@ const UserSync=(function(){
 })();
 
 
-/* ========== Cloudflare 单人账号同步（Worker + D1） ========== */
-const CloudSync=(function(){
-  const DEFAULT_BASE='https://pomodoro-ultra.pages.dev';
+/* ========== 单人账号同步（承载在坚果云 WebDAV 上） ========== */
+const AcctSync=(function(){
+  const DAV='https://dav.jianguoyun.com/dav';
+  const FOLDER='/专注一下Ultra';
+  const FILE='/专注一下Ultra/account-pomoultra.json';
   let busy=false, timer=null, lastTone='';
-  function base(){ return (S.cloudServerApi||S.cloudServer||DEFAULT_BASE).replace(/\/+$/,''); }
+
+  function cred(){ return {u:(S.syncUser||'').trim(), p:(S.syncPass||'').trim()}; }
+  function hasCred(){ const c=cred(); return !!(c.u&&c.p); }
+  function authHeader(){
+    const c=cred();
+    return 'Basic '+btoa(unescape(encodeURIComponent(c.u+':'+c.p)));
+  }
+  function fileUrl(){ return DAV+FILE.split('/').map(encodeURIComponent).join('/').replace(/%2F/g,'/'); }
+  function folderUrl(){ return DAV+FOLDER.split('/').map(encodeURIComponent).join('/').replace(/%2F/g,'/'); }
+
+  /* 轻量校验用混合哈希：真正的安全边界是坚果云账号本身，这里只防误登与误覆盖 */
+  function mix(str){
+    let h=0x811c9dc5;
+    for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+    return h>>>0;
+  }
+  function verifierOf(pass,salt){
+    let x=mix(salt+'|'+pass);
+    for(let i=0;i<12000;i++){ x=mix(salt+'|'+x.toString(16)+'|'+pass); }
+    return x.toString(16);
+  }
+  function saltOf(){
+    let s='';
+    for(let i=0;i<4;i++) s+=Math.floor(Math.random()*0xffffffff).toString(16).padStart(8,'0');
+    return s.slice(0,24);
+  }
+  function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'')) ; }
+
   function updateUI(){
-    const logged=!!S.cloudToken;
+    const logged=!!S.acctEmail;
     const lo=$('#cloudLoggedOut'), li=$('#cloudLoggedIn');
     if(lo) lo.hidden=logged;
     if(li) li.hidden=!logged;
-    const who=$('#cloudWho'); if(who) who.textContent=S.cloudEmail||'';
+    const who=$('#cloudWho'); if(who) who.textContent=S.acctEmail||'';
     const b=$('#cloudBadge');
-    if(b) b.textContent=busy?'同步中…':(logged?(lastTone==='err'?'连接异常':'已登录'):'未登录');
-    const ce=$('#cloudEmail'); if(ce&&!ce.value&&S.cloudEmail) ce.value=S.cloudEmail;
+    if(b) b.textContent=busy?'同步中…':(logged?(lastTone==='err'?'同步异常':'已登录'):'未登录');
+    const u=$('#cloudDavUser'); if(u&&!u.value) u.value=S.syncUser||'';
+    const pw=$('#cloudDavPass'); if(pw&&!pw.value) pw.value=S.syncPass||'';
+    const ce=$('#cloudEmail'); if(ce&&!ce.value&&S.acctEmail) ce.value=S.acctEmail;
   }
   function state(msg,tone){
     lastTone=tone||'';
@@ -8065,69 +8101,40 @@ const CloudSync=(function(){
     if(el){ el.textContent=msg; el.dataset.tone=tone||''; }
     updateUI();
   }
-  /* 多个服务端点：优先用户指定 → 上次成功的 → 内置备用，逐个尝试，避免单点被墙 */
-  const BASES=['https://pomodoro-ultra.pages.dev','https://pomodoro-ultra-sync.petrichor09.workers.dev'];
-  function candidates(){
-    const out=[];
-    const push=function(u){ u=(u||'').trim().replace(/\/+$/,''); if(u&&out.indexOf(u)<0) out.push(u); };
-    push(S.cloudServerApi);
-    push(S.cloudServer);
-    BASES.forEach(push);
-    return out;
-  }
-  async function raw(b,path,method,body){
-    const ctl=new AbortController();
-    const to=setTimeout(function(){ ctl.abort(); },15000);
+  function errOf(e){ return (e&&e.message)||String(e); }
+
+  async function dav(method,url,headers,body){
+    const h=Object.assign({'Authorization':authHeader()},headers||{});
     let r;
+    try{ r=await Net.request(method,url,h,body==null?null:body); }
+    catch(e){ throw new Error('连不上坚果云：'+(errOf(e))); }
+    return r;
+  }
+  async function ensureFolder(){
     try{
-      const headers={'Content-Type':'application/json'};
-      if(S.cloudToken) headers['Authorization']='Bearer '+S.cloudToken;
-      r=await fetch(b+path,{method:method||'GET',headers:headers,body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
-    }catch(e){
-      clearTimeout(to);
-      const err=new Error(e&&e.name==='AbortError'?'连接超时':'网络不可达');
-      err.net=true; err.base=b; throw err;
-    }
-    clearTimeout(to);
-    let d=null;
-    try{ d=await r.json(); }catch(e){}
-    if(!r.ok||!d||d.ok===false){
-      const err=new Error((d&&d.message)||('请求失败 HTTP '+r.status));
-      err.status=r.status; err.code=d&&d.error; err.data=d; err.base=b;
-      throw err;
-    }
-    return d;
+      const r=await dav('MKCOL',folderUrl(),{},null);
+      if(r.status>=200&&r.status<300) return;
+      if(r.status===405||r.status===301||r.status===409) return;
+      if(r.status===401) throw new Error('坚果云账号或应用密码不对（401）');
+    }catch(e){ if(/401/.test(errOf(e))) throw e; }
   }
-  async function api(path,method,body){
-    const list=candidates();
-    let last=null;
-    for(let i=0;i<list.length;i++){
-      try{
-        const d=await raw(list[i],path,method,body);
-        if(S.cloudServerApi!==list[i]){ S.cloudServerApi=list[i]; save(); }
-        return d;
-      }catch(e){
-        last=e;
-        if(e.status){ throw e; }   /* 服务端已响应（401/409 等），不再换地址 */
-      }
-    }
-    const e2=new Error('连不上同步服务（已尝试 '+list.length+' 个地址），可填写自定义服务地址');
-    e2.net=true; e2.last=last; throw e2;
+  async function readRemote(){
+    const r=await dav('GET',fileUrl(),{},null);
+    if(r.status===404) return null;
+    if(r.status===401) throw new Error('坚果云账号或应用密码不对（401）');
+    if(r.status!==200) throw new Error('读取云端账号失败 HTTP '+r.status);
+    try{ return JSON.parse(r.text); }catch(e){ throw new Error('云端账号文件已损坏'); }
   }
-  async function testServer(){
-    const list=candidates();
-    const rows=[];
-    for(let i=0;i<list.length;i++){
-      try{
-        const d=await raw(list[i],'/api/health','GET');
-        rows.push('✅ '+list[i].replace(/^https:\/\//,'')+(d&&d.users!==undefined?' · 账号数 '+d.users:''));
-        S.cloudServerApi=list[i]; save();
-      }catch(e){
-        rows.push('❌ '+list[i].replace(/^https:\/\//,'')+' · '+(e.status?('HTTP '+e.status):(e.message||'不可达')));
-      }
-    }
-    state('连接测试：'+rows.join('　｜　'), rows[0].indexOf('✅')===0?'ok':'err');
-    return rows;
+  async function writeRemote(obj){
+    await ensureFolder();
+    const body=JSON.stringify(obj);
+    const r=await dav('PUT',fileUrl(),{'Content-Type':'application/json; charset=utf-8'},body);
+    if(r.status>=200&&r.status<300) return true;
+    if(r.status===401) throw new Error('坚果云账号或应用密码不对（401）');
+    throw new Error('写入云端账号失败 HTTP '+r.status);
+  }
+  function payloadObj(){
+    try{ return JSON.parse(UserSync.payload()); }catch(e){ return {app:'pomoultra',db:DB,settings:DB.settings,updatedAt:Date.now()}; }
   }
   function summarize(stat){
     const parts=['记录 +'+(stat.sessions||0),'任务 +'+(stat.tasks||0),'已购 +'+(stat.owned||0)];
@@ -8136,159 +8143,147 @@ const CloudSync=(function(){
     if(stat.sub) parts.push('套餐已合并');
     return parts.join(' · ');
   }
-  function mergeRemote(remote,rev){
-    const res=UserSync.merge(DB,remote);
+  function mergeInto(remote){
+    const res=UserSync.merge(DB,remote.payload||remote);
     UserSync.applyMerged(res.db,res.stat);
-    S.cloudRev=+rev||0; save();
     return res.stat;
   }
-  async function register(email,password,code){
+
+  async function register(email,password){
     if(busy) return false;
-    email=String(email||'').trim(); password=String(password||''); code=String(code||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast('请填写正确的邮箱'); return false; }
-    if(password.length<8){ toast('密码至少 8 位'); return false; }
-    if(!code){ toast('请填写注册口令'); return false; }
-    busy=true; state('正在创建账号…');
+    if(!hasCred()){ toast('先填坚果云账号和应用密码'); state('请先填写坚果云账号与应用密码','err'); return false; }
+    email=String(email||'').trim(); password=String(password||'');
+    if(!isEmail(email)){ toast('请填写正确的邮箱'); return false; }
+    if(password.length<6){ toast('密码至少 6 位'); return false; }
+    busy=true; state('正在创建账号…'); updateUI();
     try{
-      const d=await api('/api/register','POST',{email:email,password:password,code:code});
-      S.cloudEmail=(d.user&&d.user.email)||email; S.cloudToken=d.token; S.cloudRev=0; save();
-      state('账号创建成功，正在上传本机数据…','ok');
-      await push(true);
-      state('已登录 '+S.cloudEmail+' · 上次同步：'+new Date().toLocaleString('zh-CN'),'ok');
-      toast('☁️ 账号已创建，本机数据已上传云端');
+      const cur=await readRemote();
+      if(cur) throw new Error('云端已经有账号（'+cur.email+'），请直接登录');
+      const salt=saltOf();
+      const now=Date.now();
+      const obj={v:'acct1',email:email,salt:salt,verifier:verifierOf(password,salt),createdAt:now,updatedAt:now,rev:1,
+        deviceId:DB.deviceId||'',payload:payloadObj()};
+      await writeRemote(obj);
+      S.acctEmail=email; S.acctRev=1; S.lastSync=now; S.lastSyncDir='cloud'; save();
+      state('账号已创建 · 本机数据已上传 · '+new Date(now).toLocaleString('zh-CN'),'ok');
+      toast('☁️ 账号已创建，本机数据已上传');
       return true;
     }catch(e){
-      state('注册失败：'+(e.message||e),'err');
-      toast('注册失败：'+(e.message||e));
+      state('创建失败：'+errOf(e),'err'); toast('创建失败：'+errOf(e));
       return false;
     }finally{ busy=false; updateUI(); }
   }
+
   async function login(email,password){
     if(busy) return false;
+    if(!hasCred()){ toast('先填坚果云账号和应用密码'); state('请先填写坚果云账号与应用密码','err'); return false; }
     email=String(email||'').trim(); password=String(password||'');
-    if(!email||!password){ toast('请填写邮箱和密码'); return false; }
-    busy=true; state('正在登录…');
+    if(!email||!password){ toast('请填写账号邮箱和密码'); return false; }
+    busy=true; state('正在登录…'); updateUI();
     try{
-      const d=await api('/api/login','POST',{email:email,password:password});
-      const oldBase=(S.cloudServer||DEFAULT_BASE).replace(/\/+$/,'');
-      S.cloudServer=oldBase; S.cloudEmail=d.user.email; S.cloudToken=d.token; S.cloudRev=0; save();
-      state('登录成功，正在合并云端数据…','ok');
-      busy=false;
-      await syncNow(true);
-      state('已登录 '+S.cloudEmail+' · 上次同步：'+new Date().toLocaleString('zh-CN'),'ok');
-      toast('☁️ 登录成功，本机与云端已合并');
+      const cur=await readRemote();
+      if(!cur) throw new Error('云端还没有账号，先点「创建账号」');
+      if(String(cur.email||'').toLowerCase()!==email.toLowerCase()) throw new Error('这个坚果云里没有该账号：'+cur.email);
+      if(verifierOf(password,cur.salt)!==cur.verifier) throw new Error('账号密码不对');
+      const stat=mergeInto(cur);
+      const now=Date.now();
+      await writeRemote(Object.assign({},cur,{updatedAt:now,rev:(+cur.rev||0)+1,deviceId:DB.deviceId||'',payload:payloadObj()}));
+      S.acctEmail=cur.email; S.acctRev=(+cur.rev||0)+1; S.lastSync=now; S.lastSyncDir='cloud'; save();
+      state('已登录 '+S.acctEmail+' · 合并完成 · '+new Date(now).toLocaleString('zh-CN'),'ok');
+      toast('☁️ 登录成功 · '+summarize(stat));
       return true;
     }catch(e){
-      state('登录失败：'+(e.message||e),'err');
-      toast('登录失败：'+(e.message||e));
+      state('登录失败：'+errOf(e),'err'); toast('登录失败：'+errOf(e));
       return false;
     }finally{ busy=false; updateUI(); }
   }
-  async function logout(){
-    if(!S.cloudToken){ updateUI(); return; }
-    const tk=S.cloudToken;
-    try{
-      const ctl=new AbortController(); const to=setTimeout(function(){ ctl.abort(); },6000);
-      await fetch(base()+'/api/logout',{method:'POST',headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'},signal:ctl.signal}).catch(function(){});
-      clearTimeout(to);
-    }catch(e){}
-    S.cloudToken=''; S.cloudEmail=''; S.cloudRev=0; save();
+
+  function logout(){
+    S.acctEmail=''; S.acctRev=0; save();
     lastTone=''; state('已退出登录 · 数据仍完整保留在本机');
-    toast('已退出 Cloudflare 账号');
+    toast('已退出账号');
     updateUI();
   }
-  async function push(silent){
-    if(!S.cloudToken){ if(!silent) toast('请先登录 Cloudflare 账号'); return false; }
-    let saved=false;
-    for(let attempt=0;attempt<3&&!saved;attempt++){
-      try{
-        const d=await api('/api/sync','PUT',{payload:UserSync.payload(),baseRev:+S.cloudRev||0,deviceId:DB.deviceId||''});
-        S.cloudRev=+d.rev||0; saved=true;
-      }catch(e){
-        if(e.status===401){
-          S.cloudToken=''; S.cloudEmail=''; save();
-          state('登录已过期，请重新登录','err');
-          if(!silent) toast('登录已过期，请重新登录');
-          updateUI(); return false;
-        }
-        if(e.status===409&&e.data&&e.data.payload){
-          mergeRemote(e.data.payload,e.data.rev);
-        } else throw e;
-      }
-    }
-    if(!saved) throw new Error('云端版本冲突，请重试');
-    S.lastSync=Date.now(); S.lastSyncDir='cloud'; save();
-    state('上次同步：'+new Date(S.lastSync).toLocaleString('zh-CN')+' · 版本 '+S.cloudRev,'ok');
-    if(!silent) toast('☁️ 已上传到云端（'+Math.round(UserSync.payload().length/1024)+' KB）');
-    return true;
-  }
+
   async function upload(silent){
     if(busy) return false;
-    if(!S.cloudToken){ if(!silent) toast('请先登录 Cloudflare 账号'); return false; }
+    if(!S.acctEmail){ if(!silent) toast('请先创建或登录账号'); return false; }
+    if(!hasCred()){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
     busy=true; state('正在上传…'); updateUI();
-    try{ return await push(silent); }
-    catch(e){ state('上传失败：'+(e.message||e),'err'); if(!silent) toast('上传失败：'+(e.message||e)); return false; }
-    finally{ busy=false; updateUI(); }
+    try{
+      const cur=await readRemote();
+      if(!cur) throw new Error('云端账号不见了，请重新创建');
+      if(String(cur.email).toLowerCase()!==S.acctEmail.toLowerCase()) throw new Error('登录的账号与云端不一致，请重新登录');
+      const now=Date.now();
+      await writeRemote(Object.assign({},cur,{updatedAt:now,rev:(+cur.rev||0)+1,deviceId:DB.deviceId||'',payload:payloadObj()}));
+      S.acctRev=(+cur.rev||0)+1; S.lastSync=now; S.lastSyncDir='cloud'; save();
+      state('上次上传：'+new Date(now).toLocaleString('zh-CN')+' · 版本 '+S.acctRev,'ok');
+      if(!silent) toast('☁️ 已上传（'+Math.round(UserSync.payload().length/1024)+' KB）');
+      return true;
+    }catch(e){
+      state('上传失败：'+errOf(e),'err'); if(!silent) toast('上传失败：'+errOf(e)); return false;
+    }finally{ busy=false; updateUI(); }
   }
+
   async function pullMerge(silent){
     if(busy) return false;
-    if(!S.cloudToken){ if(!silent) toast('请先登录 Cloudflare 账号'); return false; }
+    if(!S.acctEmail){ if(!silent) toast('请先创建或登录账号'); return false; }
+    if(!hasCred()){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
     busy=true; state('正在下载并合并…'); updateUI();
     try{
-      const d=await api('/api/sync','GET');
-      if(!d.payload){ state('云端还没有备份，点「立即双向同步」上传本机'); if(!silent) toast('云端暂无备份'); return false; }
-      const stat=mergeRemote(d.payload,d.rev);
-      state('上次合并：'+new Date().toLocaleString('zh-CN'),'ok');
+      const cur=await readRemote();
+      if(!cur) throw new Error('云端还没有账号数据，先点「创建账号」');
+      const stat=mergeInto(cur);
+      const now=Date.now();
+      await writeRemote(Object.assign({},cur,{updatedAt:now,rev:(+cur.rev||0)+1,deviceId:DB.deviceId||'',payload:payloadObj()}));
+      S.acctRev=(+cur.rev||0)+1; S.lastSync=now; S.lastSyncDir='cloud'; save();
+      state('上次合并：'+new Date(now).toLocaleString('zh-CN')+' · 版本 '+S.acctRev,'ok');
       if(!silent) toast('☁️ 合并完成 · '+summarize(stat));
       return true;
     }catch(e){
-      if(e.status===401){ S.cloudToken=''; S.cloudEmail=''; save(); state('登录已过期，请重新登录','err'); updateUI(); }
-      else { state('下载失败：'+(e.message||e),'err'); if(!silent) toast('下载失败：'+(e.message||e)); }
-      return false;
+      state('下载失败：'+errOf(e),'err'); if(!silent) toast('下载失败：'+errOf(e)); return false;
     }finally{ busy=false; updateUI(); }
   }
+
   async function syncNow(silent){
-    if(busy) return false;
-    if(!S.cloudToken){ if(!silent) toast('请先登录 Cloudflare 账号'); return false; }
-    busy=true; state('正在同步…'); updateUI();
+    return await pullMerge(silent);
+  }
+
+  async function testServer(){
+    if(!hasCred()){ state('请先填写坚果云账号与应用密码','err'); toast('先填坚果云账号和应用密码'); return false; }
+    state('正在连接坚果云…');
     try{
-      const d=await api('/api/sync','GET');
-      let stat=null;
-      if(d.payload){
-        stat=mergeRemote(d.payload,d.rev);
-      } else {
-        S.cloudRev=0; save();
-      }
-      busy=false;
-      const up=await push(true);
-      if(!up) return false;
-      if(!silent) toast('☁️ 云同步完成'+(stat?' · '+summarize(stat):''));
+      const r=await dav('PROPFIND',DAV+'/',{'Depth':'0','Content-Type':'application/xml'},'<?xml version="1.0"?><propfind xmlns="DAV:"><prop><resourcetype/></prop></propfind>');
+      if(r.status===401){ state('连接失败：坚果云账号或应用密码不对（401）','err'); return false; }
+      if(r.status!==207&&r.status!==200){ state('连接异常 HTTP '+r.status,'err'); return false; }
+      let has=false;
+      try{ has=!!(await readRemote()); }catch(e){}
+      state('✅ 坚果云连接正常'+(has?' · 云端已有账号':' · 云端还没有账号，可以创建'),'ok');
       return true;
     }catch(e){
-      if(e.status===401){ S.cloudToken=''; S.cloudEmail=''; save(); state('登录已过期，请重新登录','err'); if(!silent) toast('登录已过期，请重新登录'); }
-      else { state('同步失败：'+(e.message||e),'err'); if(!silent) toast('同步失败：'+(e.message||e)); }
+      state('连接失败：'+errOf(e)+(Net.hasNative()?'':'（网页版受浏览器跨域限制，请用 App）'),'err');
       return false;
-    }finally{ busy=false; updateUI(); }
+    }
   }
+
   function schedule(){
     if(timer){ clearInterval(timer); timer=null; }
-    if(!S.syncAuto||!S.cloudToken) return;
+    if(!S.syncAuto||!S.acctEmail) return;
     const ms=Math.max(1,+S.syncMin||10)*60000;
     timer=setInterval(function(){ if(navigator.onLine) syncNow(true).catch(function(){}); },ms);
   }
   function boot(){
     schedule();
-    if(S.cloudToken) state('已登录 '+(S.cloudEmail||'')+(S.lastSync?' · 上次同步：'+new Date(S.lastSync).toLocaleString('zh-CN'):''),'ok');
+    if(S.acctEmail) state('已登录 '+(S.acctEmail||'')+(S.lastSync?' · 上次同步：'+new Date(S.lastSync).toLocaleString('zh-CN'):''),'ok');
     else updateUI();
-    if(S.syncAuto&&S.cloudToken&&navigator.onLine){
-      setTimeout(function(){ syncNow(true).catch(function(){}); },6000);
+    if(S.syncAuto&&S.acctEmail&&hasCred()&&navigator.onLine){
+      setTimeout(function(){ syncNow(true).catch(function(){}); },7000);
     }
   }
   function refresh(){ updateUI(); }
   return {register:register,login:login,logout:logout,upload:upload,pullMerge:pullMerge,syncNow:syncNow,
     schedule:schedule,boot:boot,refresh:refresh,state:state,testServer:testServer,isBusy:function(){ return busy; }};
 })();
-
 /* ========== 云同步 / 热更新 的界面绑定 ========== */
 const CloudUI=(function(){
   function stateOf(el,msg,tone){ if(el){ el.textContent=msg; if(tone) el.dataset.tone=tone; } }
@@ -8299,22 +8294,24 @@ const CloudUI=(function(){
     if(path){ path.value=S.syncPath||''; path.onchange=function(){ S.syncPath=path.value.trim()||'/专注一下Ultra/pomoultra-backup.json'; save(); }; }
 
     const bind=function(id,fn){ const e=$(id); if(e) e.onclick=fn; };
-    const ce=$('#cloudEmail'); if(ce&&!ce.value) ce.value=S.cloudEmail||'';
+    const ce=$('#cloudEmail'); if(ce&&!ce.value) ce.value=S.acctEmail||'';
+    const du=$('#cloudDavUser'), dp=$('#cloudDavPass');
+    if(du){ du.value=S.syncUser||''; du.onchange=function(){ S.syncUser=du.value.trim(); save(); }; }
+    if(dp){ dp.value=S.syncPass||''; dp.onchange=function(){ S.syncPass=dp.value.trim(); save(); }; }
     bind('#cloudRegister',function(){
-      const em=($('#cloudEmail')||{}).value||'', pw=($('#cloudPass')||{}).value||'', co=($('#cloudCode')||{}).value||'';
-      CloudSync.register(em,pw,co);
+      const em=($('#cloudEmail')||{}).value||'', pw=($('#cloudPass')||{}).value||'';
+      AcctSync.register(em,pw);
     });
     bind('#cloudLogin',function(){
       const em=($('#cloudEmail')||{}).value||'', pw=($('#cloudPass')||{}).value||'';
-      CloudSync.login(em,pw);
+      AcctSync.login(em,pw);
     });
-    bind('#cloudSyncBtn',function(){ CloudSync.syncNow(false); });
-    bind('#cloudTestServer',function(){ CloudSync.testServer(); });
-    const sv=$('#cloudServerApi'); if(sv){ sv.value=S.cloudServerApi||''; sv.onchange=function(){ S.cloudServerApi=sv.value.trim().replace(/\/+$/,''); save(); }; }
-    bind('#cloudUpload',function(){ CloudSync.upload(false); });
-    bind('#cloudPull',function(){ CloudSync.pullMerge(false); });
-    bind('#cloudLogout',function(){ CloudSync.logout(); });
-    try{ CloudSync.refresh(); }catch(e){}
+    bind('#cloudSyncBtn',function(){ AcctSync.syncNow(false); });
+    bind('#cloudTestServer',function(){ AcctSync.testServer(); });
+    bind('#cloudUpload',function(){ AcctSync.upload(false); });
+    bind('#cloudPull',function(){ AcctSync.pullMerge(false); });
+    bind('#cloudLogout',function(){ AcctSync.logout(); });
+    try{ AcctSync.refresh(); }catch(e){}
 
     const uu=$('#updUrl');
     if(uu){ uu.value=S.updUrl||window.__UPD_BASE__||''; uu.onchange=function(){ S.updUrl=uu.value.trim(); save(); }; }
@@ -8334,7 +8331,7 @@ const CloudUI=(function(){
         S.syncAuto=!S.syncAuto; save();
         sw.classList.toggle('on',S.syncAuto);
         UserSync.schedule();
-        try{ CloudSync.schedule(); }catch(e){}
+        try{ AcctSync.schedule(); }catch(e){}
         toast(S.syncAuto?'自动同步已开启（每 '+S.syncMin+' 分钟）':'自动同步已关闭');
       };
     }
@@ -8391,7 +8388,7 @@ const CloudUI=(function(){
   try{ prefetchAudio(['white','pink','rain']); }catch(e){}
   try{ CloudUI.mount(); }catch(e){}
   try{ UserSync.boot(); }catch(e){}
-  try{ CloudSync.boot(); }catch(e){}
+  try{ AcctSync.boot(); }catch(e){}
   try{ HotUpdate.boot(); }catch(e){}
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
