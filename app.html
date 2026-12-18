@@ -1932,9 +1932,51 @@ body.zen .zen-hint{display:block;animation:zenHint 3.2s ease both}
 .cloud-acct-line b{color:var(--text);font-weight:750}
 #cloudLoggedIn[hidden],#cloudLoggedOut[hidden]{display:none!important}
 
+/* ===== v2.3.12 账号二级界面 ===== */
+.pf-acct-btn{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--track);color:var(--muted);font-size:11px;font-weight:750;cursor:pointer;transition:all .2s}
+.pf-acct-btn.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 12%,var(--track))}
+.pf-acct-btn:active{transform:scale(.95)}
+#v-me .profile{position:relative}
+#v-me .profile .pf-edit-btn{top:12px;right:14px;bottom:auto;position:absolute}
+body.acct-open{overflow:hidden}
+.acct-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,22,16,.42);opacity:0;transition:opacity .22s;backdrop-filter:blur(2px)}
+.acct-modal.open{opacity:1}
+.acct-sheet{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.2);transform:translateY(14px);transition:transform .26s cubic-bezier(.32,1.2,.6,1)}
+.acct-modal.open .acct-sheet{transform:translateY(0)}
+.acct-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.acct-head b{font-size:15px;font-weight:800}
+.acct-close{width:30px;height:30px;border-radius:50%;border:0;background:var(--track);color:var(--muted);font-size:13px;cursor:pointer}
+.acct-me{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--track);margin-bottom:10px}
+.acct-av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--card2);overflow:hidden;flex:none}
+.acct-av.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.acct-info{flex:1;min-width:0}
+.acct-nick{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-sub{font-size:10.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+.acct-badge{flex:none;font-size:10px;font-weight:750;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,var(--card2));color:var(--accent)}
+.acct-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.acct-stat{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:13px;background:var(--track);min-width:0}
+.as-e{font-size:14px}
+.as-k{font-size:9.5px;color:var(--muted)}
+.as-v{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-sec{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:750;margin:12px 0 4px}
+.acct-sec em{font-style:normal;font-size:10px;color:var(--muted);font-weight:400}
+.acct-tip{margin-top:10px;font-size:10.5px;line-height:1.7;color:var(--muted);padding:9px 11px;border-radius:12px;background:var(--track)}
+#acctModal .me-grid{grid-template-columns:1fr;gap:0}
+#acctModal .field input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:11px 13px;border-radius:var(--r-sm);background:var(--track);border:1px solid transparent;font-size:13px;color:var(--text)}
+#acctModal .field input:focus{border-color:var(--accent);background:var(--card2)}
+#acctModal .me-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#acctModal .me-btns .btn-main,#acctModal .me-btns .btn-ghost{padding:11px 6px;font-size:12px}
+#acctModal #cloudLoggedIn .me-btns{grid-template-columns:repeat(3,minmax(0,1fr))}
+#acctModal #cloudLoggedIn .me-btns .btn-main{grid-column:1/-1}
+#acctModal .acct-sheet>.me-btns{grid-template-columns:1fr}
+@media(min-width:700px){
+  .acct-modal{align-items:center}
+  .acct-sheet{border-radius:24px;max-height:84vh;padding-bottom:18px}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.3.11';
+window.APP_VERSION='2.3.12';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -2307,7 +2349,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.11</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.12</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -5211,6 +5253,7 @@ function renderMe(){
   $('#lvlBar').style.width=L.pct+'%';
   $('#lvlPc').textContent=L.cur+' / '+L.need+' 分';
   $('#nickInput').value=S.nick||''; $('#bioInput').value=S.bio||'';
+  try{ if(typeof renderAcctPanel==='function') renderAcctPanel(); }catch(e){}
   $('#avatarPick').innerHTML=AVATARS.map(e=>'<button data-e="'+e+'" class="'+(!S.avatarImg&&e===(S.avatar||'🍅')?'on':'')+'">'+e+'</button>').join('');
   $$('#avatarPick button').forEach(b=>b.onclick=function(){ S.avatar=b.dataset.e; S.avatarImg=''; S.profileAt=Date.now(); save(); applyAppearance(); renderMe(); toast('头像已换成 '+b.dataset.e); });
   if($('#avatarClearBtn')) $('#avatarClearBtn').style.display=S.avatarImg?'':'none';
@@ -6036,32 +6079,107 @@ function ensureV234Dom(){
 ensureV234Dom();
 
 function ensureV235Dom(){
-  if($('#cloudAcctCard')) return;
-  const me=$('#meCloud');
-  if(!me||!me.parentNode) return;
-  const card=document.createElement('div');
-  card.className='card tight'; card.id='cloudAcctCard';
-  card.innerHTML='<div class="sec-head"><h2>☁️ 账号同步</h2><span id="cloudBadge">未登录</span></div>'+
-    '<div class="tiny muted cloud-note">账号存在你自己的坚果云里：同一个坚果云账号 + 一个登录密码就能在多台设备间同步。数据只落在你的坚果云，不经过任何第三方服务器；专注记录、任务、昵称头像、伙伴亲密度、花园进度和所有已购内容都会合并，不会互相覆盖。先填好坚果云账号，再创建账号即可。</div>'+
-    '<div class="me-grid">'+
-      '<div class="field"><div class="lab"><span>坚果云账号</span><em>邮箱</em></div><input id="cloudDavUser" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
-      '<div class="field"><div class="lab"><span>坚果云应用密码</span><em>非登录密码</em></div><input id="cloudDavPass" type="password" autocomplete="off" placeholder="在坚果云应用管理里生成"></div>'+
-    '</div>'+
-    '<div id="cloudLoggedOut">'+
-      '<div class="me-grid">'+
-        '<div class="field"><div class="lab"><span>账号邮箱</span><em>用来登录</em></div><input id="cloudEmail" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
-        '<div class="field"><div class="lab"><span>登录密码</span><em>至少 6 位</em></div><input id="cloudPass" type="password" autocomplete="new-password" placeholder="只有你自己知道"></div>'+
-      '</div>'+
-      '<div class="me-btns"><button class="btn-main" id="cloudRegister">创建账号并上传</button><button class="btn-ghost" id="cloudLogin">登录并同步</button></div>'+
-    '</div>'+
-    '<div id="cloudLoggedIn" hidden>'+
-      '<div class="cloud-acct-line">已登录：<b id="cloudWho"></b></div>'+
-      '<div class="me-btns"><button class="btn-main" id="cloudSyncBtn">☁️ 立即双向同步</button></div>'+
-      '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudUpload">上传本机</button><button class="btn-ghost" id="cloudPull">下载并合并</button><button class="btn-ghost" id="cloudLogout">退出登录</button></div>'+
-    '</div>'+
-    '<div class="tiny muted cloud-state" id="cloudStateText">未登录 · 数据仍只在本机</div>'+
-    '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudTestServer">测试连接</button></div>';
-  me.parentNode.insertBefore(card,me);
+  if($('#acctModal')) return;
+  const prof=document.querySelector('#v-me .profile');
+  const host=prof||document.querySelector('#v-me');
+  if(!host) return;
+  /* 1. 账号入口：放在头像/资料卡上，做成二级界面 */
+  if(prof&&!$('#pfAcctBtn')){
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='pf-acct-btn'; btn.id='pfAcctBtn';
+    btn.innerHTML='<span class="pa-ic">☁️</span><span class="pa-tx" id="pfAcctTx">账号</span>';
+    prof.appendChild(btn);
+    btn.onclick=function(){ openAcct(); };
+  }
+
+  /* 2. 二级界面（登录 / 注册 / 同步总览） */
+  const modal=document.createElement('div');
+  modal.className='acct-modal'; modal.id='acctModal'; modal.hidden=true;
+  modal.innerHTML=''+
+   '<div class="acct-sheet" role="dialog" aria-modal="true">'+
+     '<div class="acct-head"><b>账号与同步</b><button type="button" class="acct-close" id="acctClose" aria-label="关闭">✕</button></div>'+
+     '<div class="acct-me">'+
+       '<div class="acct-av" id="acctAvatar">🍅</div>'+
+       '<div class="acct-info"><div class="acct-nick" id="acctNick">专注的人</div><div class="acct-sub" id="acctSub">未登录 · 数据只在本机</div></div>'+
+       '<span class="acct-badge" id="cloudBadge">未登录</span>'+
+     '</div>'+
+     '<div class="acct-stats" id="acctStats"></div>'+
+     '<div id="cloudLoggedOut">'+
+       '<div class="acct-sec"><span>连接方式</span><em>数据存在你自己的坚果云</em></div>'+
+       '<div class="me-grid">'+
+         '<div class="field"><div class="lab"><span>坚果云账号</span><em>邮箱</em></div><input id="cloudDavUser" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
+         '<div class="field"><div class="lab"><span>坚果云应用密码</span><em>非登录密码</em></div><input id="cloudDavPass" type="password" autocomplete="off" placeholder="在坚果云应用管理里生成"></div>'+
+       '</div>'+
+       '<div class="acct-sec"><span>账号</span><em>多设备用同一组即可</em></div>'+
+       '<div class="me-grid">'+
+         '<div class="field"><div class="lab"><span>账号邮箱</span><em>用来登录</em></div><input id="cloudEmail" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com"></div>'+
+         '<div class="field"><div class="lab"><span>登录密码</span><em>至少 6 位</em></div><input id="cloudPass" type="password" autocomplete="new-password" placeholder="只有你自己知道"></div>'+
+       '</div>'+
+       '<div class="me-btns"><button class="btn-main" id="cloudRegister">创建账号并上传</button><button class="btn-ghost" id="cloudLogin">登录并同步</button></div>'+
+     '</div>'+
+     '<div id="cloudLoggedIn" hidden>'+
+       '<div class="cloud-acct-line"><span>同步账号</span><b id="cloudWho"></b></div>'+
+       '<div class="me-btns"><button class="btn-main" id="cloudSyncBtn">☁️ 立即双向同步</button></div>'+
+       '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudUpload">上传本机</button><button class="btn-ghost" id="cloudPull">下载并合并</button><button class="btn-ghost" id="cloudLogout">退出登录</button></div>'+
+       '<div class="acct-tip">头像、昵称、简介、专注记录、花园与访客进度、伙伴亲密度、订阅与全部已购内容都会一起同步。</div>'+
+     '</div>'+
+     '<div class="tiny muted cloud-state" id="cloudStateText">未登录 · 数据仍只在本机</div>'+
+     '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudTestServer">测试连接</button></div>'+
+   '</div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeAcct(); });
+  const cl=$('#acctClose'); if(cl) cl.onclick=function(){ closeAcct(); };
+}
+
+function acctSnapshot(){
+  const m=(typeof metrics==='function')?metrics():{minutes:0,total:0};
+  const pet=DB.petHome||{};
+  const owned=(DB.owned||[]).length;
+  const tot=m.total||0;
+  const vis=(typeof GARDEN_VISITORS!=='undefined')?GARDEN_VISITORS.filter(function(v){ return tot>=v.at; }).length:0;
+  const plan=(S.sub&&S.sub.plan)||'free';
+  const planName={lite:'轻享',pro:'Pro',ultra:'Ultra'}[plan]||'未开通';
+  return {minutes:m.minutes||0,total:tot,vis:vis,visAll:(typeof GARDEN_VISITORS!=='undefined'?GARDEN_VISITORS.length:11),
+    xp:+pet.xp||0,owned:owned,plan:planName,nick:S.nick||'专注的人',bio:S.bio||''};
+}
+function renderAcctPanel(){
+  const snap=acctSnapshot();
+  const av=$('#acctAvatar');
+  if(av){
+    if(S.avatarImg){ av.innerHTML='<img src="'+S.avatarImg+'" alt="">'; av.classList.add('has-img'); }
+    else { av.textContent=S.avatar||'🍅'; av.classList.remove('has-img'); }
+  }
+  const nk=$('#acctNick'); if(nk) nk.textContent=snap.nick;
+  const sub=$('#acctSub');
+  if(sub) sub.textContent=S.acctEmail?('已登录 '+S.acctEmail):'未登录 · 数据只在本机';
+  const st=$('#acctStats');
+  if(st){
+    const h=Math.floor(snap.minutes/60), mm=snap.minutes%60;
+    st.innerHTML=[
+      ['⏱','累计专注',(h?h+' 小时 ':'')+mm+' 分'],
+      ['🍅','番茄数',snap.total+' 个'],
+      ['🌱','花园访客',snap.vis+' / '+snap.visAll],
+      ['🐾','伙伴亲密度',snap.xp],
+      ['🛍️','已购内容',snap.owned+' 件'],
+      ['💎','套餐',snap.plan]
+    ].map(function(r){ return '<div class="acct-stat"><span class="as-e">'+r[0]+'</span><span class="as-k">'+r[1]+'</span><span class="as-v">'+r[2]+'</span></div>'; }).join('');
+  }
+  const tx=$('#pfAcctTx'); if(tx) tx.textContent=S.acctEmail?'已登录':'账号';
+  const pb=$('#pfAcctBtn'); if(pb) pb.classList.toggle('on',!!S.acctEmail);
+  try{ if(typeof AcctSync==='object') AcctSync.refresh(); }catch(e){}
+}
+function openAcct(){
+  const m=$('#acctModal'); if(!m) return;
+  renderAcctPanel();
+  m.hidden=false;
+  requestAnimationFrame(function(){ m.classList.add('open'); });
+  document.body.classList.add('acct-open');
+}
+function closeAcct(){
+  const m=$('#acctModal'); if(!m) return;
+  m.classList.remove('open');
+  setTimeout(function(){ m.hidden=true; },220);
+  document.body.classList.remove('acct-open');
 }
 ensureV235Dom();
 
@@ -8173,6 +8291,7 @@ const AcctSync=(function(){
       await writeRemote(obj);
       S.acctEmail=email; S.acctRev=1; S.lastSync=now; S.lastSyncDir='cloud'; save();
       state('账号已创建 · 本机数据已上传 · '+new Date(now).toLocaleString('zh-CN'),'ok');
+      try{ renderAcctPanel(); }catch(e){}
       toast('☁️ 账号已创建，本机数据已上传');
       return true;
     }catch(e){
@@ -8197,6 +8316,7 @@ const AcctSync=(function(){
       await writeRemote(Object.assign({},cur,{updatedAt:now,rev:(+cur.rev||0)+1,deviceId:DB.deviceId||'',payload:payloadObj()}));
       S.acctEmail=cur.email; S.acctRev=(+cur.rev||0)+1; S.lastSync=now; S.lastSyncDir='cloud'; save();
       state('已登录 '+S.acctEmail+' · 合并完成 · '+new Date(now).toLocaleString('zh-CN'),'ok');
+      try{ renderAcctPanel(); }catch(e){}
       toast('☁️ 登录成功 · '+summarize(stat));
       return true;
     }catch(e){
@@ -8208,6 +8328,7 @@ const AcctSync=(function(){
   function logout(){
     S.acctEmail=''; S.acctRev=0; save();
     lastTone=''; state('已退出登录 · 数据仍完整保留在本机');
+    try{ renderAcctPanel(); }catch(e){}
     toast('已退出账号');
     updateUI();
   }
