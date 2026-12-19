@@ -3271,9 +3271,15 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 @keyframes asRock{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 :root[data-motion="reduced"] .amb-scene i,:root[data-motion="reduced"] .amb-scene svg{animation:none!important}
 
+/* v2.3.41 移动端防误选文字 / 防长按菜单遮挡按钮 */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,a,[role="button"],label,header,.tabbar,.tabbar *,.logo,.verrow,.mode,.cat,.chip,.good,.snd,.seg2,.devgrid,.coin,.ib,.pet,.ring-hit,.set-row,.fold-head{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{cursor:pointer}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
 </style>
 <script>
-window.APP_VERSION='2.3.40';
+window.APP_VERSION='2.3.41';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3772,7 +3778,7 @@ function load(){
   if(!Array.isArray(b.modes)) b.modes=[];
   b.owned=(Array.isArray(b.owned)?b.owned:EMPTY.owned).slice();
   b.achievements=(Array.isArray(b.achievements)?b.achievements:[]).slice();
-  b.challenges=(Array.isArray(b.challenges)?b.challenges:[]).slice();
+  b.challenges=(Array.isArray(b.challenges)?b.challenges:[]).map(function(x){ return typeof x==='string'?x:(x&&x.id); }).filter(function(v,i,a){ return v&&a.indexOf(v)===i; });
   if(!Array.isArray(b.tags)||!b.tags.length) b.tags=JSON.parse(JSON.stringify(BASE_TAGS));
   return b;
 }
@@ -4852,22 +4858,28 @@ function levelOf(min){
   const base=(lv-1)*(lv-1)*60, next=lv*lv*60;
   return {lv:lv,name:names[lv-1]||'宗师',cur:min-base,need:next-base,pct:clamp((min-base)/(next-base)*100,0,100)};
 }
-function checkAch(){
-  const m=metrics(); let got=0;
+document.addEventListener('contextmenu',function(e){
+  const t=e.target;
+  if(t&&t.closest&&t.closest('button,a,[role="button"],.tabbar,.mode,.cat,.good,.snd,.chip,.logo,header')) e.preventDefault();
+});
+function checkAch(quiet){
+  const m=metrics(); let got=0,coins=0;
   ACHS.forEach(function(a){
     if(DB.achievements.indexOf(a.id)<0&&a.c(m)){
       DB.achievements.push(a.id);
-      give(a.r+(own('perk:bonus')?2:0),'成就「'+a.n+'」'); got++;
+      const r=a.r+(own('perk:bonus')?2:0); coins+=r;
+      give(r,quiet?null:'成就「'+a.n+'」'); got++;
     }
   });
-  const cs=checkChallenges(m);
+  const cs=checkChallenges(m,quiet,function(n){ coins+=n; });
   if(got||cs){ save(); renderAch(); }
+  return {got:got+cs,coins:coins};
 }
-function checkChallenges(m){
+function checkChallenges(m,quiet,onCoins){
   let n=0;
   CHALLENGES.forEach(function(c){
     if(DB.challenges.indexOf(c.id)>=0) return;
-    if(m[c.k]>=c.t){ DB.challenges.push(c.id); give(c.rew,'挑战「'+c.n+'」'); n++; celebrate(); }
+    if(m[c.k]>=c.t){ DB.challenges.push(c.id); give(c.rew,quiet?null:'挑战「'+c.n+'」'); if(onCoins) onCoins(c.rew); n++; celebrate(); }
   });
   return n;
 }
@@ -10617,10 +10629,12 @@ const UserSync=(function(){
     /* 挑战：按 id 取更优进度 */
     if(Array.isArray(rb.challenges)&&rb.challenges.length){
       if(!Array.isArray(out.challenges)) out.challenges=[];
+      const idOf=function(x){ return typeof x==='string'?x:(x&&x.id); };
+      const uniq=[]; out.challenges.forEach(function(x){ const id=idOf(x); if(id&&uniq.indexOf(id)<0) uniq.push(id); });
+      out.challenges=uniq;
       rb.challenges.forEach(function(rc){
-        if(!rc) return; const lc=out.challenges.find(function(x){ return x&&x.id===rc.id; });
-        if(!lc) out.challenges.push(JSON.parse(JSON.stringify(rc)));
-        else{ ['cur','done','doneAt','claimed'].forEach(function(k){ if(typeof rc[k]==='number') lc[k]=Math.max(lc[k]||0,rc[k]); else if(rc[k]===true) lc[k]=true; }); }
+        const id=idOf(rc); if(!id||out.challenges.indexOf(id)>=0) return;
+        out.challenges.push(id);
       });
     }
     /* 解锁（主题/白噪音/伙伴/提示音/道具等全部已购内容）与成就：并集 */
@@ -11424,7 +11438,8 @@ function setupHuePicker(){
     if(restoreTimer()){ applyModeColor(); renderModes(); renderStatic(); renderClock(true); }
   }catch(e){}
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
-  bootQuiet=true; checkAch(); bootQuiet=false;
+  bootQuiet=true; var _bootAch=checkAch(true); bootQuiet=false;
+  if(_bootAch&&_bootAch.coins>0){ setTimeout(function(){ toast('🎁 补发成就/挑战奖励 +'+_bootAch.coins+' 🍅（已计入余额）'); },700); }
   try{ initWidgetSettings(); setupHuePicker(); initAppIconSettings(); deskStatsLayout(); }catch(e){}
   polishInit();
   patchInit();
