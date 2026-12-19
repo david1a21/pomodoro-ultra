@@ -2926,9 +2926,26 @@ body.acct-open{overflow:hidden}
   #v-focus>.fold .fold-head .ft small{font-size:11.5px}
 }
 
+/* ---------- v2.3.25：分心原因 / 我的音频 / 严格模式统计 ---------- */
+.intr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.intr-chip{display:flex;align-items:center;gap:8px;padding:12px 13px;border-radius:14px;background:var(--track);border:1px solid transparent;font-size:13px;font-weight:650;color:var(--text);text-align:left;transition:transform .15s ease,background .15s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent}
+.intr-chip span{font-size:18px;line-height:1}
+.intr-chip:hover{border-color:var(--line);background:var(--card2)}
+.intr-chip:active{transform:scale(.97);border-color:var(--accent)}
+.intr-card .intr-sub{font-size:11px;color:var(--muted);font-weight:600}
+.intr-bars{display:flex;flex-direction:column;gap:9px}
+.intr-row{display:flex;align-items:center;gap:9px;font-size:12px}
+.intr-row .nm{flex:0 0 88px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.intr-row .tr{flex:1;height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.intr-row .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+.intr-row .vv{flex:0 0 28px;text-align:right;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+.mine-new{background:var(--track);border-radius:16px;padding:12px 13px 13px;margin-bottom:6px}
+.mine-new .fld{margin-bottom:9px}
+.mine-new .btn-main{width:100%;padding:11px;border-radius:12px;font-size:13px;font-weight:750}
+
 </style>
 <script>
-window.APP_VERSION='2.3.24';
+window.APP_VERSION='2.3.25';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3301,7 +3318,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.24</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.25</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -3447,6 +3464,8 @@ function own(k){
   if(subTier()>=1) return true;               // 订阅会员解锁全部主题/白噪音/伙伴/提示音/增益/功能
   if(DB.owned.indexOf(k)>=0) return true;
   if(k==='feat:share') return true;
+  if(k==='feat:mine') return true;
+  if(k.indexOf('sound:mine_')===0) return true;
   if(k.indexOf('sound:')===0) return FREE_SOUNDS.indexOf(k.slice(6))>=0;
   return false;
 }
@@ -5017,6 +5036,10 @@ function idbDel(id){ return openAudioDB().then(function(db){
 }); }
 async function loadCustomSounds(){
   try{
+    (Array.isArray(S.customSounds)?S.customSounds:[]).forEach(function(cs){
+      if(!cs||!cs.id) return;
+      if(!SOUNDS.some(function(x){return x.id===cs.id;})) SOUNDS.push({id:cs.id,n:cs.n||'我的录音',e:'🎵',p:0,d:'我导入的本地音频',cat:'我的',level:.9,norm:.75,free:true});
+    });
     const all=await idbLoadAll();
     for(const id in all){
       try{ customBufs[id]=await AC.decodeAudioData(all[id].slice(0)); }catch(e){}
@@ -5224,9 +5247,11 @@ function pause(){
   releaseWake(); saveTimer(); renderStatic();
   try{ if(typeof petOnPause==='function') petOnPause(); }catch(e){}
   toast(S.strict?'严格模式：本次暂停已记录':'已暂停');
+  try{ if(isFocus() && typeof askInterrupt==='function') askInterrupt(); }catch(e){}
 }
 function toggle(){ st.running?pause():start(); }
 function reset(){
+  try{ if(S.strict && st.running && isFocus()){ DB.strictAborts=(DB.strictAborts||0)+1; save(); } }catch(e){}
   st.running=false; st.remaining=st.total; st.endAt=0; st.pauses=0; st.runId=''; lastSec='';
   releaseWake(); saveTimer(); renderStatic(); renderClock(true); try{ if(typeof petOnReset==='function') petOnReset(); }catch(e){} toast('已重置 ⏱');
 }
@@ -5347,6 +5372,7 @@ function renderClock(force){
     if(S.ring==='rainbow') $('#bar').style.filter='hue-rotate('+Math.round((1-p)*260)+'deg)';
     else $('#bar').style.filter='';
   }
+  try{ pushWidgetState(); }catch(e){}
 }
 const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
@@ -5535,7 +5561,7 @@ function addTask(){
   DB.tasks.unshift({id:uid(),text:v,done:false,got:0}); i.value=''; save(); renderTasks(); toast('已添加 ✨');
 }
 const SOUND_CATS=[{k:'all',n:'全部'},{k:'基础',n:'基础'},{k:'自然',n:'自然'},
-  {k:'生灵',n:'生灵'},{k:'场所',n:'场所'},{k:'器物',n:'器物'},{k:'交通',n:'交通'},{k:'城市',n:'城市'}];
+  {k:'生灵',n:'生灵'},{k:'场所',n:'场所'},{k:'器物',n:'器物'},{k:'交通',n:'交通'},{k:'城市',n:'城市'},{k:'我的',n:'我的'}];
 let sndCat='all';
 function applyAmbient(id,fromShop){
   const a=AMBIENTS.find(x=>x.id===id);
@@ -6280,7 +6306,7 @@ function goView(k){
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+k));
   $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.view===k));
   if(k==='focus') renderSndGrid();
-  if(k==='stats') renderStats();
+  if(k==='stats'){ renderStats(); try{ renderIntrStats(); }catch(e){} }
   if(k==='garden') renderGarden();
   if(k==='shop') renderShop();
   if(k==='me') renderMe();
@@ -10211,6 +10237,135 @@ const CloudUI=(function(){
   return {mount:mount};
 })();
 
+
+/* =====================================================================
+   v2.3.25 · 分心原因记录 / 严格模式中断统计 / 我的音频 / 系统小组件桥接
+   ===================================================================== */
+const INTR_REASONS=[
+  {id:'msg',n:'消息打断',e:'💬'},{id:'mind',n:'走神分心',e:'💭'},{id:'call',n:'临时有事',e:'📞'},
+  {id:'body',n:'身体不适',e:'🫧'},{id:'env',n:'环境太吵',e:'🔊'},{id:'other',n:'其他',e:'✍️'}
+];
+function intrList(){ try{ if(!Array.isArray(DB.interrupts)) DB.interrupts=[]; }catch(e){} return DB.interrupts||[]; }
+function askInterrupt(){
+  const r=INTR_REASONS.map(function(x){ return '<button type="button" class="intr-chip" data-r="'+x.id+'"><span>'+x.e+'</span>'+x.n+'</button>'; }).join('');
+  openSheet('💭 刚才为什么停下来了？',
+    '<div class="tiny muted" style="line-height:1.8;margin-bottom:12px">选一个原因，帮你看清自己的分心规律；不选也可以，直接关掉就好。</div>'+
+    '<div class="intr-grid" id="intrGrid">'+r+'</div>');
+  const g=$('#intrGrid'); if(!g) return;
+  $$('#intrGrid .intr-chip').forEach(function(b){
+    b.onclick=function(){
+      const id=b.dataset.r, it={ts:Date.now(),day:dkey(new Date()),hour:new Date().getHours(),reason:id};
+      intrList().push(it); if(intrList().length>500) DB.interrupts=DB.interrupts.slice(-500);
+      save(); closeSheet(); toast('已记下：'+(INTR_REASONS.find(function(x){return x.id===id;})||{}).n);
+      try{ if(document.querySelector('#v-stats.active')) renderIntrStats(); }catch(e){}
+    };
+  });
+}
+function renderIntrStats(){
+  const v=$('#v-stats'); if(!v) return;
+  let card=$('#intrCard');
+  if(!card){
+    card=document.createElement('div'); card.id='intrCard'; card.className='card tight intr-card';
+    const logCard=$('#logCard'); if(logCard&&logCard.parentNode) logCard.parentNode.insertBefore(card,logCard); else v.appendChild(card);
+  }
+  const list=intrList(), cut=Date.now()-30*86400000;
+  const recent=list.filter(function(x){return x.ts>=cut;});
+  const counts={}; recent.forEach(function(x){ counts[x.reason]=(counts[x.reason]||0)+1; });
+  const mx=Math.max(1,...Object.keys(counts).map(function(k){return counts[k];}));
+  const aborts=DB.strictAborts||0;
+  const rows=INTR_REASONS.map(function(x){
+    const c=counts[x.id]||0; if(!c) return '';
+    return '<div class="intr-row"><span class="nm">'+x.e+' '+x.n+'</span><div class="tr"><i style="width:'+(c/mx*100)+'%"></i></div><span class="vv">'+c+'</span></div>';
+  }).join('');
+  card.innerHTML='<div class="sec-head"><h2>💭 分心原因</h2><span class="intr-sub">近 30 天 · 共 '+recent.length+' 次</span></div>'+
+    (recent.length?('<div class="intr-bars">'+rows+'</div>'):'<div class="empty">暂停专注时选一下原因，这里会帮你统计分心来源 💭</div>')+
+    (aborts?('<div class="tiny muted" style="margin-top:10px">严格模式中途重置：<b>'+aborts+'</b> 次</div>'):'');
+}
+
+/* —— 自定义音频：导入本地文件成为新的「我的」声音 —— */
+let __mineFileHeld={};
+function replaceSoundImport(){
+  const btn=$('#soundImport'); if(!btn) return;
+  btn.onclick=function(){
+    const mine=SOUNDS.filter(function(d){return own('sound:'+d.id) && !/^mine_/.test(d.id);});
+    const myList=Array.isArray(S.customSounds)?S.customSounds:[];
+    openSheet('🎵 用我自己的录音',
+      '<div class="tiny muted" style="line-height:1.85;margin-bottom:13px">可以把自己下载的 mp3 / wav / ogg <b>绑到已有声音上</b>，也可以<b>新增为独立声音</b>，出现在混音台的「我的」分类里。音频只存在这台设备，不会上传。</div>'+
+      '<div class="mine-new"><div class="fld"><label>新增声音 · 起个名字</label><input id="mineName" maxlength="12" placeholder="例如：我的雨声"></div>'+
+      '<div class="fld"><label>选择音频文件</label><input type="file" id="mineFile" accept="audio/*"></div>'+
+      '<button class="btn-main" id="mineAdd">＋ 添加到「我的」</button></div>'+
+      '<div id="mineList" class="si-list"></div>'+
+      '<div class="fld" style="margin-top:14px"><label>把已有声音换成我的录音</label><select id="siId">'+
+        mine.map(function(d){return '<option value="'+d.id+'">'+d.e+' '+d.n+(customBufs[d.id]?' · 已绑定录音':'')+'</option>';}).join('')+
+      '</select></div>'+
+      '<div class="fld"><label>选择本地音频文件</label><input type="file" id="siFile" accept="audio/*"></div>');
+    const paintMine=function(){
+      const box=$('#mineList'); if(!box) return;
+      box.innerHTML=myList.length?('<div class="si-head">我的声音 '+myList.length+' 个</div>'+myList.map(function(c){
+        return '<div class="si-row"><span>🎵 '+String(c.n||'').replace(/[<>&]/g,'')+'</span><button data-del="'+c.id+'">删除</button></div>';
+      }).join('')):'<div class="tiny muted" style="padding:8px 0">还没有自定义声音</div>';
+      $$('#mineList [data-del]').forEach(function(b){ b.onclick=function(){ removeMineSound(b.dataset.del); paintMine(); }; });
+    };
+    paintMine();
+    const addBtn=$('#mineAdd'); if(addBtn) addBtn.onclick=function(){
+      const f=$('#mineFile').files&&$('#mineFile').files[0];
+      if(!f){ toast('先选一个音频文件'); return; }
+      const rawN=($('#mineName').value||'').trim()||('我的录音 '+(myList.length+1));
+      addMineSound(rawN,f);
+      setTimeout(paintMine,300);
+    };
+    const sf=$('#siFile'); if(sf) sf.onchange=function(e){ const f=e.target.files&&e.target.files[0]; if(f) bindAudioFile($('#siId').value,f); };
+  };
+}
+function addMineSound(name,file){
+  ensureAudio();
+  const rd=new FileReader();
+  rd.onload=async function(){
+    try{
+      const raw=rd.result, buf=await AC.decodeAudioData(raw.slice(0));
+      if(!buf||!buf.length) throw new Error('decode');
+      const id='mine_'+Date.now();
+      customBufs[id]=buf;
+      if(!Array.isArray(S.customSounds)) S.customSounds=[];
+      S.customSounds.push({id:id,n:name,ts:Date.now()});
+      SOUNDS.push({id:id,n:name,e:'🎵',p:0,d:'我导入的本地音频',cat:'我的',level:.9,norm:.75,free:true});
+      await idbSave(id,raw);
+      save(); renderSndGrid();
+      toast('🎵 已添加「'+name+'」到我的声音');
+    }catch(e){ toast('⚠️ 这个文件解不开，换 mp3 / wav / ogg 试试'); }
+  };
+  rd.readAsArrayBuffer(file);
+}
+function removeMineSound(id){
+  try{ if(active[id]) soundOff(id); }catch(e){}
+  delete customBufs[id];
+  S.customSounds=(S.customSounds||[]).filter(function(c){return c.id!==id;});
+  const i=SOUNDS.findIndex(function(x){return x.id===id;}); if(i>=0) SOUNDS.splice(i,1);
+  S.mix=(S.mix||[]).filter(function(x){return x!==id;});
+  try{ idbDel(id); }catch(e){}
+  save(); renderSndGrid(); toast('已删除自定义声音');
+}
+
+/* —— 系统小组件状态：每次界面刷新同步给 Android 桌面小组件 / macOS 菜单栏 —— */
+let __lastWidgetSig='';
+function pushWidgetState(){
+  const state={ running:!!st.running, remaining:Math.max(0,Math.round(st.remaining)), total:Math.round(st.total),
+    mode:st.mode, label:info(st.mode).n, phase:info(st.mode).phase, focus:isFocus(), endAt:st.running?(Date.now()+st.remaining*1000):0,
+    progress:st.total?Math.max(0,Math.min(1,1-st.remaining/st.total)):0, ts:Date.now() };
+  const sig=state.running+'|'+state.mode+'|'+state.remaining+'|'+Math.round(state.total);
+  try{
+    if(window.AndroidWidget && window.AndroidWidget.update){ window.AndroidWidget.update(JSON.stringify(state)); }
+    if(window.NativeShell && window.NativeShell.widgetState){ window.NativeShell.widgetState(state); }
+    if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pomoWidget){ window.webkit.messageHandlers.pomoWidget.postMessage(state); }
+  }catch(e){}
+  __lastWidgetSig=sig;
+}
+function __widgetLoop(){
+  /* 暂停状态也要定时推一次，防止桌面端程序刚启动时没收到 */
+  if(!st.running) pushWidgetState();
+  setTimeout(__widgetLoop, st.running?5000:2000);
+}
+
 /* ========== 启动 ========== */
 (function init(){
   const n=new Date(); calY=n.getFullYear(); calM=n.getMonth();
@@ -10257,6 +10412,8 @@ const CloudUI=(function(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
+  try{ replaceSoundImport(); renderIntrStats(); pushWidgetState(); __widgetLoop(); }catch(e){}
+  try{ if(window.NativeShell && window.NativeShell.onTrayAction){ window.NativeShell.onTrayAction(function(a){ if(a==='toggle') toggle(); else if(a==='reset') reset(); }); } }catch(e){}
   window.__APP_BOOTED__=true;
 })();
 })();
