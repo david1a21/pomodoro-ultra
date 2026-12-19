@@ -3156,7 +3156,7 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 
 </style>
 <script>
-window.APP_VERSION='2.3.30';
+window.APP_VERSION='2.3.31';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3659,14 +3659,27 @@ function load(){
   if(!Array.isArray(b.tags)||!b.tags.length) b.tags=JSON.parse(JSON.stringify(BASE_TAGS));
   return b;
 }
+function settingsSig(){
+  try{
+    const st=Object.assign({},DB.settings||{});
+    ['syncUser','syncPass','syncPath','syncAuto','syncMin','syncEmail','syncGuest','acctEmail','acctRev','acctAuto','lastSync','lastSyncDir','settingsAt'].forEach(function(k){ delete st[k]; });
+    return JSON.stringify(st);
+  }catch(e){ return ''; }
+}
 function save(){
   try{
     DB.rev=(DB.rev||0)+1; DB.updatedAt=Date.now();
+    try{
+      const sig=settingsSig();
+      if(DB._sSig===undefined){ DB._sSig=sig; }
+      else if(DB._sSig!==sig){ DB.settings.settingsAt=Date.now(); DB._sSig=sig; }
+    }catch(e){}
     localStorage.setItem(KEY,JSON.stringify(DB));
   }catch(e){}
 }
 DB=load();
 if(!DB.deviceId){ DB.deviceId=uid(); }
+if(DB._sSig===undefined){ try{ DB._sSig=settingsSig(); }catch(e){} }
 let S=DB.settings;
 function useSettings(){ S=DB.settings; }
 /* 默认解锁的 10 种白噪音（所有用户开箱即用，无需番茄币） */
@@ -9880,6 +9893,45 @@ const HotUpdate=(function(){
    —— 直连 https://dav.jianguoyun.com/dav，账号=邮箱，密码=应用密码。
    浏览器直连会被 CORS 拦；桌面壳与手机壳通过原生网络栈请求，不受限制。
    ============================================================ */
+/* 同步/导入后立即刷新全部界面（不用重启或重进 App） */
+function refreshAllUI(){
+  const R=function(fn){ try{ fn(); }catch(e){} };
+  R(function(){ useSettings(); });
+  R(function(){ applyAppearance(); });
+  R(function(){ renderModes(); });
+  R(function(){ renderNow(); });
+  R(function(){ renderTagRow(); });
+  R(function(){ renderTasks(); });
+  R(function(){ renderStatic(); });
+  R(function(){ renderClock(true); });
+  R(function(){ renderClassic(); });
+  R(function(){ renderSndCats(); });
+  R(function(){ renderSndGrid(); });
+  R(function(){ if(typeof renderAmbRow==='function') renderAmbRow(); });
+  R(function(){ renderStats(); });
+  R(function(){ if(typeof renderIntrStats==='function') renderIntrStats(); });
+  R(function(){ renderGarden(); });
+  R(function(){ if(typeof renderGardenAlbum==='function') renderGardenAlbum(); });
+  R(function(){ renderShop(); });
+  R(function(){ renderMe(); });
+  R(function(){ renderPet(); });
+  R(function(){ if(typeof renderPetHome==='function') renderPetHome(); });
+  R(function(){ renderSub(); });
+  R(function(){ syncCoin(); });
+  R(function(){ if(typeof updateAvatarDom==='function') updateAvatarDom(); });
+  R(function(){ if(typeof syncHueUI==='function') syncHueUI(); });
+  R(function(){ if(typeof renderModeLib==='function') renderModeLib(); });
+  R(function(){ if(typeof renderTagLib==='function') renderTagLib(); });
+  R(function(){ if(typeof syncRanges==='function') syncRanges(); });
+  R(function(){ if(typeof syncSwitches==='function') syncSwitches(); });
+  R(function(){ if(typeof syncChime==='function') syncChime(); });
+  R(function(){ if(typeof syncBreak==='function') syncBreak(); });
+  R(function(){ if(typeof renderAcctPanel==='function') renderAcctPanel(); });
+  R(function(){ if(typeof window.__widgetPaint==='function') window.__widgetPaint(); });
+  R(function(){ if(typeof pushWidgetState==='function') pushWidgetState(); });
+  R(function(){ if(typeof renderShareStudio==='function' && $('#shareStudio') && $('#shareStudio').classList.contains('open')) renderShareStudio(); });
+}
+
 const UserSync=(function(){
   const DAV=(window.__DAV_BASE__||'https://dav.jianguoyun.com/dav').replace(/\/+$/,'');
   let busy=false, timer=null, lastMsg='';
@@ -10035,12 +10087,14 @@ const UserSync=(function(){
     if((rb.goalDay||'')>=(out.goalDay||'')) out.goalDay=rb.goalDay||out.goalDay;
     /* 设置：按最后编辑时间取新的设置；但昵称/头像/简介再按 profileAt 精确合并，避免互相覆盖 */
     const localProf={nick:out.settings.nick,bio:out.settings.bio,avatar:out.settings.avatar,avatarImg:out.settings.avatarImg,profileAt:+out.settings.profileAt||0};
-    const remoteTs=remote.updatedAt||remote.syncedAt||0;
-    if(rb.settings&&remoteTs&&local.updatedAt&&remoteTs>local.updatedAt){
-      out.settings=Object.assign({},out.settings,rb.settings);
+    const rSetAll=Object.assign({}, (rs0||{}), (rb.settings||{}));
+    const rSetAt=+rSetAll.settingsAt||0, lSetAt=+out.settings.settingsAt||0;
+    if(rSetAt>lSetAt){
+      /* 对端在更晚时间改过设置（主题 / 花园 / 声音 / 偏好等）：以对端为准 */
+      out.settings=Object.assign({},out.settings,rSetAll);
     } else if(rb.settings){
-      /* 即使整体设置不覆盖，也合并新增/缺失的字段（例如旧版本没有 avatarImg） */
-      Object.keys(rb.settings).forEach(function(k){ if(out.settings[k]===undefined) out.settings[k]=rb.settings[k]; });
+      /* 对端设置不更新：只补全本地缺失字段（例如旧版本没有 avatarImg） */
+      Object.keys(rSetAll).forEach(function(k){ if(out.settings[k]===undefined) out.settings[k]=rSetAll[k]; });
     }
     const rp=rs0||rb.settings||{};
     const rProfAt=+rp.profileAt||0;
@@ -10098,14 +10152,7 @@ const UserSync=(function(){
     if(typeof petHome==='function'&&DB.petHome){ try{ petHome(); }catch(e){} }
     DB.deviceId=DB.deviceId||uid();
     save();
-    try{ applyAppearance&&applyAppearance(); }catch(e){}
-    try{ renderMe&&renderMe(); }catch(e){}
-    try{ renderStatic&&renderStatic(); }catch(e){}
-    try{ renderPet&&renderPet(); }catch(e){}
-    try{ renderPetHome&&renderPetHome(); }catch(e){}
-    try{ renderSub&&renderSub(); }catch(e){}
-    try{ syncCoin&&syncCoin(); }catch(e){}
-    try{ if(typeof updateAvatarDom==='function') updateAvatarDom(); }catch(e){}
+    try{ if(typeof refreshAllUI==='function') refreshAllUI(); }catch(e){}
   }
   async function pullMerge(silent){
     if(busy) return false;
@@ -10148,7 +10195,7 @@ const UserSync=(function(){
       setTimeout(function(){ syncNow(true).catch(function(){}); },8000);
     }
   }
-  return {test:test,upload:upload,pullMerge:pullMerge,syncNow:syncNow,schedule:schedule,boot:boot,
+    return {test:test,upload:upload,pullMerge:pullMerge,syncNow:syncNow,schedule:schedule,boot:boot,
     merge:merge,applyMerged:applyMerged,payload:payload,
     isBusy:function(){ return busy; }};
 })();
