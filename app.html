@@ -3186,9 +3186,34 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 }
 :root[data-skin="skeuo"] .card.wallet::after{opacity:.20}
 
+/* =====================================================================
+   v2.3.33：手机端顶栏去拥挤 —— 精简品牌字样、隐藏全屏按钮、收紧控件
+   ===================================================================== */
+@media (max-width:600px){
+  header{gap:8px;padding-left:2px;padding-right:2px}
+  .hdr-right>#fullBtn{display:none!important}
+  .brand{font-size:17.5px;gap:8px;min-width:0;flex:1;overflow:hidden;letter-spacing:-.2px}
+  .brand>span:last-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.16;min-width:0}
+  .brand>span:last-child>small:not(.hdr-date){display:none}
+  .brand .hdr-date{display:block;margin-top:2px;font-size:10px;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .brand .logo{width:34px;height:34px;border-radius:11px;font-size:17px}
+  .hdr-right{gap:6px;flex:none}
+  .hdr-right .coin{padding:7px 10px;font-size:12.5px;gap:4px;border-radius:12px}
+  .hdr-right .ib{width:36px;height:36px;min-width:36px;padding:0;border-radius:12px;font-size:16px}
+  :root[data-skin="skeuo"] header{padding:8px 10px!important;gap:8px!important}
+  :root[data-skin="skeuo"] .hdr-right .ib{border-radius:9px}
+  :root[data-skin="skeuo"] .hdr-right .coin{border-radius:9px}
+}
+@media (max-width:350px){
+  .brand{font-size:16px}
+  .hdr-right{gap:4px}
+  .hdr-right .ib{width:33px;height:33px;min-width:33px}
+  .hdr-right .coin{padding:6px 8px;font-size:12px}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.3.32';
+window.APP_VERSION='2.3.33';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
