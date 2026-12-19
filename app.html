@@ -2837,9 +2837,50 @@ body.acct-open{overflow:hidden}
 #updBar .ub-x{ flex:none; width:28px; height:28px; border:none; cursor:pointer; border-radius:50%; background:transparent; color:var(--muted,#8d857b); font-size:13px; line-height:1; transition:background .15s ease, transform .15s ease; -webkit-tap-highlight-color:transparent; }
 #updBar .ub-x:active{ transform:scale(.9); background:var(--track,rgba(40,32,24,.06)); }
 
+
+/* ---------- v2.3.23：桌面端导航融入顶栏（取消左侧小竖条） ---------- */
+@media (min-width:900px){
+  .app{padding:24px 0 64px}
+  :root[data-skin="classic"] header,
+  :root:not([data-skin]) header{
+    padding:10px 14px;border-radius:var(--r-lg);
+    background:var(--card2);border:1px solid var(--line);box-shadow:var(--sh);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  :root[data-dark="1"][data-skin="classic"] header,
+  :root[data-dark="1"]:not([data-skin]) header{background:var(--card);border-color:var(--line)}
+  header{gap:14px}
+  header>.tabbar{
+    position:static;left:auto;top:auto;bottom:auto;transform:none;width:auto;
+    margin:0 auto;display:flex;flex-direction:row;align-items:center;gap:2px;
+    padding:4px;border-radius:999px;background:var(--track);border:1px solid transparent;box-shadow:none;z-index:auto;
+  }
+  header>.tabbar .tab{flex-direction:row;gap:5px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:650;white-space:nowrap}
+  header>.tabbar .tab .e{font-size:15px;line-height:1}
+  header>.tabbar .tab.on .e{transform:none}
+  :root[data-skin] header>.tabbar{
+    display:flex;flex-direction:row;gap:2px;padding:4px;border-radius:999px;
+    background:var(--track);border-color:transparent;box-shadow:none;backdrop-filter:none;
+  }
+  :root[data-skin] header>.tabbar .tab{
+    flex-direction:row;gap:5px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;
+    background:transparent;border-color:transparent;box-shadow:none;color:var(--muted);
+  }
+  :root[data-skin] header>.tabbar .tab.on{
+    color:var(--on);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 2px 8px var(--glow);
+  }
+  :root[data-skin="skeuo"] header>.tabbar .tab{color:#e4e4e4;text-shadow:0 -1px 0 rgba(0,0,0,.6)}
+  :root[data-skin="skeuo"] header>.tabbar .tab.on{
+    color:#fff;background:linear-gradient(#9fd0ff,#3f8ce8 47%,#1a5fc6 52%,#2f7be0);
+    border:1px solid #0f3f85;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 1px 3px rgba(0,0,0,.45);
+  }
+  :root[data-skin="hybrid"] header>.tabbar .tab.on{background:var(--accent);box-shadow:0 2px 6px rgba(180,70,30,.26)}
+  :root[data-skin][data-dark="1"] header>.tabbar{background:rgba(255,255,255,.07)}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.3.22';
+window.APP_VERSION='2.3.23';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3212,7 +3253,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.22</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.23</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -7053,6 +7094,27 @@ function closeAcct(){
   document.body.classList.remove('acct-open');
 }
 ensureV235Dom();
+
+/* v2.3.23：桌面端把导航栏并进顶栏（收窄到手机宽度时自动回到底部悬浮） */
+function ensureV239Dom(){
+  const bar=$('#tabbar'), hdr=document.querySelector('header'), hdrRight=document.querySelector('header .hdr-right');
+  if(!bar||!hdr||!hdrRight) return;
+  let mq;
+  try{ mq=window.matchMedia('(min-width:900px)'); }catch(e){ return; }
+  const place=function(){
+    if(mq.matches){
+      if(bar.parentNode!==hdr) hdr.insertBefore(bar,hdrRight);
+    }else{
+      const mask=$('#mask');
+      if(bar.parentNode!==document.body) document.body.insertBefore(bar,mask||document.body.firstChild);
+    }
+    try{ if(typeof applyAppearance==='function'){} }catch(e){}
+  };
+  place();
+  if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place);
+}
+ensureV239Dom();
+
 
 /* ========== v2.3.18 拟物界面（iOS 6 质感）与拟物音效 ========== */
 const Skeuo=(function(){
