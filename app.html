@@ -3015,9 +3015,148 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 .ic-apply:active{transform:scale(.96)}
 @media(max-width:380px){.icon-grid{grid-template-columns:repeat(4,1fr);gap:7px}.icopt-img{width:46px;height:46px}.icopt b{font-size:11px}.icopt small{display:none}}
 
+/* =====================================================================
+   v2.3.30：桌面端界面重做 —— 分析页 12 栏杂志式布局 + 拟物桌面背景净化
+   ===================================================================== */
+@media (min-width:900px){
+  /* —— 分析页：打破折叠容器，统一 12 栏网格，消灭空洞 —— */
+  #v-stats.view.active{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:18px;align-items:stretch;grid-auto-flow:row;
+  }
+  #v-stats>.fold{display:contents}
+  #v-stats>.fold>.fold-head{display:none!important}
+  #v-stats>.fold>.fold-body,
+  #v-stats>.fold>.fold-body[hidden]{display:contents!important}
+
+  #v-stats .card{grid-column:span 12;align-self:stretch;min-width:0}
+  #v-stats>.kpi{order:0;grid-column:span 12;padding:8px 10px}
+  #v-stats>.kpi .box{padding:16px 18px}
+
+  /* 导出分享：一整条清爽横幅，不再孤零零占半列 */
+  #v-stats .card.dshare{
+    order:1;grid-column:span 12;padding:15px 24px;border-radius:22px;
+    background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 13%,var(--card)),var(--card) 58%);
+    border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
+    box-shadow:var(--sh);
+  }
+  #v-stats .card.dshare .se-txt b{font-size:14.5px}
+  #v-stats .card.dshare .se-txt small{font-size:12px}
+  #v-stats .card.dshare .btn-main{padding:11px 22px;border-radius:14px;font-size:13.5px}
+
+  /* 第一行：近 7 天（8） + 星期节奏（4），两卡等高 */
+  #v-stats .card.dweek{order:2;grid-column:span 8;display:flex;flex-direction:column;padding:24px 26px}
+  #v-stats .card.dweek .bars{height:186px;margin-top:6px}
+  #v-stats .card.dweek .hours{height:92px}
+  #v-stats .card.dweek .divider{margin:16px 0 14px}
+  #v-stats .card.dweekday{order:3;grid-column:span 4;display:flex;flex-direction:column;padding:24px 24px}
+  #v-stats .card.dweekday .bars{height:auto;flex:1;min-height:150px;margin-top:8px}
+  #v-stats .card.dweekday .bars .col{height:100%}
+
+  /* 第二行：标签分布 / 专注名称 / 任务投入 三张等宽 */
+  #v-stats .card.ddonut,
+  #v-stats .card.dname,
+  #v-stats .card.dtask{order:4;grid-column:span 4;padding:22px 24px;min-height:212px;display:flex;flex-direction:column}
+  #v-stats .card.dname{order:5}
+  #v-stats .card.dtask{order:6}
+  #v-stats .card.ddonut .donut{flex:1;align-items:center;gap:18px}
+  #v-stats .card.ddonut .donut .c{width:118px;height:118px;flex:none}
+  #v-stats .card.dname .rank,
+  #v-stats .card.dtask .rank{flex:1;display:flex;flex-direction:column;justify-content:center}
+  #v-stats .card.ddonut .empty,
+  #v-stats .card.dname .empty,
+  #v-stats .card.dtask .empty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+
+  /* 第三行：日历（5） + 最近记录（7） */
+  #v-stats .card.dcal{order:7;grid-column:span 5;padding:22px 24px;display:flex;flex-direction:column}
+  #v-stats .card.dcal .cal-grid{max-width:none;flex:1;align-content:start}
+  #v-stats .card.dlogs{order:8;grid-column:span 7;padding:22px 24px;display:flex;flex-direction:column}
+  #v-stats .card.dlogs .logs{max-height:328px}
+
+  /* 分心原因：整行收尾 */
+  #v-stats>#intrCard{order:9;grid-column:span 12;padding:20px 24px}
+
+  /* —— 我的页：分组铺开更规整，减少错位空洞 —— */
+  #v-me .fold-body{gap:16px 18px!important}
+  #v-me .card.tight{padding:22px 24px}
+  #v-me .fold[data-me="look"] .fold-body{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
+  #v-me .fold[data-me="sub"] .fold-body,
+  #v-me .fold[data-me="icon"] .fold-body{grid-template-columns:minmax(0,1fr)!important}
+  #v-me .fold[data-me="sub"] #subCard,
+  #v-me .fold[data-me="icon"] #iconCard{max-width:920px}
+
+  /* —— 拟物模式桌面端：去掉粗糙的亚麻格子底，换成干净的暖纸渐变 —— */
+  html[data-skin="skeuo"]{
+    background:
+      radial-gradient(1100px 520px at 16% -8%, #fbf5ea 0%, rgba(251,245,234,0) 62%),
+      radial-gradient(900px 520px at 92% 4%, #f0e4d0 0%, rgba(240,228,208,0) 58%),
+      linear-gradient(165deg,#ebe2d3 0%,#e2d6c4 55%,#d9cbb7 100%)!important;
+    background-attachment:fixed!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#d9cbb7!important;min-height:100%!important;
+  }
+  :root[data-skin="skeuo"] body{background:transparent!important}
+  :root[data-skin="skeuo"] .card{
+    border-radius:22px!important;
+    border:1px solid rgba(120,98,66,.26)!important;
+    background:linear-gradient(180deg,#fbf8f1,#f3eee3)!important;
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 28px rgba(84,62,34,.10),0 2px 4px rgba(84,62,34,.08)!important;
+  }
+  :root[data-skin="skeuo"] header{
+    border-radius:22px!important;
+    background:linear-gradient(180deg,#556170 0%,#39424e 46%,#262e38 100%)!important;
+    border:1px solid #171d25!important;
+    box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 12px 30px rgba(30,24,16,.18)!important;
+  }
+}
+
+/* 扁平拟物桌面端：同款干净网格，只保留轻量纸感 */
+@media (min-width:900px){
+  html[data-skin="hybrid"]{
+    background:
+      radial-gradient(1000px 500px at 18% -10%, #fff7ef 0%, rgba(255,247,239,0) 60%),
+      linear-gradient(165deg,#f7f1e8 0%,#f1e9dd 55%,#ebe0d0 100%)!important;
+    background-attachment:fixed!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#ebe0d0!important;min-height:100%!important;
+  }
+  :root[data-skin="hybrid"] body{background:transparent!important}
+  :root[data-skin="hybrid"] .card{border-radius:22px!important}
+}
+
+/* v2.3.30 追加：日历铺满、我的页桌面手风琴更精致 */
+@media (min-width:900px){
+  #v-stats .card.dcal .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:360px;margin:0 auto;width:100%}
+  #v-stats .card.dcal .cal-grid button{height:34px;width:auto;min-width:0}
+  #v-stats .card.dcal .day-detail{margin-top:auto;padding-top:12px}
+  #v-stats .card.dlogs #logList ~ div[style]{margin-top:auto!important;padding-top:18px}
+
+  #v-me>.fold{display:flex;flex-direction:column;gap:0}
+  #v-me>.fold>.fold-head{
+    display:flex!important;padding:15px 20px!important;border-radius:18px!important;
+    background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)!important;
+  }
+  #v-me>.fold>.fold-head .fi{width:36px;height:36px;font-size:17px;border-radius:11px}
+  #v-me>.fold>.fold-head .ft b{font-size:14.5px}
+  #v-me>.fold>.fold-head .ft small{font-size:11.5px}
+  #v-me>.fold>.fold-body,
+  #v-me>.fold>.fold-body[hidden]{display:none!important;padding:14px 2px 4px}
+  #v-me>.fold.open>.fold-body{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  #v-me>.fold[data-me="ach"]>.fold-body,
+  #v-me>.fold[data-me="look"]>.fold-body,
+  #v-me>.fold[data-me="upd"]>.fold-body,
+  #v-me>.fold[data-me="data"]>.fold-body,
+  #v-me>.fold[data-me="widget"]>.fold-body,
+  #v-me>.fold[data-me="sub"]>.fold-body,
+  #v-me>.fold[data-me="icon"]>.fold-body{grid-template-columns:minmax(0,1fr)!important}
+  #v-me .fold[data-me="look"] .me-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  :root[data-skin="skeuo"] #v-me>.fold>.fold-head{
+    background:linear-gradient(180deg,#fbf8f1,#f1ebdf)!important;
+    border-color:rgba(120,98,66,.28)!important;
+  }
+  :root[data-skin="hybrid"] #v-me>.fold>.fold-head{background:var(--card)!important}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.3.29';
+window.APP_VERSION='2.3.30';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -10532,6 +10671,13 @@ function applyAppIconToShell(){
     try{ pl.setIcon({id:id}); }catch(e){}
   }
 }
+function deskStatsLayout(){
+  const v=$('#v-stats'); if(!v) return;
+  const mark=function(sel,cls){ const el=v.querySelector(sel); const c=el&&el.closest?el.closest('.card'):null; if(c) c.classList.add(cls); };
+  mark('#weekBars','dweek'); mark('#weekdayBars','dweekday'); mark('.donut','ddonut'); mark('.cal','dcal');
+  mark('#nameRank','dname'); mark('#rankList','dtask'); mark('#logList','dlogs');
+  const se=v.querySelector('.share-entry'); if(se) se.classList.add('dshare');
+}
 function initAppIconSettings(){
   const me=$('#v-me'); if(!me||$('#iconCard')) return;
   const plat=appIconPlatform();
@@ -10683,7 +10829,7 @@ function setupHuePicker(){
   }catch(e){}
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   bootQuiet=true; checkAch(); bootQuiet=false;
-  try{ initWidgetSettings(); setupHuePicker(); initAppIconSettings(); }catch(e){}
+  try{ initWidgetSettings(); setupHuePicker(); initAppIconSettings(); deskStatsLayout(); }catch(e){}
   polishInit();
   patchInit();
   calmInit();
