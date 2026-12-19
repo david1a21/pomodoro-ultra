@@ -2965,9 +2965,37 @@ html.flip{transform:rotate(180deg);transform-origin:50% 50%;overflow:hidden}
 html.flip body{overflow-y:auto;height:100vh;height:100dvh}
 html.flip #updBar{top:auto;bottom:calc(var(--sat,0px) + 8px)}
 
+/* ---------- v2.3.28：可视化配色选择（色卡 + 彩虹滑条 + 实时色名） ---------- */
+.hue-pick{margin:4px 0 14px;padding:12px;border-radius:18px;background:var(--track)}
+.hue-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;margin-bottom:10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18);transition:background .25s ease;min-height:44px}
+.hue-preview b{font-size:15px;font-weight:800;letter-spacing:.3px}
+.hue-preview small{font-size:11.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.95}
+.hue-swatches{display:flex;flex-wrap:wrap;gap:7px}
+.hsw{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border-radius:12px;background:transparent;border:1.5px solid transparent;transition:transform .15s ease,border-color .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
+.hsw i{display:block;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.12)}
+.hsw span{font-size:9.5px;font-weight:650;color:var(--muted);white-space:nowrap}
+.hsw.on{border-color:var(--accent);background:var(--card2)}
+.hsw.on span{color:var(--text)}
+.hsw:active{transform:scale(.94)}
+.hue-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.hue-val{display:inline-flex;align-items:center;font-weight:750}
+/* 彩虹滑条 */
+input[type="range"].hue-range{-webkit-appearance:none;appearance:none;height:14px;border-radius:99px;padding:0;border:0;cursor:pointer;
+  background:linear-gradient(90deg,#ff4d4d,#ff9a3c,#ffe14d,#7ee06a,#3fd8b0,#4db8ff,#7c6cff,#e36cff,#ff4d8d,#ff4d4d);box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+input[type="range"].hue-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 2px var(--accent)}
+input[type="range"].hue-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type="range"].sat-range{-webkit-appearance:none;appearance:none;height:12px;border-radius:99px;padding:0;border:0;cursor:pointer;box-shadow:inset 0 1px 3px rgba(0,0,0,.14)}
+input[type="range"].sat-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.26),inset 0 0 0 2px var(--accent)}
+input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.26)}
+/* 模式编辑器里的色卡：紧凑一排 */
+.md-sw{gap:6px;margin-bottom:8px}
+.md-sw .hsw i{width:24px;height:24px}
+.md-sw .hsw{padding:2px}
+.hue-field .lab em{font-size:11px}
+
 </style>
 <script>
-window.APP_VERSION='2.3.27';
+window.APP_VERSION='2.3.28';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3340,7 +3368,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.27</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.28</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -5661,13 +5689,22 @@ function openModeEditor(edit){
     '<div class="fld"><label>模式名称（这就是你的专注名称）</label><input id="mdName" maxlength="12" placeholder="比如：考研数学 / 深度写作" value="'+esc(m?m.n:'')+'"></div>'+
     '<div class="fld"><label>图标</label><div class="emo-pick" id="mdEmo">'+EMOJIS.map(e=>'<button data-e="'+e+'" class="'+((m?m.e:'📖')===e?'on':'')+'">'+e+'</button>').join('')+'</div></div>'+
     '<div class="fld"><label>时长：<b id="mdMinV">'+(m?m.min:30)+'</b> 分钟</label><input type="range" id="mdMin" min="1" max="150" value="'+(m?m.min:30)+'"></div>'+
-    '<div class="fld"><label>专属色相：<b id="mdHueV">'+(m?m.hue:18)+'</b>°</label><input type="range" id="mdHue" min="0" max="360" value="'+(m?m.hue:18)+'"></div>'+
+    '<div class="fld"><label>专属色：<span class="hue-val" id="mdHueV"></span></label>'+
+      '<div class="hue-swatches md-sw" id="mdHueSw">'+[0,18,45,120,160,200,235,270,310,345].map(function(h){return '<button type="button" data-h="'+h+'" class="hsw" title="'+hueInfo(h,78).name+'"><i style="background:'+hueInfo(h,78).hex+'"></i></button>';}).join('')+'</div>'+
+      '<input type="range" id="mdHue" class="hue-range" min="0" max="360" value="'+(m?m.hue:18)+'"></div>'+
     '<button class="btn-main" id="mdSave">'+(m?'保存修改':'创建模式')+'</button>'+
     (m?'<button class="btn-ghost" id="mdDel" style="margin-top:8px">删除这个模式</button>':''));
   let emo=m?m.e:'📖';
   $$('#mdEmo button').forEach(b=>b.onclick=function(){ emo=b.dataset.e; $$('#mdEmo button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); });
   $('#mdMin').oninput=e=>$('#mdMinV').textContent=e.target.value;
-  $('#mdHue').oninput=e=>$('#mdHueV').textContent=e.target.value;
+  const paintMd=function(){
+    const hi=hueInfo(+$('#mdHue').value,78);
+    $('#mdHueV').innerHTML='<i class="hue-dot" style="background:'+hi.hex+'"></i>'+hi.name+' · '+hi.hex;
+    $$('#mdHueSw .hsw').forEach(function(b){ const bh=+b.dataset.h; b.classList.toggle('on',Math.abs(bh-(+$('#mdHue').value))<=6||Math.abs(bh-(+$('#mdHue').value))>=354); });
+  };
+  $('#mdHue').oninput=paintMd;
+  $$('#mdHueSw .hsw').forEach(function(b){ b.onclick=function(){ $('#mdHue').value=b.dataset.h; paintMd(); }; });
+  paintMd();
   $('#mdSave').onclick=function(){
     const n=$('#mdName').value.trim(); if(!n){ toast('给模式起个名字吧 ✏️'); return; }
     const o={id:m?m.id:uid(),n:n,e:emo,min:+$('#mdMin').value,hue:+$('#mdHue').value};
@@ -6319,7 +6356,7 @@ function syncBreak(){
 }
 function syncCustom(){
   $('#sHue').value=S.hue; $('#sSat').value=S.sat;
-  $('#vHue').textContent=S.hue+'°'; $('#vSat').textContent=S.sat+'%';
+  try{ syncHueUI(); }catch(e){ $('#vHue').textContent=S.hue+'°'; $('#vSat').textContent=S.sat+'%'; }
   $('#vLight').textContent=S.customDark?'深色':'浅色';
   $$('#customMode button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='dark')===!!S.customDark));
   $('#customLock').textContent=own('feat:custom')?'已解锁':'需解锁';
@@ -7460,8 +7497,8 @@ $('#swNotify').onclick=function(){
   if(Notification.permission==='granted'){ S.notify=!S.notify; save(); syncSwitches(); }
   else Notification.requestPermission().then(function(p){ S.notify=(p==='granted'); save(); syncSwitches(); toast(p==='granted'?'通知已开启 🔔':'未获得通知权限'); });
 };
-$('#sHue').addEventListener('input',function(e){ S.hue=+e.target.value; $('#vHue').textContent=S.hue+'°'; save(); if(S.theme==='custom') applyCustomPalette(); });
-$('#sSat').addEventListener('input',function(e){ S.sat=+e.target.value; $('#vSat').textContent=S.sat+'%'; save(); if(S.theme==='custom') applyCustomPalette(); });
+$('#sHue').addEventListener('input',function(e){ S.hue=+e.target.value; save(); if(S.theme==='custom') applyCustomPalette(); try{ syncHueUI(); }catch(err){ $('#vHue').textContent=S.hue+'°'; } });
+$('#sSat').addEventListener('input',function(e){ S.sat=+e.target.value; save(); if(S.theme==='custom') applyCustomPalette(); try{ syncHueUI(); }catch(err){ $('#vSat').textContent=S.sat+'%'; } });
 $$('#customMode button').forEach(b=>b.onclick=function(){ S.customDark=(b.dataset.v==='dark'); save(); syncCustom(); if(S.theme==='custom') applyCustomPalette(); });
 $('#applyCustom').onclick=function(){
   if(!own('feat:custom')){ toast('去市场解锁「自定义配色」🎨'); goView('shop'); renderShop('feat'); return; }
@@ -10434,6 +10471,61 @@ function __widgetLoop(){
   setTimeout(__widgetLoop, st.running?5000:2000);
 }
 
+
+/* =====================================================================
+   v2.3.28 · 把抽象的色相滑块改成「看得懂的颜色」：色卡 + 彩虹滑条 + 实时色名与色块
+   ===================================================================== */
+const HUE_NAMES=[
+  {max:8,n:'樱桃红'},{max:22,n:'珊瑚橙'},{max:36,n:'琥珀橙'},{max:50,n:'暖金'},{max:68,n:'柠檬黄'},
+  {max:95,n:'青柠绿'},{max:135,n:'草绿'},{max:165,n:'薄荷绿'},{max:190,n:'湖水青'},{max:215,n:'天空蓝'},
+  {max:240,n:'靛蓝'},{max:262,n:'紫罗兰'},{max:290,n:'葡萄紫'},{max:318,n:'洋红'},{max:340,n:'玫瑰红'},
+  {max:352,n:'桃粉'},{max:361,n:'樱桃红'}
+];
+function hueName(h){ h=((h%360)+360)%360; for(let i=0;i<HUE_NAMES.length;i++){ if(h<HUE_NAMES[i].max) return HUE_NAMES[i].n; } return '珊瑚橙'; }
+function hslToHex(h,s,l){
+  s/=100; l/=100; const k=function(n){ return (n+h/30)%12; }, a=s*Math.min(l,1-l);
+  const f=function(n){ return Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))))); };
+  return '#'+[f(0),f(8),f(4)].map(function(x){ return x.toString(16).padStart(2,'0'); }).join('').toUpperCase();
+}
+function hueInfo(h,s){ s=s==null?80:s; h=Math.round(((h%360)+360)%360); return {name:hueName(h),hex:hslToHex(h,s,56),h:h,s:s}; }
+function satName(s){ return s<40?'柔和':(s<65?'适中':(s<85?'鲜明':'浓郁')); }
+function syncHueUI(){
+  const hi=hueInfo(+S.hue,+S.sat);
+  const vh=$('#vHue'); if(vh) vh.innerHTML='<i class="hue-dot" style="background:'+hi.hex+'"></i>'+hi.name+' · '+hi.hex;
+  const vs=$('#vSat'); if(vs) vs.textContent=(+S.sat)+'% · '+satName(+S.sat);
+  const sh=$('#sHue'); if(sh){ sh.value=S.hue; sh.style.setProperty('--th',S.hue); }
+  const ss=$('#sSat'); if(ss){ ss.style.setProperty('--tb',+S.sat); ss.style.background='linear-gradient(90deg,hsl('+S.hue+' 18% 62%),hsl('+S.hue+' '+S.sat+'% 56%))'; }
+  $$('#hueSwatches .hsw').forEach(function(b){ const h=+b.dataset.h; const d=Math.min(Math.abs(h-(+S.hue%360)),360-Math.abs(h-(+S.hue%360))); b.classList.toggle('on',d<=8); });
+  const pv=$('#huePreview'); if(pv){ pv.style.background='linear-gradient(135deg,'+hi.hex+',hsl('+((hi.h+28)%360)+' '+Math.min(100,hi.s+6)+'% 64%))'; const nm=$('#huePvName'); if(nm) nm.textContent=hi.name; const hx=$('#huePvHex'); if(hx) hx.textContent=hi.hex; }
+}
+function setupHuePicker(){
+  const grid=document.querySelector('#meAppear .me-grid'); if(!grid||grid.querySelector('#hueSwatches')) return;
+  const hueInput=$('#sHue'), satInput=$('#sSat'); if(!hueInput||!satInput) return;
+  const hueField=hueInput.closest('.field'), satField=satInput.closest('.field');
+  if(hueField){ hueField.classList.add('hue-field'); const lab=hueField.querySelector('.lab span'); if(lab) lab.textContent='主色（点色卡或拖彩虹条）'; hueInput.classList.add('hue-range'); }
+  if(satField){ satField.classList.add('hue-field'); satInput.classList.add('sat-range'); const lab=satField.querySelector('.lab span'); if(lab) lab.textContent='色彩浓度'; }
+  const presets=[
+    {h:18,s:82,n:'珊瑚橙'},{h:342,s:76,n:'樱花粉'},{h:48,s:88,n:'柠檬黄'},{h:152,s:62,n:'薄荷绿'},
+    {h:210,s:74,n:'天空蓝'},{h:264,s:66,n:'薰衣草'},{h:120,s:48,n:'森林绿'},{h:28,s:38,n:'拿铁棕'},
+    {h:0,s:0,n:'雾灰'}
+  ];
+  const wrap=document.createElement('div'); wrap.className='hue-pick'; wrap.id='huePick';
+  wrap.innerHTML='<div class="hue-preview" id="huePreview"><b id="huePvName"></b><small id="huePvHex"></small></div>'+
+    '<div class="hue-swatches" id="hueSwatches">'+presets.map(function(c){
+      const hi=hueInfo(c.h,c.s);
+      return '<button type="button" class="hsw" data-h="'+c.h+'" data-s="'+c.s+'" title="'+c.n+' '+hi.hex+'"><i style="background:'+hi.hex+'"></i><span>'+c.n+'</span></button>';
+    }).join('')+'</div>';
+  grid.parentNode.insertBefore(wrap, grid);
+  $$('#hueSwatches .hsw').forEach(function(b){
+    b.onclick=function(){
+      S.hue=+b.dataset.h; S.sat=+b.dataset.s; save();
+      if(S.theme==='custom') applyCustomPalette();
+      syncHueUI(); toast('已选择「'+b.querySelector('span').textContent+'」· 记得点下方「应用自定义配色」');
+    };
+  });
+  syncHueUI();
+}
+
 /* ========== 启动 ========== */
 (function init(){
   const n=new Date(); calY=n.getFullYear(); calM=n.getMonth();
@@ -10451,7 +10543,7 @@ function __widgetLoop(){
   }catch(e){}
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   bootQuiet=true; checkAch(); bootQuiet=false;
-  try{ initWidgetSettings(); }catch(e){}
+  try{ initWidgetSettings(); setupHuePicker(); }catch(e){}
   polishInit();
   patchInit();
   calmInit();
