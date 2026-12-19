@@ -3277,9 +3277,106 @@ button,a,[role="button"],label,header,.tabbar,.tabbar *,.logo,.verrow,.mode,.cat
 button{cursor:pointer}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 
+/* ===== v2.3.42 氛围小窗（每个套装一个循环场景） ===== */
+.amb-card{padding:12px 12px 12px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 94%,transparent),var(--card));position:relative}
+.amb-card[hidden]{display:none!important}
+.amb-card .aw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 9px}
+.amb-card .aw-title{display:flex;align-items:center;gap:8px;min-width:0;text-align:left}
+.amb-card .aw-emoji{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--accent) 10%,var(--track));box-shadow:inset 0 0 0 1px var(--line)}
+.amb-card .aw-title b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-card .aw-title small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.4;margin-top:1px}
+.amb-card .aw-live{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:9.5px;font-weight:750;color:#e4573f;background:rgba(228,87,63,.11);white-space:nowrap}
+.amb-card .aw-live i{width:5px;height:5px;border-radius:50%;background:#ff5e47;animation:awPulse 1.4s ease-in-out infinite}
+@keyframes awPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.amb-card .aw-stage{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:360/200;background:#171b2a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.16);isolation:isolate}
+.amb-card .aw-stage svg{display:block;width:100%;height:100%}
+.amb-card .aw-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 12px 24px rgba(255,255,255,.07),inset 0 -16px 26px rgba(0,0,0,.16)}
+.amb-card .aw-stage *{transform-box:fill-box;transform-origin:center}
+.amb-card .aw-wiper,.amb-card .aw-spin,.amb-card .aw-curtain{transform-box:view-box}
+/* —— 微缩场景通用循环动画 —— */
+.aw-rain{animation:awRain linear infinite}
+@keyframes awRain{0%{transform:translate(8px,-18px);opacity:0}12%{opacity:1}100%{transform:translate(-18px,214px);opacity:.8}}
+.aw-snow{fill:rgba(255,255,255,.92);animation:awSnow linear infinite}
+@keyframes awSnow{0%{transform:translate(0,-12px);opacity:0}12%{opacity:.95}50%{transform:translate(var(--dx,4px),100px)}100%{transform:translate(0,214px);opacity:.35}}
+.aw-star{animation:awStar 2.6s ease-in-out infinite}
+@keyframes awStar{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
+.aw-steam{animation:awSteam ease-out infinite;transform-origin:50% 100%}
+@keyframes awSteam{0%{transform:translateY(2px) scale(.85);opacity:0}25%{opacity:.85}100%{transform:translateY(-24px) scale(1.15);opacity:0}}
+.aw-bird{animation:awBird ease-in-out infinite alternate}
+@keyframes awBird{0%{transform:translate(0,0)}100%{transform:translate(14px,-6px)}}
+.aw-cloud{animation:awCloud ease-in-out infinite alternate}
+@keyframes awCloud{0%{transform:translateX(-9px)}100%{transform:translateX(10px)}}
+.aw-flame{transform-origin:50% 100%;animation:awFlame 1s ease-in-out infinite}
+@keyframes awFlame{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.9,1.12) skewX(-3deg)}50%{transform:scale(1.06,.92) skewX(3deg)}75%{transform:scale(.94,1.08) skewX(-2deg)}}
+.aw-breathe{animation:awBreathe 3.8s ease-in-out infinite}
+@keyframes awBreathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.025);opacity:.94}}
+.aw-wave{animation:awWave ease-in-out infinite alternate}
+@keyframes awWave{0%{transform:translateX(-7px)}100%{transform:translateX(7px)}}
+.aw-sunpath{animation:awSunpath 3.4s ease-in-out infinite}
+@keyframes awSunpath{0%,100%{opacity:.2;transform:scaleX(.9)}50%{opacity:.5;transform:scaleX(1.08)}}
+.aw-bob{animation:awBob 3.6s ease-in-out infinite}
+@keyframes awBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
+.aw-sway{animation:awSway 5s ease-in-out infinite alternate}
+@keyframes awSway{0%{transform:rotate(-2.8deg)}100%{transform:rotate(2.8deg)}}
+.aw-pendulum{transform-origin:50% 0%;animation:awPendulum 2.4s ease-in-out infinite alternate}
+@keyframes awPendulum{0%{transform:rotate(-13deg)}100%{transform:rotate(13deg)}}
+.aw-fall{stroke-dasharray:18 14;animation:awFall .75s linear infinite}
+@keyframes awFall{to{stroke-dashoffset:-64}}
+.aw-hop{animation:awHop 2.4s ease-in-out infinite}
+@keyframes awHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}60%{transform:translateY(0)}}
+.aw-mote{animation:awMote 4.2s ease-in-out infinite alternate}
+@keyframes awMote{0%{transform:translate(0,0) scale(.8);opacity:.3}100%{transform:translate(10px,-14px) scale(1.3);opacity:.95}}
+.aw-train-scroll{animation:awTrain 7.5s ease-in-out infinite alternate}
+@keyframes awTrain{0%{transform:translateX(10px)}100%{transform:translateX(-34px)}}
+.aw-streak{animation:awStreak 2.2s linear infinite}
+@keyframes awStreak{0%{transform:translateX(40px);opacity:0}30%{opacity:.9}100%{transform:translateX(-80px);opacity:0}}
+.aw-petal{animation:awPetal 8s linear infinite}
+@keyframes awPetal{0%{transform:translate(290px,10px) rotate(0);opacity:0}12%{opacity:.9}100%{transform:translate(180px,170px) rotate(320deg);opacity:0}}
+.aw-spin{animation:awSpin 2.4s linear infinite}
+@keyframes awSpin{to{transform:rotate(360deg)}}
+.aw-wiper{animation:awWiper 1.5s ease-in-out infinite alternate}
+@keyframes awWiper{0%{transform:rotate(-24deg)}100%{transform:rotate(24deg)}}
+.aw-car-ahead{animation:awCarAhead 3.2s ease-in-out infinite alternate}
+@keyframes awCarAhead{0%{transform:translate(-8px,0)}100%{transform:translate(10px,0)}}
+.aw-car-oncoming{animation:awCarOpp 2.8s ease-in-out infinite alternate}
+@keyframes awCarOpp{0%{transform:translate(8px,0)}100%{transform:translate(-12px,0)}}
+.aw-tick{transform-origin:50% 50%;animation:awTick 3.6s steps(6) infinite}
+@keyframes awTick{to{transform:rotate(360deg)}}
+.aw-page{animation:awPage 3.8s ease-in-out infinite}
+@keyframes awPage{0%,30%{transform:scaleX(1) skewY(0)}48%,72%{transform:scaleX(.25) skewY(-4deg)}100%{transform:scaleX(1) skewY(0)}}
+.aw-dance{transform-origin:50% 100%;animation:awDance .9s ease-in-out infinite alternate}
+@keyframes awDance{0%{transform:scale(1,1) skewX(-2deg)}100%{transform:scale(.92,1.15) skewX(3deg)}}
+.aw-neon{animation:awNeon 3.2s steps(1) infinite}
+@keyframes awNeon{0%,42%,46%,100%{opacity:.95}44%{opacity:.35}70%{opacity:.8}}
+.aw-car1{animation:awCar1 5.2s linear infinite}
+@keyframes awCar1{0%{transform:translateX(-90px)}100%{transform:translateX(390px)}}
+.aw-car2{animation:awCar2 6.8s linear infinite}
+@keyframes awCar2{0%{transform:translateX(180px)}100%{transform:translateX(-350px)}}
+.aw-ripple{transform-origin:center;animation:awRipple 2.6s ease-out infinite}
+@keyframes awRipple{0%{transform:scale(.45);opacity:0}25%{opacity:.75}100%{transform:scale(1.25);opacity:0}}
+.aw-ember{animation:awEmber 3.2s ease-out infinite}
+@keyframes awEmber{0%{transform:translate(0,0) scale(.6);opacity:0}18%{opacity:1}100%{transform:translate(10px,-46px) scale(.15);opacity:0}}
+.aw-beam{transform-origin:100% 50%;animation:awBeam 4.6s ease-in-out infinite alternate}
+@keyframes awBeam{0%{opacity:.18;transform:scaleX(.82) rotate(-3deg)}100%{opacity:.42;transform:scaleX(1.05) rotate(3deg)}}
+.aw-curtain{animation:awCurtain 5.4s ease-in-out infinite alternate}
+@keyframes awCurtain{0%{transform:skewX(0) scaleX(1)}100%{transform:skewX(-5deg) scaleX(1.05)}}
+.aw-ray{animation:awRay 4.8s ease-in-out infinite}
+@keyframes awRay{0%,100%{opacity:.1;transform:translateX(-5px)}50%{opacity:.24;transform:translateX(5px)}}
+.aw-mist{animation:awMist 6s ease-in-out infinite alternate}
+@keyframes awMist{0%{transform:translateX(-14px);opacity:.26}100%{transform:translateX(16px);opacity:.45}}
+.aw-deer{animation:awDeer 3.4s ease-in-out infinite}
+@keyframes awDeer{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.aw-puff{animation:awPuff 3.6s ease-out infinite}
+@keyframes awPuff{0%{transform:translate(0,4px) scale(.5);opacity:0}20%{opacity:.9}100%{transform:translate(26px,-34px) scale(1.5);opacity:0}}
+.aw-flag{transform-origin:0% 50%;animation:awFlag 1.8s ease-in-out infinite alternate}
+@keyframes awFlag{0%{transform:skewY(0) scaleX(1)}100%{transform:skewY(4deg) scaleX(.94)}}
+:root[data-motion="reduced"] .amb-card .aw-stage *{animation:none!important}
+@media(max-width:600px){.amb-card{padding:10px 10px 11px;border-radius:18px}.amb-card .aw-head{padding-bottom:8px}.amb-card .aw-stage{border-radius:14px}}
+:root[data-skin="skeuo"] .amb-card{box-shadow:0 2px 0 rgba(255,255,255,.65) inset,0 -1px 0 rgba(0,0,0,.08),0 8px 18px rgba(60,80,120,.10)}
+
 </style>
 <script>
-window.APP_VERSION='2.3.41';
+window.APP_VERSION='2.3.42';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -6281,17 +6378,554 @@ function activeAmbient(){
   });
   return best;
 }
-let _ambSceneCur='';
+/* ===== v2.3.42 氛围小窗：每个氛围套装一个循环微缩场景（SVG + CSS 动画） ===== */
+function _awRain(n,col){
+  let s='';
+  for(let i=0;i<n;i++){
+    const x=((i*57+13)%384)-12, y2=9+(i%3)*4, d=(.72+(i%5)*.14).toFixed(2), dl=(-((i*7)%9)*.17).toFixed(2);
+    s+='<line class="aw-rain" x1="'+x+'" y1="0" x2="'+(x-3)+'" y2="'+y2+'" style="stroke:'+(col||'rgba(190,222,255,.62)')+';animation-duration:'+d+'s;animation-delay:'+dl+'s"/>';
+  }
+  return s;
+}
+function _awSnow(n){
+  let s='';
+  for(let i=0;i<n;i++){
+    const x=((i*47+9)%372)-4, r=(1.1+(i%4)*.45).toFixed(1), d=(4.2+(i%6)*.9).toFixed(1), dl=(-((i*5)%8)*.7).toFixed(1), dx=((i%5)-2)*5;
+    s+='<circle class="aw-snow" cx="'+x+'" cy="0" r="'+r+'" style="animation-duration:'+d+'s;animation-delay:'+dl+'s;--dx:'+dx+'px"/>';
+  }
+  return s;
+}
+function _awStars(n,yMax){
+  let s='';
+  for(let i=0;i<n;i++){
+    const x=((i*67+11)%350)+5, y=(6+((i*37)%(yMax||80))), r=(.6+(i%3)*.35).toFixed(1), dl=(-(i%7)*.45).toFixed(1);
+    s+='<circle class="aw-star" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff6d8" style="animation-delay:'+dl+'s"/>';
+  }
+  return s;
+}
+function _awSteam(x,y,n,scale){
+  const sc=scale||1;
+  let s='';
+  for(let i=0;i<(n||3);i++){
+    s+='<g transform="translate('+(x+(i-(n||3)/2)*5)+','+y+') scale('+sc+')"><path class="aw-steam" d="M0 0 c-5 -7 5 -12 0 -20 c-4 -6 4 -10 0 -16" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="2" stroke-linecap="round" style="animation-duration:'+(2.6+i*.35)+'s;animation-delay:'+(-i*.7)+'s"/></g>';
+  }
+  return s;
+}
+function _awBirds(x,y,s,col,dur){
+  return '<g transform="translate('+x+','+y+') scale('+(s||1)+')"><g class="aw-bird" style="animation-duration:'+(dur||7)+'s"><path d="M0 6 Q6 0 12 6 Q18 0 24 6" fill="none" stroke="'+(col||'#3c465a')+'" stroke-width="2" stroke-linecap="round"/></g></g>';
+}
+function _awCloud(x,y,s,op,dur){
+  return '<g transform="translate('+x+','+y+') scale('+(s||1)+')" opacity="'+(op||.8)+'"><g class="aw-cloud" style="animation-duration:'+(dur||8)+'s"><ellipse cx="0" cy="0" rx="25" ry="11" fill="#fff"/><ellipse cx="-16" cy="4" rx="18" ry="9" fill="#fff"/><ellipse cx="17" cy="4" rx="20" ry="10" fill="#fff"/><ellipse cx="2" cy="-7" rx="15" ry="10" fill="#fff"/></g></g>';
+}
+function _awFlames(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+(s||1)+')">'+
+    '<path class="aw-flame" d="M0 0 C-14 -8 -13 -25 -4 -34 C-3 -25 4 -27 3 -40 C15 -29 18 -11 8 0 Z" fill="#ff7a2d" style="animation-duration:1.15s"/>'+
+    '<path class="aw-flame" d="M0 -1 C-9 -7 -8 -19 -2 -26 C0 -20 4 -21 4 -30 C11 -21 12 -9 5 -1 Z" fill="#ffc247" style="animation-duration:.86s;animation-delay:-.3s"/>'+
+    '<path class="aw-flame" d="M0 -2 C-4 -6 -4 -13 -1 -18 C0 -14 2 -15 2 -20 C6 -14 6 -6 2 -2 Z" fill="#fff2b5" style="animation-duration:.66s;animation-delay:-.15s"/></g>';
+}
+function _awGlow(x,y,r,col,op){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" opacity="'+(op||.22)+'" class="aw-breathe" style="filter:blur(10px)"/>';
+}
+function _awWave(d,fill,op,dur,del){
+  return '<path class="aw-wave" d="'+d+'" fill="'+fill+'" opacity="'+(op||.7)+'" style="animation-duration:'+(dur||4)+'s;animation-delay:'+(del||0)+'s"/>';
+}
+
+const AMB_CARDS={
+  rainyroom:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b33"/><stop offset="1" stop-color="#2d4266"/></linearGradient><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#302a42"/><stop offset="1" stop-color="#211c2d"/></linearGradient><clipPath id="awClip"><rect x="56" y="20" width="184" height="106" rx="8"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="150" width="360" height="50" fill="#3a2a2b"/>'+
+    '<rect x="48" y="12" width="200" height="122" rx="12" fill="#d9c4a4"/><rect x="56" y="20" width="184" height="106" rx="8" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)"><circle cx="176" cy="96" r="26" fill="#ffcf7a" opacity=".22"/><path d="M56 104 L96 88 L120 100 L152 82 L184 98 L214 84 L240 96 L240 126 L56 126Z" fill="#18223c"/>'+_awRain(28)+'</g>'+
+    '<rect x="144" y="20" width="4" height="106" fill="#b8a181"/><rect x="56" y="70" width="184" height="4" fill="#b8a181"/><rect x="48" y="12" width="200" height="122" rx="12" fill="none" stroke="#d9c4a4" stroke-width="6"/>'+
+    '<path d="M44 18 Q62 62 48 118 L28 130 L28 22 Z" fill="#7d3d4a"/><path d="M252 18 Q234 62 248 118 L268 130 L268 22 Z" fill="#7d3d4a"/>'+
+    '<rect x="0" y="142" width="360" height="6" fill="#5a3b34"/>'+
+    // desk right with lamp, books, mug
+    '<rect x="250" y="138" width="100" height="8" rx="2" fill="#6a4639"/><rect x="256" y="146" width="6" height="54" fill="#51342b"/><rect x="338" y="146" width="6" height="54" fill="#51342b"/>'+
+    _awGlow(292,92,58,'#ffbe6b',.32)+'<path d="M292 64 L310 98 L274 98 Z" fill="#f4c06a"/><rect x="290" y="98" width="4" height="40" fill="#c99a54"/><rect x="280" y="136" width="24" height="4" rx="2" fill="#8e6a3c"/>'+
+    '<rect x="318" y="124" width="26" height="7" rx="2" fill="#c96b55"/><rect x="322" y="117" width="22" height="7" rx="2" fill="#6b8fb5"/><rect x="316" y="131" width="32" height="7" rx="2" fill="#e3cf9f"/>'+
+    '<path d="M258 126 h20 v10 a10 10 0 0 1 -20 0 Z" fill="#f3e4cc"/><path d="M278 128 q8 2 0 8" fill="none" stroke="#f3e4cc" stroke-width="2.5"/>'+_awSteam(267,124,3,.55)+
+    // bookcase left bottom
+    '<rect x="14" y="108" width="34" height="86" fill="#4b2f2c"/><g fill="#d9b78a"><rect x="18" y="114" width="6" height="18"/><rect x="26" y="116" width="7" height="16" fill="#7c9bbf"/><rect x="35" y="113" width="6" height="19" fill="#c77a68"/></g><rect x="14" y="134" width="34" height="4" fill="#6a4639"/><g fill="#e4cba0"><rect x="18" y="142" width="8" height="16"/><rect x="28" y="144" width="6" height="14" fill="#89a87c"/><rect x="36" y="141" width="6" height="17" fill="#a687c4"/></g>'+
+    '<rect x="232" y="154" width="84" height="14" rx="7" fill="#5b3a3b"/><circle cx="352" cy="150" r="16" fill="#e8c27e"/><circle cx="352" cy="150" r="12" fill="none" stroke="#b98a4c" stroke-width="1.5"/><path class="aw-pendulum" d="M352 150 L352 166" stroke="#7b522d" stroke-width="2"/></svg>';
+  },
+  seaside:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc7e8"/><stop offset=".55" stop-color="#ffe0b0"/><stop offset="1" stop-color="#ffc58e"/></linearGradient><linearGradient id="awSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60b4d8"/><stop offset="1" stop-color="#25709f"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/>'+_awGlow(270,64,50,'#fff0b8',.65)+'<circle cx="270" cy="64" r="24" fill="#fff2ba"/>'+
+    _awCloud(86,32,.8,.78,9)+_awCloud(195,46,.55,.55,11)+_awBirds(188,56,.7,'#5a6a80',8)+_awBirds(228,44,.5,'#5a6a80',10)+
+    '<rect y="112" width="360" height="88" fill="url(#awSea)"/>'+
+    '<path class="aw-sunpath" d="M258 118 h24 l-6 44 h-12 Z" fill="#ffe8a8" opacity=".35"/>'+
+    _awWave('M0 122 Q30 114 60 122 T120 122 T180 122 T240 122 T300 122 T360 122 V200 H0Z','#8ad3ea',.55,4.5,0)+
+    _awWave('M0 136 Q34 127 68 136 T136 136 T204 136 T272 136 T340 136 T400 136 V200 H0Z','#4aa4cd',.65,5.2,-1.2)+
+    _awWave('M0 154 Q40 144 80 154 T160 154 T240 154 T320 154 T400 154 V200 H0Z','#2d7fae',.78,4.2,-2)+
+    // sailboat bobbing
+    '<g class="aw-bob"><path d="M116 120 l6 10 h22 l6 -10 Z" fill="#f7f1e3"/><path d="M130 96 v24" stroke="#6b5a4d" stroke-width="2"/><path d="M131 98 l18 22 h-18 Z" fill="#fff8ea"/></g>'+
+    // beach umbrella + chair left
+    '<rect x="26" y="146" width="90" height="54" fill="#efd19a"/><path d="M26 166 Q70 158 116 170 L116 200 L26 200Z" fill="#e4bd80"/>'+
+    '<rect x="68" y="112" width="4" height="64" fill="#8a5b3c"/><path d="M36 124 Q70 88 104 124 Z" fill="#f26d5b"/><path d="M52 124 Q70 94 86 124 Z" fill="#fff3de"/><path d="M70 98 L70 124" stroke="#f26d5b" stroke-width="2"/>'+
+    '<path d="M92 172 q12 -18 28 -4 q8 8 0 16 h-30 Z" fill="#fff7e8"/><path d="M96 168 l4 18 M106 164 l4 22" stroke="#d6c2a2" stroke-width="2"/>'+
+    // shells and grass
+    '<path d="M22 188 q4 -8 8 0 q4 -8 8 0" fill="none" stroke="#6a9b63" stroke-width="2"/><circle cx="130" cy="184" r="3" fill="#fff2dd"/><path d="M242 184 q6 -5 12 0 q-6 5 -12 0Z" fill="#f7e4cc"/><circle cx="310" cy="180" r="2.5" fill="#ffe9d0"/></svg>';
+  },
+  rainforest:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd3b0"/><stop offset=".5" stop-color="#4f9c74"/><stop offset="1" stop-color="#1c5b48"/></linearGradient><clipPath id="awClip"><rect width="360" height="200"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/><g clip-path="url(#awClip)">'+_awRain(34,'rgba(220,245,235,.38)')+'</g>'+
+    _awGlow(280,34,46,'#f4ffb0',.3)+
+    // far trunks
+    '<g fill="#255f4d" opacity=".7"><rect x="40" y="18" width="10" height="150"/><rect x="152" y="6" width="12" height="150"/><rect x="250" y="14" width="9" height="150"/><rect x="326" y="0" width="12" height="160"/></g>'+
+    // canopy layers
+    '<g fill="#2f7b58"><ellipse cx="46" cy="22" rx="58" ry="30"/><ellipse cx="128" cy="12" rx="66" ry="28"/><ellipse cx="214" cy="18" rx="62" ry="30"/><ellipse cx="302" cy="12" rx="70" ry="32"/></g>'+
+    '<g fill="#3f956a"><ellipse cx="12" cy="44" rx="40" ry="22"/><ellipse cx="182" cy="34" rx="42" ry="20"/><ellipse cx="336" cy="42" rx="44" ry="24"/></g>'+
+    // mid leaves and vines
+    '<g class="aw-sway" style="transform-origin:50% 0%;animation-duration:5s"><path d="M96 0 Q104 70 92 132" fill="none" stroke="#2f7b58" stroke-width="3"/><g fill="#56b07d"><ellipse cx="94" cy="44" rx="15" ry="6" transform="rotate(-28 94 44)"/><ellipse cx="98" cy="72" rx="15" ry="6" transform="rotate(25 98 72)"/><ellipse cx="93" cy="102" rx="14" ry="6" transform="rotate(-25 93 102)"/></g></g>'+
+    '<g class="aw-sway" style="transform-origin:80% 0%;animation-duration:6s;animation-delay:-1s"><path d="M246 0 Q238 60 252 110" fill="none" stroke="#2f7b58" stroke-width="3"/><g fill="#69c08b"><ellipse cx="244" cy="36" rx="14" ry="6" transform="rotate(28 244 36)"/><ellipse cx="242" cy="66" rx="14" ry="6" transform="rotate(-26 242 66)"/></g></g>'+
+    // waterfall right
+    '<path d="M286 34 h32 l-6 92 h-26 Z" fill="#b8e9ee" opacity=".82"/><g stroke="#fff" stroke-width="2" opacity=".7"><path class="aw-fall" d="M292 40 v82"/><path class="aw-fall" d="M300 38 v86" style="animation-delay:-.4s"/><path class="aw-fall" d="M308 42 v78" style="animation-delay:-.8s"/></g>'+
+    // stream
+    '<path d="M0 166 Q70 152 150 166 T260 170 L290 200 H0Z" fill="#3d94a0"/><path d="M0 178 Q80 166 160 178 T270 182 L280 200 H0Z" fill="#62b6bd" opacity=".85"/>'+
+    _awWave('M40 174 q22 -6 44 0','none','0',3,0)+
+    '<g stroke="#e6fbff" stroke-width="1.5" opacity=".55"><path d="M72 176 h24"/><path d="M168 182 h34"/><path d="M242 174 h20"/></g>'+
+    // foreground leaves
+    '<g fill="#184c3e"><path d="M0 200 Q24 150 70 164 Q32 178 24 200Z"/><path d="M360 200 Q330 146 282 160 Q322 174 334 200Z"/></g>'+
+    '<g fill="#2f8b64"><path d="M0 154 Q30 130 64 148 Q30 148 16 168Z"/><path d="M360 150 Q326 124 296 146 Q328 144 344 166Z"/></g>'+
+    // toucan / frog
+    '<g transform="translate(140,148)"><g class="aw-hop"><ellipse cx="0" cy="0" rx="10" ry="7" fill="#7cc76f"/><circle cx="8" cy="-5" r="5" fill="#8fd680"/><circle cx="10" cy="-6" r="1.2" fill="#1f3324"/><path d="M-8 4 l-6 4 M4 6 l4 4" stroke="#5da653" stroke-width="2"/></g></g>'+
+    '<g class="aw-mote" opacity=".85" fill="#f6ff9e"><circle cx="64" cy="120" r="2"/><circle cx="214" cy="108" r="1.8"/><circle cx="176" cy="80" r="1.5"/><circle cx="318" cy="120" r="1.7"/></g></svg>';
+  },
+  cafecorner:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b58d"/><stop offset="1" stop-color="#a67752"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e94ad"/><stop offset="1" stop-color="#b6c2cc"/></linearGradient><clipPath id="awClip"><rect x="24" y="22" width="150" height="98" rx="6"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="148" width="360" height="52" fill="#6e4a34"/>'+
+    // rainy window
+    '<rect x="16" y="14" width="166" height="114" rx="10" fill="#5c3c2a"/><rect x="24" y="22" width="150" height="98" rx="6" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)"><path d="M24 104 L56 88 L86 98 L118 78 L146 94 L174 84 V120 H24Z" fill="#6f8194"/><path d="M40 106 h20 v14 h-20z" fill="#53657b"/><path d="M120 100 h18 v20 h-18z" fill="#53657b"/>'+_awRain(20,'rgba(230,244,255,.7)')+'</g>'+
+    '<rect x="98" y="22" width="3" height="98" fill="#5c3c2a"/><rect x="24" y="68" width="150" height="3" fill="#5c3c2a"/>'+
+    '<path d="M22 18 Q36 60 26 114 L10 122 L10 20Z" fill="#8a5638"/><path d="M174 18 Q162 60 170 114 L186 122 L186 20Z" fill="#8a5638"/>'+
+    // pendant lamps
+    '<line x1="240" y1="0" x2="240" y2="36" stroke="#4b3325" stroke-width="2"/><path d="M222 50 Q240 30 258 50 Z" fill="#3e2e24"/><circle cx="240" cy="54" r="10" fill="#ffd98a"/><circle cx="240" cy="58" r="26" fill="#ffd58a" opacity=".2" class="aw-breathe"/>'+
+    '<line x1="306" y1="0" x2="306" y2="24" stroke="#4b3325" stroke-width="2"/><path d="M292 36 Q306 20 320 36 Z" fill="#3e2e24"/><circle cx="306" cy="40" r="8" fill="#ffd98a"/>'+
+    // table right + coffee + croissant
+    '<rect x="208" y="136" width="152" height="10" rx="4" fill="#7b4f34"/><rect x="224" y="146" width="8" height="54" fill="#5e3a26"/><rect x="336" y="146" width="8" height="54" fill="#5e3a26"/>'+
+    '<path d="M258 118 h34 v14 a17 17 0 0 1 -34 0 Z" fill="#fff4e2"/><path d="M292 121 q12 3 0 11" fill="none" stroke="#fff4e2" stroke-width="4"/><ellipse cx="275" cy="118" rx="17" ry="4" fill="#7a4b2d"/>'+_awSteam(275,114,4,.8)+
+    '<ellipse cx="326" cy="130" rx="26" ry="6" fill="#f4e5cc"/><path d="M310 124 q8 -12 16 -2 q8 -10 16 2 q-8 6 -16 2 q-8 4 -16 -2Z" fill="#e6a552"/><path d="M318 124 q6 -4 12 0 M324 122 q6 -4 12 0" stroke="#c7823a" stroke-width="1.5" fill="none"/>'+
+    // plant top right + chalkboard
+    '<g class="aw-sway" style="transform-origin:100% 0%;animation-duration:6s"><path d="M162 36 Q154 12 166 0" fill="none" stroke="#4c7d4d" stroke-width="3"/><g fill="#6aab62"><ellipse cx="150" cy="20" rx="12" ry="6" transform="rotate(-30 150 20)"/><ellipse cx="172" cy="14" rx="11" ry="5" transform="rotate(28 172 14)"/><ellipse cx="156" cy="34" rx="11" ry="5" transform="rotate(20 156 34)"/></g></g>'+
+    '<rect x="300" y="76" width="44" height="58" rx="5" fill="#31453c" stroke="#8a5b3a" stroke-width="4"/><g stroke="#e9d9be" stroke-width="2" stroke-linecap="round"><path d="M310 90 h24"/><path d="M310 100 h16"/><path d="M310 112 h22"/><path d="M310 122 h12"/></g>'+
+    // cake display left bottom
+    '<rect x="20" y="142" width="132" height="10" rx="4" fill="#7b4f34"/><rect x="28" y="112" width="104" height="36" rx="5" fill="#e8d6bd" opacity=".7"/><path d="M40 138 h18 l-2 -14 h-14 Z" fill="#f4c66f"/><path d="M68 138 h18 l-2 -18 h-14 Z" fill="#e58e79"/><path d="M96 138 h18 l-2 -12 h-14 Z" fill="#fff1d6"/><circle cx="49" cy="122" r="3" fill="#e2504d"/><circle cx="77" cy="118" r="3" fill="#e2504d"/></svg>';
+  },
+  nighttrain:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232b47"/><stop offset="1" stop-color="#161c31"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a37"/><stop offset="1" stop-color="#2b4470"/></linearGradient><clipPath id="awClip"><rect x="52" y="22" width="200" height="104" rx="10"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect x="42" y="12" width="220" height="124" rx="14" fill="#b7a58c"/><rect x="52" y="22" width="200" height="104" rx="10" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)"><g class="aw-train-scroll"><path d="M-20 104 L10 88 L36 98 L68 78 L104 96 L146 82 L188 100 L228 86 L264 102 L300 90 L340 104 V126 H-20Z" fill="#13213c"/><g fill="#1c3054"><rect x="14" y="90" width="16" height="28"/><rect x="80" y="84" width="20" height="34"/><rect x="148" y="88" width="14" height="30"/><rect x="214" y="82" width="18" height="34"/><rect x="282" y="90" width="16" height="26"/></g><g fill="#ffd27d"><rect x="18" y="96" width="4" height="4"/><rect x="88" y="92" width="4" height="4"/><rect x="152" y="96" width="3" height="3"/><rect x="222" y="90" width="4" height="4"/></g><g class="aw-streak"><rect x="20" y="70" width="60" height="3" rx="1.5" fill="#ffd98a" opacity=".85"/><rect x="140" y="78" width="40" height="3" rx="1.5" fill="#ffd98a" opacity=".7"/><rect x="250" y="66" width="70" height="3" rx="1.5" fill="#ffd98a" opacity=".8"/></g></g>'+_awRain(26,'rgba(190,225,255,.48)')+'<circle cx="222" cy="52" r="16" fill="#fff3c6" opacity=".9"/></g>'+
+    '<rect x="150" y="22" width="4" height="104" fill="#9b8a73"/><rect x="42" y="12" width="220" height="124" rx="14" fill="none" stroke="#b7a58c" stroke-width="6"/>'+
+    '<path d="M38 16 Q54 62 40 122 L24 134 L24 22Z" fill="#7a4d63"/><path d="M266 16 Q250 62 264 122 L280 134 L280 22Z" fill="#7a4d63"/>'+
+    // seat + table bottom
+    '<rect x="0" y="140" width="360" height="60" fill="#4a3a3e"/><rect x="0" y="140" width="360" height="8" fill="#6c5454"/>'+
+    '<rect x="20" y="152" width="110" height="44" rx="10" fill="#7d5a6d"/><rect x="30" y="148" width="34" height="22" rx="7" fill="#d9c2ad"/>'+
+    '<rect x="226" y="138" width="120" height="9" rx="3" fill="#725a54"/><rect x="250" y="147" width="7" height="53" fill="#4d3b38"/><rect x="326" y="147" width="7" height="53" fill="#4d3b38"/>'+
+    _awGlow(270,104,42,'#ffcd7a',.28)+'<path d="M270 108 l-10 15 h20 Z" fill="#ffd38a"/><rect x="268" y="123" width="4" height="15" fill="#8c6b4f"/>'+
+    '<rect x="308" y="124" width="26" height="7" rx="2" fill="#6c8eb5"/><rect x="304" y="131" width="34" height="7" rx="2" fill="#d7b88f"/>'+
+    '<path d="M228 126 h18 v10 a9 9 0 0 1 -18 0Z" fill="#f2e1cc"/>'+_awSteam(236,121,3,.55)+'</svg>';
+  },
+  zenroom:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8cbb0"/><stop offset="1" stop-color="#a89572"/></linearGradient><clipPath id="awClip"><circle cx="270" cy="62" r="42"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="150" width="360" height="50" fill="#8f9a69"/><g stroke="#7f8b58" stroke-width="1" opacity=".7"><path d="M0 166 h360 M0 182 h360 M60 150 v50 M180 150 v50 M300 150 v50"/></g>'+
+    // shoji left
+    '<rect x="12" y="18" width="128" height="110" fill="#f1e8d2" stroke="#7d6447" stroke-width="6"/><g stroke="#9b815e" stroke-width="2"><path d="M44 18 v110 M76 18 v110 M108 18 v110 M12 54 h128 M12 90 h128"/></g>'+
+    // round moon window right
+    '<circle cx="270" cy="62" r="50" fill="#5e4a37"/><circle cx="270" cy="62" r="42" fill="#202c44"/>'+
+    '<g clip-path="url(#awClip)">'+_awStars(14,100)+'<circle cx="284" cy="48" r="15" fill="#fff0c4"/><path d="M270 98 Q290 78 312 92 V104 H270Z" fill="#162036"/>'+'</g>'+
+    '<circle cx="270" cy="62" r="42" fill="none" stroke="#d6c39d" stroke-width="2"/>'+
+    // bonsai left bottom
+    '<rect x="26" y="130" width="54" height="12" rx="4" fill="#57616b"/><rect x="22" y="140" width="62" height="10" rx="3" fill="#404952"/><path d="M52 130 Q46 112 60 100 Q54 88 68 82" fill="none" stroke="#6d4c34" stroke-width="5" stroke-linecap="round"/><g fill="#4e8a5f"><ellipse cx="74" cy="82" rx="18" ry="9"/><ellipse cx="52" cy="94" rx="16" ry="8"/><ellipse cx="84" cy="98" rx="12" ry="7"/></g>'+
+    // low table + incense & tea
+    '<rect x="118" y="136" width="148" height="9" rx="3" fill="#7a573d"/><rect x="128" y="145" width="8" height="46" fill="#5c3f2c"/><rect x="248" y="145" width="8" height="46" fill="#5c3f2c"/>'+
+    '<path d="M148 128 h26 v8 a13 13 0 0 1 -26 0Z" fill="#d9d3bd"/><ellipse cx="161" cy="128" rx="13" ry="3" fill="#7c9c73"/>'+_awSteam(161,124,2,.5)+
+    '<rect x="210" y="118" width="4" height="18" fill="#8b5e3c"/><circle cx="212" cy="136" r="7" fill="#6e4c36"/>'+_awSteam(212,116,4,.85)+
+    // lantern + sand ripples
+    '<line x1="330" y1="0" x2="330" y2="90" stroke="#5c4a3e" stroke-width="2"/><rect x="318" y="90" width="24" height="30" rx="8" fill="#f3d58e"/><rect x="318" y="90" width="24" height="30" rx="8" fill="none" stroke="#8e6c4c" stroke-width="3"/>'+_awGlow(330,105,36,'#ffd98b',.3)+
+    '<g fill="none" stroke="#d8cdb4" stroke-width="1.5" opacity=".7"><ellipse cx="290" cy="180" rx="34" ry="9"/><ellipse cx="290" cy="180" rx="22" ry="5.5"/><ellipse cx="290" cy="180" rx="10" ry="2.5"/></g>'+
+    // drifting petal
+    '<g class="aw-petal"><ellipse cx="0" cy="0" rx="4" ry="2" fill="#f4b7c2"/></g><g class="aw-petal" style="animation-delay:-4s"><ellipse cx="0" cy="0" rx="3" ry="1.5" fill="#f9d3d8"/></g></svg>';
+  },
+  snowcabin:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40332f"/><stop offset="1" stop-color="#241c1b"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182442"/><stop offset="1" stop-color="#536b92"/></linearGradient><clipPath id="awClip"><rect x="30" y="22" width="150" height="98" rx="8"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><g stroke="#4d3c35" stroke-width="2" opacity=".8"><path d="M0 34 h360 M0 72 h360 M0 110 h360 M0 148 h360"/></g><rect y="164" width="360" height="36" fill="#362827"/>'+
+    // snowy window
+    '<rect x="22" y="14" width="166" height="114" rx="10" fill="#7b5a44"/><rect x="30" y="22" width="150" height="98" rx="8" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)"><path d="M30 110 L62 86 L86 98 L112 80 L142 100 L162 90 L180 100 V120 H30Z" fill="#d9e6f2"/><g fill="#253a44"><path d="M58 112 l12 -28 l12 28Z"/><path d="M98 116 l15 -34 l15 34Z"/><path d="M138 114 l11 -24 l11 24Z"/></g>'+_awSnow(26)+'</g>'+
+    '<rect x="102" y="22" width="4" height="98" fill="#7b5a44"/><rect x="30" y="68" width="150" height="4" fill="#7b5a44"/>'+
+    // window seat cushion left
+    '<rect x="16" y="132" width="120" height="44" rx="12" fill="#8b5c55"/><rect x="28" y="122" width="42" height="24" rx="8" fill="#d2b79a"/><path d="M52 152 q26 -22 54 0 v20 h-54Z" fill="#c9835b"/>'+
+    // fireplace right
+    '<rect x="226" y="46" width="118" height="140" rx="8" fill="#6d605a"/><rect x="244" y="84" width="82" height="92" rx="10" fill="#221a1b"/><rect x="216" y="40" width="138" height="12" rx="4" fill="#8c7566"/>'+
+    _awGlow(285,140,74,'#ff8a3a',.38)+'<g transform="translate(284,152)">'+_awFlames(0,0,1.1)+'</g>'+
+    '<rect x="252" y="158" width="66" height="10" rx="5" fill="#5b3827"/><rect x="260" y="152" width="52" height="8" rx="4" fill="#7c4a30"/>'+
+    // mantel decor + mug
+    '<rect x="242" y="34" width="10" height="12" rx="2" fill="#c95e4d"/><rect x="256" y="38" width="8" height="8" rx="2" fill="#6f97b5"/><circle cx="320" cy="38" r="8" fill="#d6c2a2"/>'+
+    '<rect x="188" y="150" width="32" height="8" rx="3" fill="#6a4a37"/><rect x="194" y="174" width="4" height="26" fill="#523828"/><rect x="210" y="174" width="4" height="26" fill="#523828"/>'+
+    '<path d="M190 138 h20 v10 a10 10 0 0 1 -20 0Z" fill="#efe2cf"/>'+_awSteam(200,133,3,.65)+'</svg>';
+  },
+  deepnight:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2130"/><stop offset="1" stop-color="#17121d"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1834"/><stop offset="1" stop-color="#243b66"/></linearGradient><clipPath id="awClip"><path d="M138 124 V64 a42 42 0 0 1 84 0 V124Z"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="164" width="360" height="36" fill="#241b1b"/>'+
+    // arched window
+    '<path d="M128 130 V64 a52 52 0 0 1 104 0 V130Z" fill="#5c4b3b"/><path d="M138 124 V64 a42 42 0 0 1 84 0 V124Z" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)">'+_awStars(18,100)+'<circle cx="196" cy="72" r="16" fill="#fff1c6"/><path d="M138 118 Q170 104 202 114 T232 118 V126 H138Z" fill="#13213d"/><path d="M180 64 v60 M138 86 h84" stroke="#5c4b3b" stroke-width="3"/></g>'+
+    // bookshelves both sides
+    '<rect x="0" y="10" width="102" height="156" fill="#4a3228"/><g stroke="#6b4938" stroke-width="3"><path d="M0 48 h102 M0 86 h102 M0 124 h102"/></g>'+
+    '<g><rect x="8" y="22" width="9" height="24" fill="#c96b55"/><rect x="19" y="19" width="8" height="27" fill="#d7b46a"/><rect x="29" y="24" width="10" height="22" fill="#6f9ab5"/><rect x="41" y="18" width="8" height="28" fill="#9c7fc4"/><rect x="51" y="23" width="9" height="23" fill="#77a878"/><rect x="62" y="21" width="8" height="25" fill="#d9c2a0"/><rect x="72" y="25" width="10" height="21" fill="#b65c6a"/><rect x="84" y="20" width="8" height="26" fill="#84a6c9"/></g>'+
+    '<g><rect x="8" y="60" width="10" height="24" fill="#84a6c9"/><rect x="20" y="58" width="8" height="26" fill="#d7b46a"/><rect x="30" y="62" width="9" height="22" fill="#c96b55"/><rect x="42" y="59" width="10" height="25" fill="#77a878"/><rect x="55" y="61" width="8" height="23" fill="#9c7fc4"/><rect x="65" y="57" width="9" height="27" fill="#d9c2a0"/><rect x="78" y="62" width="12" height="22" fill="#6f9ab5"/></g>'+
+    '<g><rect x="8" y="98" width="8" height="24" fill="#c96b55"/><rect x="18" y="96" width="10" height="26" fill="#9c7fc4"/><rect x="30" y="100" width="8" height="22" fill="#d7b46a"/><rect x="40" y="97" width="9" height="25" fill="#77a878"/><rect x="51" y="101" width="10" height="21" fill="#84a6c9"/><rect x="63" y="98" width="8" height="24" fill="#d9c2a0"/><rect x="74" y="96" width="12" height="26" fill="#b65c6a"/></g>'+
+    '<rect x="262" y="10" width="98" height="156" fill="#4a3228"/><g stroke="#6b4938" stroke-width="3"><path d="M262 48 h98 M262 86 h98 M262 124 h98"/></g>'+
+    '<g><rect x="270" y="20" width="9" height="26" fill="#9c7fc4"/><rect x="281" y="24" width="9" height="22" fill="#77a878"/><rect x="292" y="19" width="8" height="27" fill="#d7b46a"/><rect x="302" y="22" width="10" height="24" fill="#c96b55"/><rect x="314" y="25" width="8" height="21" fill="#84a6c9"/><rect x="324" y="20" width="10" height="26" fill="#d9c2a0"/><rect x="336" y="23" width="8" height="23" fill="#6f9ab5"/></g>'+
+    '<g><rect x="270" y="58" width="10" height="26" fill="#d9c2a0"/><rect x="282" y="62" width="8" height="22" fill="#c96b55"/><rect x="292" y="60" width="9" height="24" fill="#6f9ab5"/><rect x="303" y="57" width="8" height="27" fill="#d7b46a"/><rect x="313" y="61" width="10" height="23" fill="#9c7fc4"/><rect x="325" y="59" width="8" height="25" fill="#77a878"/><rect x="335" y="62" width="10" height="22" fill="#84a6c9"/></g>'+
+    '<g><rect x="270" y="98" width="8" height="24" fill="#77a878"/><rect x="280" y="96" width="10" height="26" fill="#c96b55"/><rect x="292" y="100" width="8" height="22" fill="#d7b46a"/><rect x="302" y="97" width="9" height="25" fill="#84a6c9"/><rect x="313" y="101" width="8" height="21" fill="#d9c2a0"/><rect x="323" y="98" width="10" height="24" fill="#9c7fc4"/><rect x="335" y="96" width="10" height="26" fill="#b65c6a"/></g>'+
+    // ladder
+    '<g stroke="#b98a54" stroke-width="3" stroke-linecap="round"><path d="M92 30 L74 166"/><path d="M108 30 L90 166"/><path d="M88 58 h16 M84 88 h17 M80 118 h17 M77 146 h16"/></g>'+
+    // desk bottom center with green lamp
+    '<rect x="104" y="148" width="160" height="9" rx="3" fill="#6e4a32"/><rect x="114" y="157" width="8" height="43" fill="#4e3324"/><rect x="246" y="157" width="8" height="43" fill="#4e3324"/>'+
+    _awGlow(214,112,48,'#84e0a0',.3)+'<path d="M202 132 l10 -22 h26 l10 22 Z" fill="#3f8f5c"/><rect x="224" y="132" width="4" height="16" fill="#b98a54"/><ellipse cx="226" cy="149" rx="14" ry="3" fill="#b98a54"/>'+
+    '<path d="M138 142 q16 -10 32 0 q-16 10 -32 0Z" fill="#f1e3c4"/><path d="M154 142 v-8" stroke="#8f6a49" stroke-width="2"/><path d="M126 144 q8 -4 16 0 q-8 4 -16 0Z" fill="#e8d5ae"/>'+
+    '<g class="aw-mote" fill="#ffe9b0"><circle cx="204" cy="96" r="1.5"/><circle cx="238" cy="82" r="1.3"/><circle cx="188" cy="70" r="1.2"/><circle cx="248" cy="110" r="1.4"/></g>'+
+    '<line x1="30" y1="0" x2="30" y2="22" stroke="#a67c48" stroke-width="2"/><circle cx="30" cy="36" r="14" fill="#7c5a35" stroke="#d9b47a" stroke-width="3"/><path class="aw-pendulum" d="M30 36 L30 58" stroke="#f3d59b" stroke-width="2.5"/></svg>';
+  },
+  farm:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc9ec"/><stop offset=".6" stop-color="#ffe7ae"/><stop offset="1" stop-color="#ffd79a"/></linearGradient><linearGradient id="awHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccf78"/><stop offset="1" stop-color="#5f9d58"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/>'+_awGlow(292,42,48,'#fff3b0',.65)+'<circle cx="292" cy="42" r="20" fill="#fff4b8"/>'+
+    _awCloud(82,32,.85,.85,9)+_awCloud(204,24,.6,.65,11)+_awBirds(140,50,.55,'#637080',8)+
+    // hills
+    '<path d="M0 126 Q90 82 190 118 T360 108 V200 H0Z" fill="#a9d886"/><path d="M0 146 Q100 110 210 140 T360 132 V200 H0Z" fill="url(#awHill)"/>'+
+    // barn left
+    '<rect x="34" y="96" width="90" height="64" fill="#c9574d"/><path d="M26 98 L79 64 L132 98Z" fill="#a8443d"/><path d="M26 98 L79 64 L132 98" fill="none" stroke="#f4ead8" stroke-width="4"/><rect x="66" y="120" width="26" height="40" fill="#f1e5cf"/><path d="M66 120 l26 40 M92 120 l-26 40" stroke="#c9574d" stroke-width="3"/><rect x="74" y="84" width="12" height="12" fill="#f7e8c8"/>'+
+    '<rect x="132" y="98" width="20" height="62" fill="#d9d4c8"/><path d="M132 98 q10 -14 20 0Z" fill="#9b9588"/>'+
+    // windmill spinning
+    '<rect x="298" y="104" width="8" height="58" fill="#8a6a4d"/><g class="aw-spin" style="transform-origin:302px 104px"><g stroke="#f3e2c0" stroke-width="5" stroke-linecap="round"><path d="M302 104 V74"/><path d="M302 104 l26 15"/><path d="M302 104 v30"/><path d="M302 104 l-26 -15"/></g></g><circle cx="302" cy="104" r="5" fill="#7b5a3f"/>'+
+    // fence + hay + sheep + chicken
+    '<g stroke="#e8d5b0" stroke-width="3"><path d="M20 156 h120 M40 148 v22 M76 148 v22 M112 148 v22 M30 150 v20 M94 150 v20"/></g>'+
+    '<ellipse cx="196" cy="160" rx="16" ry="10" fill="#e6c36a"/><ellipse cx="214" cy="156" rx="14" ry="9" fill="#d7b058"/>'+
+    '<g class="aw-bob"><ellipse cx="166" cy="164" rx="14" ry="10" fill="#f7f1e3"/><circle cx="179" cy="158" r="6" fill="#4c4a4a"/><ellipse cx="154" cy="164" rx="4" ry="3" fill="#e6dfd0"/><path d="M164 172 v6 M172 172 v6" stroke="#8a806d" stroke-width="2.5"/></g>'+
+    '<g transform="translate(246,162)"><g class="aw-hop"><ellipse cx="0" cy="0" rx="8" ry="6" fill="#f5f0e8"/><circle cx="6" cy="-5" r="4" fill="#f5f0e8"/><path d="M8 -8 l3 -3 l1 4Z" fill="#e6a23c"/><circle cx="8" cy="-5.5" r="1" fill="#333"/><path d="M-2 -6 q2 -4 5 0" fill="none" stroke="#d9534f" stroke-width="2"/></g></g>'+
+    '<g fill="#fff" opacity=".8"><circle cx="270" cy="178" r="2"/><circle cx="286" cy="172" r="1.5"/><circle cx="60" cy="180" r="1.8"/></g></svg>';
+  },
+  raindrive:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e4d6b"/><stop offset="1" stop-color="#8a8fa0"/></linearGradient><linearGradient id="awRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5566"/><stop offset="1" stop-color="#242a38"/></linearGradient><clipPath id="awClip"><rect x="18" y="16" width="324" height="120" rx="18"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="#252b3a"/>'+
+    // dashboard bottom
+    '<rect x="0" y="146" width="360" height="54" fill="#1c2230"/><path d="M0 146 Q180 126 360 146 V160 Q180 140 0 160Z" fill="#2b3345"/>'+
+    // windshield
+    '<rect x="10" y="8" width="340" height="136" rx="22" fill="#161b27"/><g clip-path="url(#awClip)"><rect x="18" y="16" width="324" height="120" fill="url(#awSky)"/>'+
+    '<path d="M18 106 Q70 88 130 102 T240 98 T342 104 V136 H18Z" fill="#35445a"/><rect x="18" y="116" width="324" height="20" fill="url(#awRoad)"/>'+
+    '<g fill="#ffe9a8"><circle cx="56" cy="72" r="8" opacity=".85"/><circle cx="310" cy="64" r="8" opacity=".85"/></g><g stroke="#7b8495" stroke-width="3"><path d="M56 80 V106 M310 72 V104"/></g>'+
+    '<g class="aw-car-ahead"><rect x="154" y="106" width="52" height="18" rx="5" fill="#2b3a52"/><rect x="160" y="100" width="38" height="12" rx="4" fill="#405372"/><circle cx="162" cy="118" r="3" fill="#ff5b4d"/><circle cx="198" cy="118" r="3" fill="#ff5b4d"/></g>'+
+    '<g class="aw-car-oncoming"><rect x="264" y="110" width="40" height="15" rx="4" fill="#3a3f52"/><circle cx="268" cy="118" r="3.5" fill="#fff0b0"/><circle cx="300" cy="118" r="3.5" fill="#fff0b0"/></g>'+_awRain(36)+'</g>'+
+    '<g class="aw-wiper" style="transform-origin:86px 136px"><path d="M86 136 L196 72" stroke="#0f131a" stroke-width="5" stroke-linecap="round"/><path d="M96 132 L200 70" stroke="#323b4c" stroke-width="2" stroke-linecap="round"/></g>'+
+    // mirror + ornament
+    '<rect x="128" y="8" width="86" height="22" rx="10" fill="#141822" stroke="#394254" stroke-width="2"/><path d="M166 30 v14" stroke="#7a8496" stroke-width="2"/><g class="aw-sway" style="transform-origin:166px 30px"><circle cx="166" cy="48" r="7" fill="#ffd166"/><circle cx="166" cy="48" r="3" fill="#e07a5f"/></g>'+
+    // dashboard glow + speedo
+    '<circle cx="72" cy="170" r="18" fill="#10141d" stroke="#4a566d" stroke-width="3"/><path d="M72 170 L84 160" stroke="#78d5e8" stroke-width="2.5" stroke-linecap="round"/><circle cx="72" cy="170" r="2.5" fill="#78d5e8"/>'+
+    '<rect x="132" y="162" width="88" height="22" rx="6" fill="#0f1520" stroke="#374356" stroke-width="2"/><rect x="142" y="169" width="40" height="9" rx="2" fill="#63c4d8" opacity=".5"/><circle cx="236" cy="174" r="8" fill="#2b3548"/><circle cx="254" cy="174" r="8" fill="#2b3548"/></svg>';
+  },
+  nightoffice:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2238"/><stop offset="1" stop-color="#0e1324"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1730"/><stop offset="1" stop-color="#2d4268"/></linearGradient><clipPath id="awClip"><rect x="26" y="18" width="308" height="100" rx="8"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/>'+
+    // night window city
+    '<rect x="18" y="10" width="324" height="116" rx="12" fill="#323c52"/><g clip-path="url(#awClip)"><rect x="26" y="18" width="308" height="100" fill="url(#awSky)"/>'+_awStars(18,40)+'<circle cx="286" cy="42" r="15" fill="#fff0c4"/>'+
+    '<g fill="#141f38"><rect x="26" y="66" width="34" height="52"/><rect x="64" y="82" width="28" height="36"/><rect x="96" y="56" width="40" height="62"/><rect x="142" y="76" width="32" height="42"/><rect x="180" y="50" width="36" height="68"/><rect x="222" y="74" width="42" height="44"/><rect x="270" y="62" width="30" height="56"/><rect x="304" y="80" width="30" height="38"/></g>'+
+    '<g fill="#ffd77e"><rect x="104" y="64" width="5" height="6"/><rect x="116" y="76" width="5" height="6"/><rect x="104" y="88" width="5" height="6"/><rect x="188" y="58" width="4" height="5"/><rect x="200" y="70" width="4" height="5"/><rect x="188" y="86" width="4" height="5"/><rect x="230" y="84" width="4" height="5"/><rect x="242" y="96" width="4" height="5"/><rect x="278" y="72" width="4" height="5"/><rect x="70" y="92" width="4" height="4"/><rect x="34" y="76" width="4" height="5"/></g>'+
+    '<g fill="#7fc8ff" opacity=".8"><rect x="126" y="88" width="5" height="6"/><rect x="208" y="84" width="4" height="5"/><rect x="252" y="78" width="4" height="5"/><rect x="314" y="90" width="4" height="5"/></g></g>'+
+    '<rect x="18" y="10" width="324" height="116" rx="12" fill="none" stroke="#323c52" stroke-width="6"/>'+
+    // blinds top
+    '<g stroke="#3d4a65" stroke-width="2" opacity=".8"><path d="M26 20 h308 M26 28 h308 M26 36 h308"/></g>'+
+    // desk + monitor
+    '<rect x="0" y="148" width="360" height="9" fill="#3c2e2c"/><rect x="326" y="157" width="8" height="43" fill="#2c2120"/>'+
+    _awGlow(126,112,54,'#78b8ff',.26)+'<rect x="78" y="94" width="96" height="58" rx="6" fill="#111827" stroke="#4d5e7d" stroke-width="4"/><rect x="84" y="100" width="84" height="46" rx="3" fill="#2d5b8f"/><g fill="#bfe1ff"><rect x="92" y="108" width="38" height="5" rx="2"/><rect x="92" y="119" width="56" height="4" rx="2" opacity=".75"/><rect x="92" y="128" width="44" height="4" rx="2" opacity=".6"/><rect x="92" y="136" width="26" height="4" rx="2" opacity=".45"/></g><rect x="118" y="152" width="16" height="8" fill="#39465d"/><rect x="104" y="160" width="44" height="5" rx="2" fill="#39465d"/>'+
+    '<rect x="72" y="160" width="108" height="10" rx="3" fill="#222c3e"/><g fill="#45526b"><rect x="80" y="163" width="6" height="4"/><rect x="90" y="163" width="6" height="4"/><rect x="100" y="163" width="6" height="4"/><rect x="110" y="163" width="6" height="4"/><rect x="120" y="163" width="6" height="4"/><rect x="130" y="163" width="6" height="4"/><rect x="140" y="163" width="6" height="4"/><rect x="150" y="163" width="6" height="4"/><rect x="160" y="163" width="6" height="4"/></g>'+
+    // chair silhouette
+    '<g fill="#161d2f"><rect x="206" y="120" width="58" height="48" rx="14"/><rect x="218" y="164" width="7" height="36"/><rect x="246" y="164" width="7" height="36"/><rect x="196" y="150" width="78" height="12" rx="6"/></g>'+
+    // lamp + coffee
+    _awGlow(296,120,44,'#ffcf85',.3)+'<path d="M284 136 l8 -24 h24 l8 24Z" fill="#e0a95b"/><rect x="300" y="136" width="4" height="14" fill="#8a6a4b"/><ellipse cx="302" cy="151" rx="14" ry="3" fill="#8a6a4b"/>'+
+    '<path d="M264 140 h18 v10 a9 9 0 0 1 -18 0Z" fill="#efe3d0"/>'+_awSteam(273,135,3,.55)+
+    // wall clock
+    '<circle cx="336" cy="36" r="15" fill="#e8dcc6" stroke="#4b566e" stroke-width="3"/><path class="aw-tick" d="M336 36 V26 M336 36 L342 40" stroke="#3a4054" stroke-width="2" stroke-linecap="round"/></svg>';
+  },
+  kettle:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a35"/><stop offset="1" stop-color="#2b211f"/></linearGradient><clipPath id="awClip"><rect x="24" y="22" width="86" height="62" rx="6"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="152" width="360" height="48" fill="#3a2a25"/>'+
+    // window with night
+    '<rect x="18" y="16" width="98" height="74" rx="8" fill="#6b4e3a"/><rect x="24" y="22" width="86" height="62" rx="6" fill="#17213b"/><g clip-path="url(#awClip)">'+_awStars(10,60)+'<path d="M24 66 Q50 54 66 62 T110 58 V84 H24Z" fill="#263451"/><path d="M54 22 v62 M24 52 h86" stroke="#6b4e3a" stroke-width="3"/></g>'+
+    // shelf
+    '<rect x="130" y="42" width="120" height="7" rx="2" fill="#6e4d37"/><rect x="144" y="26" width="14" height="16" rx="3" fill="#c95d4d"/><rect x="162" y="28" width="12" height="14" rx="2" fill="#d9b06a"/><circle cx="204" cy="34" r="8" fill="#d7c6a8"/><path d="M198 34 h12" stroke="#9b8468" stroke-width="2"/>'+
+    // stove
+    '<rect x="108" y="106" width="168" height="88" rx="8" fill="#2a2d35"/><rect x="96" y="96" width="192" height="14" rx="5" fill="#444a56"/><rect x="132" y="126" width="120" height="58" rx="8" fill="#15171d"/>'+
+    _awGlow(192,158,58,'#ff7f32',.45)+'<g transform="translate(192,166)">'+_awFlames(0,0,1.05)+'</g><rect x="150" y="166" width="84" height="8" rx="4" fill="#5b3325"/>'+
+    // kettle on top
+    '<ellipse cx="184" cy="96" rx="40" ry="25" fill="#c9d0d6"/><ellipse cx="184" cy="86" rx="28" ry="14" fill="#e3e8ec"/><ellipse cx="184" cy="78" rx="22" ry="8" fill="#b6bec7"/><circle cx="184" cy="68" r="6" fill="#4a4f58"/>'+
+    '<path d="M216 92 Q238 88 240 70 L226 68 Q226 82 212 84Z" fill="#aeb7c0"/><path d="M150 86 Q128 84 128 102" fill="none" stroke="#9aa4ad" stroke-width="6" stroke-linecap="round"/>'+
+    '<g transform="translate(238,64)">'+_awSteam(0,0,6,1.25)+'</g>'+_awSteam(230,58,4,1.1)+
+    // cat sleeping left bottom
+    '<g transform="translate(58,170)"><g class="aw-breathe"><ellipse cx="0" cy="0" rx="30" ry="16" fill="#d99558"/><circle cx="-24" cy="-4" r="13" fill="#e2a466"/><path d="M-33 -12 l-2 -12 l10 6 M-24 -14 l2 -11 l8 8" fill="#d99558"/><path d="M-8 4 q18 8 30 -2" fill="none" stroke="#b9743e" stroke-width="4" stroke-linecap="round"/><path d="M-30 -4 q2 2 4 0 M-22 -4 q2 2 4 0" stroke="#5e3a29" stroke-width="1.5" fill="none"/><path d="M-26 1 q2 2 4 0" stroke="#8c5a44" stroke-width="1.2" fill="none"/></g></g>'+
+    // hanging utensils
+    '<g stroke="#9ca3ad" stroke-width="3" stroke-linecap="round"><path d="M300 0 V34"/><ellipse cx="300" cy="46" rx="10" ry="14" fill="none"/><path d="M330 0 V42"/><rect x="324" y="42" width="12" height="22" rx="4" fill="none"/></g>'+
+    '<ellipse cx="300" cy="184" rx="42" ry="10" fill="#744c3a"/></svg>';
+  },
+  oldstudy:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4635"/><stop offset="1" stop-color="#2e231c"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17233f"/><stop offset="1" stop-color="#354f75"/></linearGradient><clipPath id="awClip"><rect x="196" y="26" width="86" height="76" rx="6"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="164" width="360" height="36" fill="#241a16"/>'+
+    // bookshelf left
+    '<rect x="0" y="8" width="112" height="156" fill="#3e2b21"/><g stroke="#5c4030" stroke-width="3"><path d="M0 50 h112 M0 92 h112 M0 134 h112"/></g>'+
+    '<g><rect x="8" y="22" width="10" height="26" fill="#b55c4b"/><rect x="20" y="18" width="9" height="30" fill="#d4af6a"/><rect x="31" y="24" width="11" height="24" fill="#6b8eaa"/><rect x="44" y="20" width="9" height="28" fill="#9878b8"/><rect x="55" y="22" width="10" height="26" fill="#77966e"/><rect x="67" y="18" width="8" height="30" fill="#d9c39e"/><rect x="77" y="24" width="11" height="24" fill="#b55c4b"/><rect x="90" y="21" width="9" height="27" fill="#d4af6a"/></g>'+
+    '<g><rect x="8" y="62" width="9" height="28" fill="#d9c39e"/><rect x="19" y="64" width="10" height="26" fill="#6b8eaa"/><rect x="31" y="60" width="9" height="30" fill="#b55c4b"/><rect x="42" y="63" width="10" height="27" fill="#77966e"/><rect x="54" y="61" width="9" height="29" fill="#d4af6a"/><rect x="65" y="64" width="11" height="26" fill="#9878b8"/><rect x="78" y="62" width="9" height="28" fill="#b55c4b"/><rect x="89" y="65" width="10" height="25" fill="#d9c39e"/></g>'+
+    // window right
+    '<rect x="186" y="16" width="106" height="96" rx="8" fill="#8a6b4c"/><rect x="196" y="26" width="86" height="76" rx="6" fill="url(#awSky)"/><g clip-path="url(#awClip)">'+_awStars(12,70)+'<circle cx="252" cy="46" r="14" fill="#fff1c4"/><path d="M196 90 Q220 78 246 88 T282 84 V102 H196Z" fill="#263652"/><path d="M239 26 v76 M196 64 h86" stroke="#8a6b4c" stroke-width="3"/></g>'+
+    // desk with open book, candle, inkwell
+    '<rect x="88" y="136" width="220" height="10" rx="3" fill="#6a4a32"/><rect x="100" y="146" width="8" height="54" fill="#4a3222"/><rect x="288" y="146" width="8" height="54" fill="#4a3222"/>'+
+    // open book with flipping pages
+    '<path d="M136 136 q44 -14 88 0 v-4 q-44 -12 -88 0Z" fill="#d9c19a"/><g transform="translate(180,134)"><g class="aw-page"><path d="M0 0 Q-22 -10 -44 -4 V-26 Q-22 -32 0 -22Z" fill="#f4e8cf"/><path d="M0 0 Q22 -10 44 -4 V-26 Q22 -32 0 -22Z" fill="#fff6e3"/></g></g>'+
+    _awGlow(118,122,42,'#ffd27a',.34)+'<rect x="116" y="112" width="6" height="24" fill="#e8d5ad"/><ellipse cx="119" cy="108" rx="3.5" ry="7" fill="#ffd676" class="aw-dance"/><rect x="112" y="134" width="14" height="4" rx="2" fill="#a8844f"/>'+
+    '<path d="M242 126 l6 -22 l5 1 l-5 22Z" fill="#f3ead7"/><ellipse cx="249" cy="126" rx="12" ry="6" fill="#2f3a48"/><rect x="244" y="124" width="10" height="6" rx="2" fill="#43536b"/>'+
+    // quill + scroll
+    '<path d="M258 132 Q280 96 300 84 Q292 108 264 134Z" fill="#f5eedc"/><path d="M260 132 Q280 106 298 86" stroke="#b7a98e" stroke-width="1.5" fill="none"/>'+
+    '<g fill="#e8d8b8"><rect x="156" y="150" width="60" height="10" rx="5"/><rect x="164" y="160" width="48" height="8" rx="4" fill="#d8c39d"/></g>'+
+    '<g class="aw-mote" fill="#ffeab0"><circle cx="154" cy="104" r="1.5"/><circle cx="178" cy="88" r="1.2"/><circle cx="272" cy="112" r="1.4"/><circle cx="226" cy="72" r="1.2"/></g>'+
+    // armchair left edge
+    '<path d="M0 118 h40 q14 0 14 16 v36 H0Z" fill="#7c4a3a"/><path d="M0 126 h28 v34 H0Z" fill="#925845"/></svg>';
+  },
+  cityrain:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14152e"/><stop offset=".6" stop-color="#2e2352"/><stop offset="1" stop-color="#4a2d5e"/></linearGradient><linearGradient id="awStreet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252144"/><stop offset="1" stop-color="#0e1024"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/>'+_awStars(12,34)+
+    // skyline
+    '<g fill="#191c3a"><rect x="0" y="74" width="34" height="78"/><rect x="38" y="52" width="30" height="100"/><rect x="72" y="84" width="26" height="68"/><rect x="102" y="34" width="42" height="118"/><rect x="148" y="72" width="30" height="80"/><rect x="182" y="48" width="38" height="104"/><rect x="224" y="88" width="28" height="64"/><rect x="256" y="40" width="40" height="112"/><rect x="300" y="70" width="26" height="82"/><rect x="330" y="54" width="30" height="98"/></g>'+
+    // lit windows
+    '<g fill="#ffcf78"><rect x="108" y="44" width="5" height="7"/><rect x="120" y="58" width="5" height="7"/><rect x="132" y="46" width="5" height="7"/><rect x="108" y="76" width="5" height="7"/><rect x="132" y="90" width="5" height="7"/><rect x="190" y="60" width="4" height="6"/><rect x="204" y="74" width="4" height="6"/><rect x="190" y="96" width="4" height="6"/><rect x="264" y="54" width="5" height="7"/><rect x="280" y="70" width="5" height="7"/><rect x="264" y="92" width="5" height="7"/><rect x="48" y="64" width="4" height="6"/><rect x="338" y="68" width="4" height="6"/><rect x="16" y="90" width="4" height="6"/></g>'+
+    '<g fill="#6fd2ff" opacity=".85"><rect x="120" y="90" width="4" height="6"/><rect x="202" y="52" width="4" height="6"/><rect x="286" y="56" width="4" height="6"/><rect x="340" y="92" width="4" height="6"/></g>'+
+    // neon signs
+    '<g class="aw-neon"><rect x="80" y="96" width="10" height="34" rx="3" fill="#ff5f9e"/><rect x="158" y="88" width="8" height="28" rx="3" fill="#4fe3ff"/><rect x="230" y="100" width="12" height="8" rx="3" fill="#ffd45e"/><rect x="312" y="90" width="8" height="26" rx="3" fill="#b48cff"/></g>'+
+    // street + wet reflections
+    '<rect y="150" width="360" height="50" fill="url(#awStreet)"/>'+
+    '<g opacity=".35"><rect x="84" y="158" width="5" height="32" fill="#ff5f9e"/><rect x="160" y="160" width="4" height="28" fill="#4fe3ff"/><rect x="236" y="156" width="6" height="34" fill="#ffd45e"/><rect x="314" y="160" width="4" height="28" fill="#b48cff"/></g>'+
+    // cars moving
+    '<g class="aw-car1"><rect x="40" y="144" width="62" height="16" rx="6" fill="#212b4d"/><rect x="50" y="138" width="36" height="11" rx="4" fill="#31436e"/><circle cx="46" cy="156" r="3" fill="#ffefb0"/><circle cx="96" cy="156" r="3" fill="#ff5b5b"/></g>'+
+    '<g class="aw-car2"><rect x="250" y="148" width="56" height="14" rx="5" fill="#2b2347"/><circle cx="256" cy="156" r="3" fill="#ffefb0"/><circle cx="300" cy="156" r="3" fill="#ff5b5b"/></g>'+
+    // umbrella person
+    '<g transform="translate(170,160)"><g class="aw-breathe"><path d="M-20 0 Q0 -24 20 0Z" fill="#ffd166"/><path d="M0 0 v16" stroke="#ffd166" stroke-width="2"/><circle cx="0" cy="16" r="4" fill="#2c2a44"/><rect x="-6" y="20" width="12" height="20" rx="5" fill="#59607e"/></g></g>'+
+    _awRain(44,'rgba(190,220,255,.56)')+
+    '<g fill="none" stroke="rgba(190,225,255,.5)" stroke-width="1.5"><ellipse class="aw-ripple" cx="70" cy="180" rx="12" ry="4"/><ellipse class="aw-ripple" cx="210" cy="176" rx="10" ry="3" style="animation-delay:-1.2s"/><ellipse class="aw-ripple" cx="300" cy="186" rx="14" ry="4.5" style="animation-delay:-.6s"/></g></svg>';
+  },
+  fireside:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34282d"/><stop offset="1" stop-color="#1e171c"/></linearGradient><clipPath id="awClip"><rect x="30" y="26" width="84" height="72" rx="6"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="160" width="360" height="40" fill="#2a1e21"/>'+
+    // snowy window left
+    '<rect x="22" y="18" width="100" height="88" rx="9" fill="#735a48"/><rect x="30" y="26" width="84" height="72" rx="6" fill="#243653"/><g clip-path="url(#awClip)">'+_awSnow(20)+'<path d="M30 98 L52 80 L68 92 L88 78 L104 90 L114 84 V100 H30Z" fill="#dbe8f5"/><path d="M56 26 v72 M30 62 h84" stroke="#735a48" stroke-width="3"/></g>'+
+    // fireplace right
+    '<rect x="162" y="34" width="178" height="156" rx="8" fill="#6a5a52"/><g stroke="#7d6d63" stroke-width="2" opacity=".7"><path d="M162 70 h178 M204 34 v30 M252 34 v30 M300 34 v30"/></g><rect x="194" y="82" width="112" height="108" rx="12" fill="#201719"/><rect x="150" y="28" width="202" height="13" rx="4" fill="#8d7768"/>'+
+    _awGlow(250,144,86,'#ff7f2f',.42)+'<g transform="translate(250,160)">'+_awFlames(0,0,1.5)+'</g>'+
+    '<rect x="206" y="164" width="88" height="12" rx="6" fill="#4f2e21"/><rect x="216" y="156" width="68" height="10" rx="5" fill="#75452d"/>'+
+    // mantel decor
+    '<rect x="176" y="18" width="11" height="12" rx="2" fill="#c55b4b"/><rect x="192" y="20" width="9" height="10" rx="2" fill="#6f96a8"/><circle cx="326" cy="20" r="9" fill="#d8c3a2"/><path d="M318 20 h16" stroke="#a88d6a" stroke-width="2"/>'+
+    // armchair left with open book
+    '<path d="M26 122 h78 q18 0 18 20 v42 H12 v-42 q0 -20 14 -20Z" fill="#7c4650"/><path d="M36 132 h58 v44 H36Z" fill="#965b64"/><rect x="20" y="150" width="94" height="22" rx="10" fill="#8d525b"/><path d="M58 144 q18 -9 36 0 l-18 9Z" fill="#f4e7cf"/><path d="M76 144 v9" stroke="#c9b48e" stroke-width="1.5"/>'+
+    // side table mug + rug
+    '<rect x="132" y="138" width="34" height="8" rx="3" fill="#6a4a38"/><rect x="146" y="146" width="5" height="48" fill="#52382a"/>'+
+    '<path d="M136 126 h20 v10 a10 10 0 0 1 -20 0Z" fill="#f1e3d0"/>'+_awSteam(146,121,3,.62)+
+    '<ellipse cx="126" cy="184" rx="122" ry="12" fill="#5a3a40"/><ellipse cx="126" cy="184" rx="96" ry="8" fill="#6d4850" opacity=".7"/>'+
+    // floating embers
+    '<g fill="#ffb14d"><circle class="aw-ember" cx="230" cy="104" r="2"/><circle class="aw-ember" cx="262" cy="92" r="1.6" style="animation-delay:-1.3s"/><circle class="aw-ember" cx="286" cy="110" r="1.8" style="animation-delay:-2.2s"/></g></svg>';
+  },
+  tideshore:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8fc4"/><stop offset=".5" stop-color="#f3b7a0"/><stop offset="1" stop-color="#ffd699"/></linearGradient><linearGradient id="awSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fa4c7"/><stop offset="1" stop-color="#1e628a"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/>'+_awGlow(270,86,52,'#fff0bd',.62)+'<circle cx="270" cy="86" r="22" fill="#fff0bd"/>'+_awCloud(74,30,.8,.6,10)+_awBirds(150,48,.7,'#5d6379',9)+_awBirds(190,36,.5,'#5d6379',11)+
+    '<rect y="110" width="360" height="90" fill="url(#awSea)"/>'+
+    '<path class="aw-sunpath" d="M260 116 h22 l-6 52 h-10 Z" fill="#ffe8ae" opacity=".4"/>'+
+    _awWave('M0 118 Q34 109 68 118 T136 118 T204 118 T272 118 T340 118 T408 118 V200 H0Z','#80cfe0',.55,4.8,0)+
+    _awWave('M0 132 Q40 122 80 132 T160 132 T240 132 T320 132 T400 132 V200 H0Z','#4fa2c2',.62,5.6,-1.4)+
+    _awWave('M0 150 Q32 138 64 150 T128 150 T192 150 T256 150 T320 150 T384 150 V200 H0Z','#2d7ca3',.76,4.4,-2.3)+
+    // lighthouse cliff right
+    '<path d="M282 150 Q306 112 360 124 V200 H270Z" fill="#5d6f62"/><path d="M282 150 Q312 130 360 142 V200 H278Z" fill="#4b5a51"/>'+
+    '<rect x="322" y="58" width="18" height="58" fill="#f3ead7"/><rect x="322" y="72" width="18" height="10" fill="#d95f4f"/><rect x="322" y="94" width="18" height="10" fill="#d95f4f"/><rect x="318" y="52" width="26" height="8" rx="2" fill="#6d7782"/><rect x="320" y="34" width="22" height="18" rx="3" fill="#fff1ad"/>'+
+    '<g class="aw-beam"><path d="M320 44 L230 16 L230 72Z" fill="#fff3b0" opacity=".32"/></g>'+_awGlow(331,42,30,'#ffe89a',.5)+
+    // shore + grass + shells left
+    '<path d="M0 166 Q72 150 152 168 T250 172 L262 200 H0Z" fill="#e8cb99"/><path d="M0 178 Q70 164 146 180 T246 184 L252 200 H0Z" fill="#d6b27d"/>'+
+    '<g stroke="#6d8f5a" stroke-width="2" fill="none"><path d="M22 176 q-2 -16 -8 -24"/><path d="M30 176 q4 -18 2 -28"/><path d="M40 177 q8 -14 12 -20"/></g>'+
+    '<path d="M92 184 q7 -8 14 0 q-7 6 -14 0Z" fill="#fff0dc"/><circle cx="128" cy="176" r="3" fill="#f6dfc4"/><path d="M186 180 q5 -6 10 0" fill="none" stroke="#fff2dd" stroke-width="2.5"/>'+
+    // small boat
+    '<g transform="translate(132,114)"><g class="aw-bob"><path d="M0 0 h26 l-5 8 h-16Z" fill="#5b4638"/><path d="M13 -2 v-18 l12 18Z" fill="#fff4df"/></g></g></svg>';
+  },
+  summernoon:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3ee"/><stop offset=".65" stop-color="#cbeaf8"/><stop offset="1" stop-color="#fff0bf"/></linearGradient><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e6c8"/><stop offset="1" stop-color="#d9bf96"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/>'+
+    // big open window with summer outside
+    '<rect x="22" y="14" width="186" height="116" rx="10" fill="#b48a5d"/><rect x="30" y="22" width="170" height="100" rx="6" fill="url(#awSky)"/><g clip-path="inset(0)">'+
+    _awGlow(170,34,34,'#fff6ae',.72)+'<circle cx="170" cy="34" r="18" fill="#fff6b8"/>'+_awCloud(74,38,.65,.8,9)+
+    '<path d="M30 112 Q70 84 112 102 T160 96 T200 106 V122 H30Z" fill="#8fcf7c"/><path d="M30 118 Q80 100 130 114 T200 110 V122 H30Z" fill="#6bb365"/>'+
+    '<g fill="#3e8a58"><ellipse cx="120" cy="92" rx="24" ry="20"/><rect x="116" y="104" width="8" height="18" fill="#6d4c34"/><ellipse cx="94" cy="96" rx="18" ry="15"/><rect x="91" y="106" width="6" height="16" fill="#6d4c34"/></g>'+
+    '</g><rect x="112" y="22" width="4" height="100" fill="#b48a5d"/><rect x="30" y="70" width="170" height="4" fill="#b48a5d"/>'+
+    // sheer curtain swaying
+    '<g class="aw-curtain" style="transform-origin:200px 20px"><path d="M198 20 Q214 54 204 94 Q214 112 198 122 L216 122 Q226 96 216 62 Q224 38 216 20Z" fill="#fff8ea" opacity=".85"/></g>'+
+    // desk right with fan and lemonade
+    '<rect x="220" y="142" width="140" height="10" rx="4" fill="#a97b53"/><rect x="232" y="152" width="8" height="48" fill="#8a6241"/><rect x="340" y="152" width="8" height="48" fill="#8a6241"/>'+
+    // fan
+    '<rect x="258" y="118" width="6" height="24" fill="#8a98a6"/><ellipse cx="261" cy="142" rx="16" ry="5" fill="#73818f"/><circle cx="261" cy="102" r="24" fill="#e9f2f5" stroke="#9aa9b6" stroke-width="4"/><g class="aw-spin" style="transform-origin:261px 102px"><g fill="#8fc3d1"><ellipse cx="261" cy="86" rx="6" ry="13"/><ellipse cx="277" cy="110" rx="13" ry="6"/><ellipse cx="245" cy="110" rx="13" ry="6"/><ellipse cx="261" cy="112" rx="6" ry="10" opacity=".7"/></g></g><circle cx="261" cy="102" r="5" fill="#6b97a6"/>'+
+    // lemonade glass
+    '<path d="M316 112 h26 l-4 32 h-18Z" fill="#fff3c4" opacity=".85"/><path d="M318 120 h22 l-3 22 h-16Z" fill="#ffd85e" opacity=".9"/><rect x="324" y="116" width="7" height="7" rx="2" fill="#fff" opacity=".8"/><rect x="332" y="124" width="6" height="6" rx="2" fill="#fff" opacity=".8"/><path d="M324 104 l8 30" stroke="#e2574c" stroke-width="3" stroke-linecap="round"/><path d="M326 112 q10 -10 20 -3 q-12 5 -20 3Z" fill="#ffd94f"/><ellipse cx="329" cy="146" rx="19" ry="4" fill="#fff" opacity=".7"/>'+
+    // sunflower vase
+    '<path d="M296 132 q4 10 0 20 h18 q-4 -10 0 -20Z" fill="#6da5c4"/><path d="M305 132 V96" stroke="#4f8f54" stroke-width="3"/><g class="aw-sway" style="transform-origin:305px 132px"><circle cx="305" cy="88" r="12" fill="#ffd24a"/><circle cx="305" cy="88" r="6" fill="#8a5a2d"/><g fill="#ffd24a"><ellipse cx="305" cy="72" rx="4" ry="7"/><ellipse cx="305" cy="104" rx="4" ry="7"/><ellipse cx="289" cy="88" rx="7" ry="4"/><ellipse cx="321" cy="88" rx="7" ry="4"/><ellipse cx="294" cy="77" rx="6" ry="4" transform="rotate(-45 294 77)"/><ellipse cx="316" cy="77" rx="6" ry="4" transform="rotate(45 316 77)"/><ellipse cx="294" cy="99" rx="6" ry="4" transform="rotate(45 294 99)"/><ellipse cx="316" cy="99" rx="6" ry="4" transform="rotate(-45 316 99)"/></g></g>'+
+    // sunlight ray
+    '<path class="aw-ray" d="M60 22 L140 22 L210 146 L120 146Z" fill="#fff6c8" opacity=".16"/></svg>';
+  },
+  forestdawn:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c889"/><stop offset=".45" stop-color="#cfe3b2"/><stop offset="1" stop-color="#78ad7e"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/>'+_awGlow(278,62,56,'#fff0a8',.65)+'<circle cx="278" cy="62" r="24" fill="#fff3bd"/>'+
+    '<g fill="#ffe9b0" opacity=".22"><path d="M278 62 L150 200 H40Z"/><path d="M278 62 L260 200 H168Z"/><path d="M278 62 L360 170 V200 H330Z"/></g>'+
+    _awBirds(150,46,.7,'#5a665c',9)+_awBirds(196,34,.5,'#5a665c',11)+
+    // distant pines
+    '<g fill="#7ba983" opacity=".75"><path d="M30 140 l16 -42 l16 42Z"/><path d="M58 142 l20 -54 l20 54Z"/><path d="M98 140 l15 -38 l15 38Z"/><path d="M210 140 l18 -46 l18 46Z"/><path d="M248 142 l16 -40 l16 40Z"/><path d="M312 140 l18 -46 l18 46Z"/></g>'+
+    // ground + stream
+    '<path d="M0 138 Q90 122 180 136 T360 132 V200 H0Z" fill="#7cb682"/><path d="M0 158 Q90 144 180 158 T360 154 V200 H0Z" fill="#5a986a"/>'+
+    '<path d="M112 154 Q180 142 252 156 L286 200 H92Z" fill="#a8dcea"/><path d="M132 162 Q186 152 236 164 L254 200 H116Z" fill="#7fc4dc" opacity=".8"/>'+
+    '<g stroke="#fff" stroke-width="1.5" opacity=".55"><path d="M142 168 h32"/><path d="M188 174 h28"/><path d="M164 184 h30"/></g>'+
+    // mist bands
+    '<g class="aw-mist" fill="#fff" opacity=".35"><ellipse cx="90" cy="128" rx="80" ry="10"/><ellipse cx="240" cy="122" rx="90" ry="9"/></g>'+
+    // forest trees foreground left/right
+    '<g fill="#2f6b52"><rect x="18" y="72" width="10" height="104"/><path d="M13 112 l10 -38 l10 38Z"/><path d="M9 134 l14 -42 l14 42Z"/><rect x="326" y="58" width="12" height="118"/><path d="M320 100 l12 -40 l12 40Z"/><path d="M316 128 l16 -44 l16 44Z"/></g>'+
+    '<g fill="#3e8560"><ellipse cx="38" cy="56" rx="34" ry="24"/><ellipse cx="60" cy="40" rx="24" ry="18"/><ellipse cx="322" cy="44" rx="32" ry="22"/><ellipse cx="300" cy="30" rx="20" ry="15"/></g>'+
+    // deer silhouette
+    '<g transform="translate(66,150)"><g class="aw-deer"><ellipse cx="0" cy="0" rx="20" ry="11" fill="#7a553c"/><path d="M14 -2 L22 -22 L30 -24 L30 -16 L24 -15 L20 -2Z" fill="#7a553c"/><path d="M26 -24 l-5 -10 m5 10 l6 -9 m-4 5 l-6 -6" stroke="#7a553c" stroke-width="2.5" stroke-linecap="round"/><path d="M-10 8 v14 M8 8 v14 M-16 4 v16 M12 4 v16" stroke="#6b4a35" stroke-width="3.5" stroke-linecap="round"/></g></g>'+
+    // fireflies
+    '<g class="aw-mote" fill="#fff2a0"><circle cx="150" cy="112" r="2"/><circle cx="214" cy="96" r="1.6"/><circle cx="282" cy="120" r="1.8"/><circle cx="118" cy="90" r="1.4"/></g></svg>';
+  },
+  ferrydeck:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cccf0"/><stop offset=".65" stop-color="#d8eef8"/><stop offset="1" stop-color="#ffebc4"/></linearGradient><linearGradient id="awSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58acd4"/><stop offset="1" stop-color="#1f668f"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awSky)"/>'+_awCloud(80,28,.9,.88,10)+_awCloud(196,42,.65,.65,12)+_awBirds(144,54,.7,'#56667c',8)+_awBirds(190,40,.5,'#56667c',10)+
+    // distant island
+    '<path d="M20 112 Q62 86 116 112Z" fill="#80a9a0"/><path d="M232 110 Q286 78 350 110Z" fill="#739c98"/>'+
+    '<rect y="108" width="360" height="92" fill="url(#awSea)"/>'+
+    _awWave('M0 112 Q34 104 68 112 T136 112 T204 112 T272 112 T340 112 T408 112 V200 H0Z','#8bd0e8',.55,4.5,0)+
+    _awWave('M0 128 Q40 118 80 128 T160 128 T240 128 T320 128 T400 128 V200 H0Z','#459bc6',.66,5.2,-1.2)+
+    _awWave('M0 146 Q32 136 64 146 T128 146 T192 146 T256 146 T320 146 T384 146 V200 H0Z','#2a749f',.8,4.2,-2)+
+    // ferry deck foreground
+    '<path d="M0 154 L360 146 V200 H0Z" fill="#e9edf0"/><path d="M0 154 L360 146 V154 L0 162Z" fill="#cfd6dc"/>'+
+    // funnel right with smoke
+    '<rect x="286" y="72" width="26" height="46" rx="3" fill="#d95f4f"/><rect x="286" y="84" width="26" height="8" fill="#f6f1e8"/><rect x="282" y="68" width="34" height="8" rx="3" fill="#4b5563"/>'+
+    '<g><circle class="aw-puff" cx="298" cy="60" r="7" fill="#f4f6f8"/><circle class="aw-puff" cx="302" cy="50" r="9" fill="#eef1f4" style="animation-delay:-1.2s"/><circle class="aw-puff" cx="296" cy="40" r="11" fill="#e9edf1" style="animation-delay:-2.4s"/></g>'+
+    // flag pole
+    '<rect x="62" y="60" width="4" height="88" fill="#8a5b3c"/><path class="aw-flag" d="M66 64 Q88 56 108 66 Q88 76 66 78Z" fill="#f26d5b"/>'+
+    // railing
+    '<g stroke="#f8fafc" stroke-width="5" stroke-linecap="round"><path d="M0 150 H360"/><path d="M0 176 H360"/><path d="M30 150 V200 M94 150 V200 M158 150 V200 M222 150 V200 M286 150 V200 M350 150 V200"/></g>'+
+    '<g stroke="#aeb8c2" stroke-width="1.5" opacity=".7"><path d="M0 160 H360 M0 168 H360"/></g>'+
+    // lifebuoy
+    '<circle cx="126" cy="170" r="15" fill="none" stroke="#f26d5b" stroke-width="7"/><circle cx="126" cy="170" r="15" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="9 14"/></svg>';
+  },
+  sleepcar:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3352"/><stop offset="1" stop-color="#191d33"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1631"/><stop offset="1" stop-color="#2a4068"/></linearGradient><clipPath id="awClip"><rect x="176" y="30" width="152" height="92" rx="10"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="158" width="360" height="42" fill="#1e2238"/>'+
+    // bunk bed left
+    '<rect x="0" y="96" width="16" height="104" fill="#5d4b5e"/><rect x="0" y="96" width="164" height="10" fill="#75607a"/><rect x="8" y="106" width="150" height="32" rx="8" fill="#d8c8d4"/><rect x="16" y="94" width="46" height="22" rx="9" fill="#f0e4d8"/>'+
+    '<path d="M40 108 q44 -12 112 0 v26 q-56 8 -112 0Z" fill="#6f7fc7"/><path d="M56 108 q30 -8 64 0 v20 q-34 5 -64 0Z" fill="#8b9bdb" opacity=".7"/><path class="aw-breathe" d="M100 110 q20 -8 38 0 v18 q-20 6 -38 0Z" fill="#a7b5e8" opacity=".7"/>'+
+    '<rect x="0" y="142" width="164" height="8" fill="#75607a"/><rect x="0" y="150" width="154" height="28" rx="8" fill="#c9bac8"/><rect x="14" y="146" width="40" height="19" rx="8" fill="#f0e4d8"/>'+
+    // window with moving night landscape
+    '<rect x="166" y="20" width="172" height="112" rx="14" fill="#a390a8"/><rect x="176" y="30" width="152" height="92" rx="10" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)">'+_awStars(12,60)+'<circle cx="294" cy="58" r="16" fill="#fff1c6"/>'+
+    '<g class="aw-train-scroll"><path d="M-10 98 L28 82 L64 94 L100 78 L140 96 L182 80 L222 96 L260 84 L300 100 L340 88 L380 98 V124 H-10Z" fill="#15233e"/><g fill="#22365a"><path d="M32 98 l12 -22 l12 22Z"/><path d="M96 100 l14 -26 l14 26Z"/><path d="M170 100 l12 -20 l12 20Z"/><path d="M244 98 l14 -24 l14 24Z"/></g><g fill="#ffd98a"><circle cx="58" cy="96" r="2"/><circle cx="126" cy="100" r="2"/><circle cx="198" cy="96" r="2"/><circle cx="276" cy="98" r="2"/></g></g>'+
+    '</g><rect x="248" y="30" width="4" height="92" fill="#a390a8"/>'+
+    '<g class="aw-curtain" style="transform-origin:176px 30px"><path d="M176 30 Q190 60 180 96 Q190 114 176 122 L194 122 Q202 92 192 62 Q200 44 192 30Z" fill="#5c4d6b"/></g>'+
+    '<g class="aw-curtain" style="transform-origin:328px 30px;animation-delay:-2s"><path d="M328 30 Q314 60 324 96 Q314 114 328 122 L310 122 Q302 92 312 62 Q304 44 312 30Z" fill="#5c4d6b"/></g>'+
+    // small table + reading lamp + book
+    '<rect x="174" y="140" width="160" height="8" rx="3" fill="#57485e"/><rect x="190" y="148" width="7" height="52" fill="#40354a"/><rect x="314" y="148" width="7" height="52" fill="#40354a"/>'+
+    _awGlow(212,122,34,'#ffd38a',.34)+'<path d="M202 136 l6 -14 h14 l6 14Z" fill="#e8b869"/><rect x="212" y="136" width="4" height="8" fill="#8f6e4f"/><ellipse cx="214" cy="144" rx="12" ry="3" fill="#8f6e4f"/>'+
+    '<path d="M264 134 q20 -8 40 0 l-4 8 h-32Z" fill="#f2e5d2"/><path d="M284 134 v8" stroke="#c7b18c" stroke-width="1.5"/>'+
+    // suitcase
+    '<rect x="168" y="164" width="32" height="24" rx="4" fill="#8b5e6b"/><rect x="176" y="158" width="16" height="8" rx="3" fill="none" stroke="#6e4752" stroke-width="3"/><path d="M178 164 v24 M190 164 v24" stroke="#6e4752" stroke-width="2"/></svg>';
+  },
+  sparoom:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5c5a"/><stop offset="1" stop-color="#203a3c"/></linearGradient><linearGradient id="awWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e3de"/><stop offset="1" stop-color="#4b9da6"/></linearGradient></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/>'+
+    // bamboo left
+    '<g stroke="#6da46f" stroke-width="7" stroke-linecap="round" opacity=".85"><path d="M20 200 V34"/><path d="M38 200 V60"/><path d="M54 200 V24"/></g><g stroke="#4d7e55" stroke-width="2"><path d="M14 66 h12 M14 108 h12 M14 150 h12 M32 96 h12 M32 140 h12 M48 58 h12 M48 104 h12 M48 148 h12"/></g>'+
+    '<g fill="#85bd82"><ellipse cx="30" cy="42" rx="16" ry="5" transform="rotate(-28 30 42)"/><ellipse cx="50" cy="30" rx="16" ry="5" transform="rotate(24 50 30)"/><ellipse cx="44" cy="72" rx="14" ry="4" transform="rotate(-24 44 72)"/></g>'+
+    // wooden tub
+    _awGlow(190,110,80,'#ffd79a',.14)+
+    '<path d="M92 110 h196 q-8 76 -98 76 q-90 0 -98 -76Z" fill="#8b5f3c"/><path d="M104 114 h172 q-8 64 -86 64 q-78 0 -86 -64Z" fill="#a9784c"/>'+
+    '<g stroke="#7a5034" stroke-width="2.5" opacity=".8"><path d="M112 122 v56 M142 118 v64 M190 116 v68 M238 118 v64 M268 122 v56"/></g>'+
+    '<ellipse cx="190" cy="110" rx="98" ry="26" fill="#c49a66"/><ellipse cx="190" cy="110" rx="86" ry="20" fill="url(#awWater)"/>'+
+    '<g fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"><ellipse class="aw-ripple" cx="190" cy="110" rx="30" ry="6"/><ellipse class="aw-ripple" cx="190" cy="110" rx="52" ry="10" style="animation-delay:-1.3s"/><ellipse class="aw-ripple" cx="190" cy="110" rx="70" ry="14" style="animation-delay:-2.4s"/></g>'+
+    _awSteam(168,98,5,1.15)+'<g transform="translate(214,96)">'+_awSteam(0,0,4,1.1)+'</g>'+
+    // waterfall spout right
+    '<rect x="290" y="46" width="8" height="44" rx="3" fill="#c9b386"/><path d="M294 86 Q300 100 288 116" fill="none" stroke="#b9eef2" stroke-width="6" stroke-linecap="round" opacity=".85"/><path d="M294 90 Q304 102 294 114" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>'+
+    // zen stones + candles right bottom
+    '<ellipse cx="320" cy="178" rx="28" ry="9" fill="#536f70"/><ellipse cx="318" cy="166" rx="18" ry="10" fill="#6f8c8e"/><ellipse cx="322" cy="154" rx="13" ry="8" fill="#89a5a6"/><ellipse cx="318" cy="145" rx="8" ry="6" fill="#a6bfc0"/>'+
+    '<rect x="286" y="184" width="12" height="16" rx="3" fill="#f2e2c2"/><ellipse class="aw-dance" cx="292" cy="180" rx="3" ry="6" fill="#ffd36e"/><rect x="338" y="178" width="14" height="20" rx="3" fill="#f2e2c2"/><ellipse class="aw-dance" cx="345" cy="174" rx="3" ry="6" fill="#ffd36e" style="animation-delay:-.5s"/>'+
+    // towels & plant
+    '<rect x="104" y="154" width="54" height="14" rx="7" fill="#e9e2d3"/><rect x="108" y="142" width="46" height="14" rx="7" fill="#f7f2e8"/><path d="M120 142 v12 M132 142 v12 M144 142 v12" stroke="#d3c9b7" stroke-width="1.5"/>'+
+    '<g fill="#69a781"><ellipse cx="238" cy="176" rx="18" ry="7" transform="rotate(-22 238 176)"/><ellipse cx="250" cy="168" rx="16" ry="6" transform="rotate(18 250 168)"/></g></svg>';
+  },
+  cozyrain:function(){
+    return '<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+
+    '<defs><linearGradient id="awRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d434f"/><stop offset="1" stop-color="#2b2632"/></linearGradient><linearGradient id="awSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40536e"/><stop offset="1" stop-color="#8ba1b5"/></linearGradient><clipPath id="awClip"><rect x="30" y="24" width="172" height="102" rx="8"/></clipPath></defs>'+
+    '<rect width="360" height="200" fill="url(#awRoom)"/><rect y="158" width="360" height="42" fill="#30262f"/>'+
+    // window
+    '<rect x="20" y="14" width="192" height="122" rx="12" fill="#8a6e59"/><rect x="30" y="24" width="172" height="102" rx="8" fill="url(#awSky)"/>'+
+    '<g clip-path="url(#awClip)"><path d="M30 104 Q72 88 114 102 T174 96 T202 100 V126 H30Z" fill="#5c7088"/><path d="M58 104 q12 -16 24 0Z" fill="#3f5268"/><path d="M136 104 q10 -12 20 0Z" fill="#3f5268"/>'+_awRain(26)+'</g>'+
+    '<rect x="114" y="24" width="4" height="102" fill="#8a6e59"/><rect x="30" y="73" width="172" height="4" fill="#8a6e59"/>'+
+    // window seat cushions + cat
+    '<rect x="10" y="132" width="200" height="42" rx="12" fill="#58617f"/><rect x="26" y="122" width="44" height="24" rx="9" fill="#c7a8a0"/><rect x="64" y="126" width="38" height="20" rx="8" fill="#e1c9a8"/>'+
+    '<g transform="translate(150,142)"><g class="aw-breathe"><ellipse cx="0" cy="0" rx="30" ry="15" fill="#d08f5f"/><circle cx="-22" cy="-6" r="12" fill="#dda173"/><path d="M-30 -14 l-2 -10 l9 6 M-22 -16 l3 -10 l7 8" fill="#d08f5f"/><path d="M-2 5 q18 6 28 -3" fill="none" stroke="#ab6d43" stroke-width="4" stroke-linecap="round"/></g></g>'+
+    // side table with vinyl player right
+    '<rect x="228" y="142" width="132" height="10" rx="4" fill="#6e5141"/><rect x="240" y="152" width="8" height="48" fill="#533c31"/><rect x="342" y="152" width="8" height="48" fill="#533c31"/>'+
+    '<rect x="248" y="102" width="74" height="42" rx="7" fill="#4a3834"/><circle cx="270" cy="124" r="15" fill="#1a1a20"/><circle cx="270" cy="124" r="9" fill="none" stroke="#4a4a55" stroke-width="1.5"/><circle cx="270" cy="124" r="3" fill="#e26d5d"/>'+
+    '<g class="aw-spin" style="transform-origin:270px 124px"><path d="M270 124 L270 110" stroke="#8d8d99" stroke-width="2.5" stroke-linecap="round"/><circle cx="270" cy="110" r="2.5" fill="#bbb"/><path d="M270 124 L281 131" stroke="#8d8d99" stroke-width="2" opacity=".6"/></g>'+
+    '<path d="M302 116 q-8 8 0 16" fill="none" stroke="#c0c5cc" stroke-width="3" stroke-linecap="round"/><circle cx="302" cy="124" r="4" fill="#c0c5cc"/>'+
+    // lamp on right wall
+    '<line x1="324" y1="0" x2="324" y2="38" stroke="#3c2c28" stroke-width="2"/><path d="M306 56 Q324 34 342 56Z" fill="#e0b06c"/>'+_awGlow(324,60,48,'#ffd58a',.34)+'<circle cx="324" cy="60" r="9" fill="#ffdc96"/>'+
+    // mug + plant
+    '<path d="M224 124 h18 v10 a9 9 0 0 1 -18 0Z" fill="#f1e4d0"/>'+_awSteam(233,119,3,.55)+
+    '<path d="M318 114 h16 l-3 24 h-10Z" fill="#a35d56"/><g class="aw-sway" style="transform-origin:326px 138px"><path d="M326 114 Q322 94 332 82" fill="none" stroke="#5a8d5d" stroke-width="3"/><g fill="#70aa6e"><ellipse cx="324" cy="94" rx="11" ry="5" transform="rotate(-28 324 94)"/><ellipse cx="333" cy="84" rx="11" ry="5" transform="rotate(25 333 84)"/><ellipse cx="330" cy="106" rx="10" ry="4" transform="rotate(20 330 106)"/></g></g>'+
+    '<g fill="#e8eef5" opacity=".6"><circle cx="70" cy="188" r="1.5"/><circle cx="120" cy="180" r="1"/><circle cx="210" cy="190" r="1.4"/></g></svg>';
+  }
+};
+function ensureAmbWindow(){
+  if(document.getElementById('ambCard')) return;
+  const side=document.querySelector('#v-focus .focus-side');
+  if(!side) return;
+  const card=document.createElement('div');
+  card.className='card amb-card'; card.id='ambCard'; card.hidden=true;
+  card.innerHTML='<div class="aw-head"><div class="aw-title"><span class="aw-emoji" id="ambCardEmoji">🌧️</span><div><b id="ambCardName">氛围小窗</b><small>循环微缩场景 · 跟随氛围套装</small></div></div><span class="aw-live"><i></i>循环中</span></div><div class="aw-stage" id="ambStage" aria-hidden="true"></div>';
+  side.insertBefore(card, side.firstChild);
+}
+
+let _ambSceneCur='',_ambCardCur='';
 function updateAmbScene(){
   let host=document.getElementById('ambScene');
   if(!host){
     host=document.createElement('div'); host.id='ambScene'; host.className='amb-scene'; host.setAttribute('aria-hidden','true');
     document.body.appendChild(host);
   }
+  ensureAmbWindow();
+  const card=document.getElementById('ambCard'), stage=document.getElementById('ambStage');
   const focus=document.getElementById('v-focus');
   const onFocus=!!(focus&&focus.classList.contains('active'));
   const a=onFocus?activeAmbient():null;
-  if(!a){ host.classList.remove('on'); return; }
+  if(!a){ host.classList.remove('on'); if(card) card.hidden=true; _ambCardCur=''; return; }
   if(_ambSceneCur!==a.id||!host.firstChild){
     const sc=AMB_SCENES[a.id]; if(!sc) return;
     const r=seeded(hashId('ambs:'+a.id));
@@ -6301,6 +6935,16 @@ function updateAmbScene(){
     _ambSceneCur=a.id;
   }
   host.classList.add('on');
+  if(card&&stage){
+    if(_ambCardCur!==a.id||!stage.firstChild){
+      const fn=AMB_CARDS[a.id];
+      stage.innerHTML=fn?fn():'';
+      const nm=document.getElementById('ambCardName'), em=document.getElementById('ambCardEmoji');
+      if(nm) nm.textContent=a.n; if(em) em.textContent=a.e;
+      _ambCardCur=a.id;
+    }
+    card.hidden=false;
+  }
 }
 function applyAmbient(id,fromShop){
   const a=AMBIENTS.find(x=>x.id===id);
