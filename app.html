@@ -2960,9 +2960,14 @@ body.acct-open{overflow:hidden}
 .wp-info b{display:block;font-size:13px}
 .wp-info small{font-size:11px;color:var(--muted)}
 
+/* ---------- v2.3.27：颠倒模式（整体旋转 180°，遮住刘海演示用） ---------- */
+html.flip{transform:rotate(180deg);transform-origin:50% 50%;overflow:hidden}
+html.flip body{overflow-y:auto;height:100vh;height:100dvh}
+html.flip #updBar{top:auto;bottom:calc(var(--sat,0px) + 8px)}
+
 </style>
 <script>
-window.APP_VERSION='2.3.26';
+window.APP_VERSION='2.3.27';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3335,7 +3340,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.26</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.27</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -3424,7 +3429,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const DEFAULTS = {
   focus:25, short:5, long:15, custom:45, every:4, goal:8,
   auto:true, sound:true, notify:false, strict:false, motion:false, review:false,
-  skin:'classic', sfx:true, dialSfx:true,
+  skin:'classic', sfx:true, dialSfx:true, flip:false,
   volume:.6, theme:'cream', ring:'classic', pet:'none', chime:'soft',
   lightTheme:'cream', darkTheme:'night', breakEvery:0,
   hue:18, sat:80, customDark:false,
@@ -5491,6 +5496,7 @@ function applyAppearance(){
   root.dataset.theme=S.theme; root.dataset.ring=S.ring; root.dataset.pet=S.pet;
   root.dataset.motion=S.motion?'reduced':'full';
   root.dataset.skin=(S.skin==='skeuo'||S.skin==='hybrid')?S.skin:'classic';
+  root.classList.toggle('flip',!!S.flip);
   const darkNow=isDarkTheme();
   if(darkNow) root.dataset.dark='1'; else delete root.dataset.dark;
   if(typeof Skeuo!=='undefined'){ try{ Skeuo.sync(); }catch(e){} }
@@ -7292,7 +7298,8 @@ const Skeuo=(function(){
       '</div>'+
       '<div class="skin-desc" id="skinDesc"></div>'+
       '<div class="set-row" id="sfxRow" style="margin-top:8px"><div>拟物音效<small>按键咔嗒、开关拨动、开始 / 暂停的机械声（本地合成，无需联网）</small></div><div class="sw" id="swSfx"></div></div>'+
-      '<div class="set-row" id="dialRow" style="border-bottom:0;padding-bottom:0"><div>调时长音效<small>拖动圆环改时长时，每过一分钟「嗒」一声，结束时轻响确认</small></div><div class="sw" id="swDial"></div></div>';
+      '<div class="set-row" id="dialRow"><div>调时长音效<small>拖动圆环改时长时，每过一分钟「嗒」一声，结束时轻响确认</small></div><div class="sw" id="swDial"></div></div>'+
+      '<div class="set-row" id="flipRow" style="border-bottom:0;padding-bottom:0"><div>颠倒模式<small>整个界面上下翻转 180°：把手机倒过来、用机身遮住刘海来演示软件</small></div><div class="sw" id="swFlip"></div></div>';
     host.insertBefore(box, host.firstChild);
     $$('#skinSeg button').forEach(function(b){
       b.onclick=function(){
@@ -7315,6 +7322,11 @@ const Skeuo=(function(){
       if(S.dialSfx) tick(25);
       toast(S.dialSfx?'调时长音效已开启':'调时长音效已关闭');
     };
+    const sf=$('#swFlip');
+    if(sf) sf.onclick=function(){
+      S.flip=!S.flip; save(); applyAppearance(); sync();
+      toast(S.flip?'🔄 已开启颠倒模式（界面上下翻转）':'已恢复正常方向');
+    };
   }
   function sync(){
     const seg=$('#skinSeg'); if(!seg) return;
@@ -7329,6 +7341,7 @@ const Skeuo=(function(){
     const sw=$('#swSfx'); if(sw) sw.classList.toggle('on',S.sfx!==false);
     const row=$('#sfxRow'); if(row) row.style.display=(S.skin==='skeuo'||S.skin==='hybrid')?'':'none';
     const sd=$('#swDial'); if(sd) sd.classList.toggle('on',S.dialSfx!==false);
+    const sf=$('#swFlip'); if(sf) sf.classList.toggle('on',!!S.flip);
   }
   function boot(){ bindOnce(); renderPicker(); }
   return {boot:boot,sync:sync,play:play,tick:tick,tickConfirm:tickConfirm,renderPicker:renderPicker};
@@ -9087,11 +9100,13 @@ function polishInit(){
      els:['#meUpdate']},
     {icon:'💾',title:'备份与关于',sub:'导入 / 清空 / 恢复 · 音频素材来源',open:false,me:'data',
      els:['#meData']},
+    {icon:'🧩',title:'桌面小组件 / 菜单栏',sub:'小中大尺寸 · 外观 · 每日一言 · 小伙伴 · 今日番茄',open:false,me:'widget',
+     els:['#widgetCard'],onOpen:function(){ if(window.__widgetPaint) window.__widgetPaint(); }},
     {icon:'💎',title:'订阅套餐',sub:'轻享 · Pro · Ultra 三档，兑换码开通',open:false,me:'sub',
      els:['#subCard'],onOpen:function(){ if(typeof renderSub==='function') renderSub(); }}
   ]);
   $$('#v-me .fold').forEach(function(f,i){
-    if(!f.dataset.me) f.dataset.me=['ach','time','look','upd','data','sub'][i]||'x';
+    if(!f.dataset.me) f.dataset.me=['ach','time','look','upd','data','widget','sub'][i]||'x';
   });
   try{ if(typeof renderSub==='function') renderSub(); }catch(e){}
 
@@ -10436,6 +10451,7 @@ function __widgetLoop(){
   }catch(e){}
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   bootQuiet=true; checkAch(); bootQuiet=false;
+  try{ initWidgetSettings(); }catch(e){}
   polishInit();
   patchInit();
   calmInit();
@@ -10465,7 +10481,7 @@ function __widgetLoop(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
-  try{ replaceSoundImport(); renderIntrStats(); initWidgetSettings(); pushWidgetState(); __widgetLoop(); }catch(e){}
+  try{ replaceSoundImport(); renderIntrStats(); if(!document.querySelector('#widgetCard')) initWidgetSettings(); pushWidgetState(); __widgetLoop(); }catch(e){}
   try{ if(window.NativeShell && window.NativeShell.onTrayAction){ window.NativeShell.onTrayAction(function(a){ if(a==='toggle') toggle(); else if(a==='reset') reset(); }); } }catch(e){}
   window.__APP_BOOTED__=true;
 })();
