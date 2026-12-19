@@ -3212,7 +3212,7 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 
 </style>
 <script>
-window.APP_VERSION='2.3.35';
+window.APP_VERSION='2.3.36';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -9926,10 +9926,14 @@ const HotUpdate=(function(){
       try{
         const trial=await idbGet('bundle_trial');
         if(!trial||!trial.v) return;
-        await new Promise(function(r){ setTimeout(r,1800); });
-        const tabs=document.querySelectorAll('#tabbar .tab').length;
-        const view=document.querySelector('.view.active');
-        const ok=!!(tabs>=5&&view&&window.__APP_BOOTED__);
+        /* v2.3.36：旧机型启动慢，1.8 秒会误判并把刚装好的新版本回滚掉（表现为热更新永远停在旧版） */
+        let ok=false;
+        for(let i=0;i<40;i++){
+          await new Promise(function(r){ setTimeout(r,300); });
+          const tabs=document.querySelectorAll('#tabbar .tab').length;
+          const view=document.querySelector('.view.active');
+          if(tabs>=5&&view&&window.__APP_BOOTED__){ ok=true; break; }
+        }
         if(ok){ idbDel('bundle_trial').catch(function(){}); return; }
         const prev=await idbGet('bundle_prev');
         if(prev&&prev.js){ await idbSet(KEY_BUNDLE,prev); await idbDel('bundle_trial'); toast('已自动回滚到上一个可用版本'); setTimeout(function(){ location.reload(); },800); }
