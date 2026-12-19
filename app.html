@@ -3212,7 +3212,7 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 
 </style>
 <script>
-window.APP_VERSION='2.3.36';
+window.APP_VERSION='2.3.37';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -9852,24 +9852,38 @@ const HotUpdate=(function(){
     if(!j||!j.version) throw new Error('清单格式不对');
     return j;
   }
-  async function check(silent){
-    const root=base();
-    const bundled=window.APP_VERSION||'2.1.0';
-    if(!root){
-      if(!silent) say('还没填更新源地址 · 下面填上就能检查更新');
-      return null;
-    }
+  async function readFrom(root){
     try{
-      say('正在检查更新…');
       let m=null, bundle=await readBundle(root);
       if(bundle) m=bundle.manifest;
       if(!m) m=await readManifest(root);
+      if(m&&m.version) return {m:m,bundle:bundle,root:root};
+    }catch(e){}
+    return null;
+  }
+  async function check(silent){
+    const official=SRC_FALLBACK;
+    const custom=(S.updUrl||'').trim().replace(/\/+$/,'');
+    const roots=[];
+    if(custom&&custom!==official) roots.push(custom);
+    if(roots.indexOf(official)<0) roots.push(official);
+    const bundled=window.APP_VERSION||'2.1.0';
+    try{
+      say('正在检查更新…');
+      /* v2.3.37：同时询问自定义源与官方源，取版本更高的一份，避免旧的更新源缓存把版本卡在旧版 */
+      let best=null;
+      for(const r of roots){
+        const got=await readFrom(r);
+        if(got&&(!best||cmp(got.m.version,best.m.version)>0)) best=got;
+      }
+      const m=best&&best.m, bundle=best&&best.bundle;
       remote=m; remoteBundle=bundle;
-      if(cmp(m.version,current())>0){
+      if(m&&cmp(m.version,current())>0){
         say('发现新版本 v'+m.version+(m.notes?' · '+m.notes:''),'ok');
         if(!silent || !skipped(m.version)) banner(m);
         return m;
       }
+      if(!m) throw new Error('所有更新源都连不上');
       say('已是最新（v'+current()+' / 内置 v'+bundled+'）','ok');
       return null;
     }catch(e){
