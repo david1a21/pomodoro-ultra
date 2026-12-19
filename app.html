@@ -3213,7 +3213,7 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 
 </style>
 <script>
-window.APP_VERSION='2.3.33';
+window.APP_VERSION='2.3.34';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -7567,6 +7567,7 @@ const Skeuo=(function(){
       '<div class="skin-desc" id="skinDesc"></div>'+
       '<div class="set-row" id="sfxRow" style="margin-top:8px"><div>拟物音效<small>按键咔嗒、开关拨动、开始 / 暂停的机械声（本地合成，无需联网）</small></div><div class="sw" id="swSfx"></div></div>'+
       '<div class="set-row" id="dialRow"><div>调时长音效<small>拖动圆环改时长时，每过一分钟「嗒」一声，结束时轻响确认</small></div><div class="sw" id="swDial"></div></div>'+
+      '<div class="set-row" id="zenRow"><div>沉浸全屏<small>隐藏顶栏和多余卡片，只留下计时圆环；点右上角「退出全屏」或按 Esc 返回</small></div><button type="button" class="me-mini" id="goZenBtn">进入全屏</button></div>'+
       '<div class="set-row" id="flipRow" style="border-bottom:0;padding-bottom:0"><div>颠倒模式<small>整个界面上下翻转 180°：把手机倒过来、用机身遮住刘海来演示软件</small></div><div class="sw" id="swFlip"></div></div>';
     host.insertBefore(box, host.firstChild);
     $$('#skinSeg button').forEach(function(b){
@@ -7576,6 +7577,8 @@ const Skeuo=(function(){
         toast(S.skin==='skeuo'?'🧭 已切换到经典拟物 · iOS 6':(S.skin==='hybrid'?'🧱 已切换到扁平拟物界面':'🫧 已切回原版界面'));
       };
     });
+    const gz=$('#goZenBtn');
+    if(gz) gz.onclick=function(){ try{ if(typeof setZen==='function') setZen(true); }catch(e){} };
     const sw=$('#swSfx');
     if(sw) sw.onclick=function(){
       S.sfx=!S.sfx; save();
@@ -7636,6 +7639,7 @@ $('#fullBtn').onclick=function(){
   toast(on?'沉浸模式 · 点右上角或按 Esc 退出':'已退出沉浸模式');
 };
 if($('#zenExit')) $('#zenExit').onclick=function(e){ e.stopPropagation(); setZen(false); toast('已退出沉浸模式'); };
+document.addEventListener('click',function(e){ if(e.target&&e.target.id==='zenExit'){ e.stopPropagation(); setZen(false); } },true);
 $('#nowName').addEventListener('input',function(e){ DB.now.name=e.target.value; $('#ringName').textContent='✏️ '+sessionName(); });
 $('#nowName').addEventListener('change',function(){ save(); renderStatic(); toast('专注名称已记住 ✏️'); });
 $('#nowIntent').addEventListener('change',function(e){ DB.now.intent=e.target.value; save(); });
