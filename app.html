@@ -2943,9 +2943,26 @@ body.acct-open{overflow:hidden}
 .mine-new .fld{margin-bottom:9px}
 .mine-new .btn-main{width:100%;padding:11px;border-radius:12px;font-size:13px;font-weight:750}
 
+/* ---------- v2.3.26：应用内小组件设置 ---------- */
+.seg-w{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--track);flex:none}
+.seg-w button{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);background:transparent;transition:all .2s}
+.seg-w button.on{background:var(--card2);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+:root[data-dark="1"] .seg-w button.on{background:rgba(255,255,255,.14);color:#fff}
+.widget-card .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.widget-card .set-row:last-of-type{border-bottom:0}
+.widget-card .set-row small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.wp-preview{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#fff8f0,#ffe9da);border:1px solid #f2d8c8}
+:root[data-dark="1"] .wp-preview{background:linear-gradient(135deg,#26221e,#302a24);border-color:rgba(255,255,255,.08)}
+.wp-ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--accent) 0 35%,var(--track) 35% 100%);position:relative}
+.wp-ring::before{content:'';position:absolute;inset:6px;border-radius:50%;background:#fff8f0}
+:root[data-dark="1"] .wp-ring::before{background:#26221e}
+.wp-ring span{position:relative;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.wp-info b{display:block;font-size:13px}
+.wp-info small{font-size:11px;color:var(--muted)}
+
 </style>
 <script>
-window.APP_VERSION='2.3.25';
+window.APP_VERSION='2.3.26';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3318,7 +3335,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.25</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.26</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -6230,6 +6247,7 @@ function renderShop(cat){
 /* ========== 我的 ========== */
 const AVATARS=['🍅','🐱','🐶','🌱','🌙','☕','📚','🎧','🪐','🦊','🐼','✨','🦋','🐢','🍀'];
 function renderMe(){
+  try{ if(window.__widgetPaint) window.__widgetPaint(); }catch(e){}
   const m=metrics(),L=levelOf(m.minutes);
   $('#lvlBadge').textContent='Lv.'+L.lv+' '+L.name;
   $('#lvlBar').style.width=L.pct+'%';
@@ -10349,9 +10367,14 @@ function removeMineSound(id){
 /* —— 系统小组件状态：每次界面刷新同步给 Android 桌面小组件 / macOS 菜单栏 —— */
 let __lastWidgetSig='';
 function pushWidgetState(){
+  const wcfg=Object.assign({theme:'auto',quote:true,pet:true,today:true,progress:true,trayCount:true},S.widget||{});
+  let quote=''; try{ const q=document.querySelector('#clText'); quote=q?String(q.textContent||'').trim().slice(0,46):''; }catch(e){}
+  let petE='🍅'; try{ const pe=PETS.find(function(x){return x.id===S.pet;}); if(pe&&pe.e&&pe.e!=='·') petE=pe.e; }catch(e){}
+  let today=0; try{ today=metrics().today||0; }catch(e){}
   const state={ running:!!st.running, remaining:Math.max(0,Math.round(st.remaining)), total:Math.round(st.total),
     mode:st.mode, label:info(st.mode).n, phase:info(st.mode).phase, focus:isFocus(), endAt:st.running?(Date.now()+st.remaining*1000):0,
-    progress:st.total?Math.max(0,Math.min(1,1-st.remaining/st.total)):0, ts:Date.now() };
+    progress:st.total?Math.max(0,Math.min(1,1-st.remaining/st.total)):0, ts:Date.now(),
+    cfg:wcfg, quote:quote, pet:petE, todayToday:today };
   const sig=state.running+'|'+state.mode+'|'+state.remaining+'|'+Math.round(state.total);
   try{
     if(window.AndroidWidget && window.AndroidWidget.update){ window.AndroidWidget.update(JSON.stringify(state)); }
@@ -10359,6 +10382,36 @@ function pushWidgetState(){
     if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pomoWidget){ window.webkit.messageHandlers.pomoWidget.postMessage(state); }
   }catch(e){}
   __lastWidgetSig=sig;
+}
+function initWidgetSettings(){
+  const me=$('#v-me'); if(!me||$('#widgetCard')) return;
+  if(!S.widget) S.widget={theme:'auto',quote:true,pet:true,today:true,progress:true,trayCount:true};
+  const c=document.createElement('div'); c.className='card tight widget-card'; c.id='widgetCard';
+  c.innerHTML='<div class="sec-head"><h2>🧩 桌面小组件 / 菜单栏</h2><span class="intr-sub">应用内设置</span></div>'+
+    '<div class="tiny muted cloud-note">Android 提供 3 种尺寸小组件（可在桌面长按添加），macOS / Windows 提供菜单栏与时托盘迷你计时器。这里的设置会实时同步过去。</div>'+
+    '<div class="set-row"><div>小组件外观<small>自动跟随系统深浅色</small></div><div class="seg-w" id="wThemeSeg"><button data-v="auto">自动</button><button data-v="light">浅色</button><button data-v="dark">深色</button></div></div>'+
+    '<div class="set-row"><div>显示每日一言<small>中号 / 大号小组件底部展示</small></div><div class="sw" id="wQuote"></div></div>'+
+    '<div class="set-row"><div>显示小伙伴<small>把当前伙伴头像放到小组件上</small></div><div class="sw" id="wPet"></div></div>'+
+    '<div class="set-row"><div>显示今日番茄数<small>小组件与菜单栏展示今日完成个数</small></div><div class="sw" id="wToday"></div></div>'+
+    '<div class="set-row"><div>显示进度条<small>小组件上显示当前阶段进度</small></div><div class="sw" id="wProg"></div></div>'+
+    '<div class="wp-preview" id="wPreview"><div class="wp-ring"><span id="wpTime">25:00</span></div><div class="wp-info"><b>小组件预览</b><small id="wpDesc">专注中 · 今日 0 🍅</small></div></div>';
+  me.appendChild(c);
+  const paint=function(){
+    const w=S.widget;
+    $$('#wThemeSeg button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===w.theme); });
+    $('#wQuote').classList.toggle('on',!!w.quote); $('#wPet').classList.toggle('on',!!w.pet);
+    $('#wToday').classList.toggle('on',!!w.today); $('#wProg').classList.toggle('on',!!w.progress);
+    let td=0; try{ td=metrics().today||0; }catch(e){}
+    const pe=PETS.find(function(x){return x.id===S.pet;});
+    $('#wpDesc').textContent=info(st.mode).n+(pe&&pe.e&&pe.e!=='·'?' · '+pe.e:'')+(w.today?' · 今日 '+td+' 🍅':'');
+  };
+  $$('#wThemeSeg button').forEach(function(b){ b.onclick=function(){ S.widget.theme=b.dataset.v; save(); paint(); pushWidgetState(); }; });
+  [['wQuote','quote'],['wPet','pet'],['wToday','today'],['wProg','progress']].forEach(function(pair){
+    const el=$('#'+pair[0]); if(el) el.onclick=function(){ S.widget[pair[1]]=!S.widget[pair[1]]; save(); paint(); pushWidgetState(); };
+  });
+  paint();
+  try{ if(document.querySelector('#v-me').classList.contains('active')) {} }catch(e){}
+  try{ const _rm=renderMe; window.__widgetPaint=function(){ try{ paint(); }catch(e){} }; }catch(e){}
 }
 function __widgetLoop(){
   /* 暂停状态也要定时推一次，防止桌面端程序刚启动时没收到 */
@@ -10412,7 +10465,7 @@ function __widgetLoop(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
-  try{ replaceSoundImport(); renderIntrStats(); pushWidgetState(); __widgetLoop(); }catch(e){}
+  try{ replaceSoundImport(); renderIntrStats(); initWidgetSettings(); pushWidgetState(); __widgetLoop(); }catch(e){}
   try{ if(window.NativeShell && window.NativeShell.onTrayAction){ window.NativeShell.onTrayAction(function(a){ if(a==='toggle') toggle(); else if(a==='reset') reset(); }); } }catch(e){}
   window.__APP_BOOTED__=true;
 })();
