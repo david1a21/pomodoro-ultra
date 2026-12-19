@@ -3273,7 +3273,7 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
 
 </style>
 <script>
-window.APP_VERSION='2.3.39';
+window.APP_VERSION='2.3.40';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -8326,6 +8326,8 @@ function openDev(){
     '<div class="tiny muted" style="line-height:1.8">这是隐藏的测试入口。验证破解码后可一键解锁商店全部内容，方便逐个试主题、白噪音、圆环与功能。</div>'+
     '<div class="fld" style="margin-top:14px"><label>破解码</label><input id="devCode" placeholder="输入后点下面按钮" autocomplete="off" spellcheck="false"></div>'+
     '<button class="btn-main" id="devGo">验证并一键解锁全部</button>'+
+    '<div class="fld" style="margin-top:14px"><label>自定义番茄数量 <em>直接改余额</em></label><input id="devCoinVal" type="number" inputmode="numeric" min="0" max="99999999" step="1" placeholder="输入数量，例如 500" autocomplete="off"></div>'+
+    '<div class="devgrid"><button class="btn-main" id="devSetCoins">设为该数量</button><button class="btn-ghost" id="devAddCoins">增加该数量</button></div>'+
     '<div class="devgrid"><button class="btn-ghost" id="devCoins">＋1000 🍅</button><button class="btn-ghost" id="devReset">恢复锁定</button></div>'+
     '<div class="devnote">解锁范围：全部主题 / '+SOUNDS.length+' 种白噪音 / 圆环 / 伙伴 / 提示音 / 增益 / 功能 / 标签包 / '+AMBIENTS.length+' 套氛围，并补齐番茄币。所有数据仍只存本机浏览器。</div>');
   $('#devGo').onclick=function(){
@@ -8334,6 +8336,26 @@ function openDev(){
     unlockAll(); closeSheet();
   };
   $('#devCode').addEventListener('keydown',function(e){ if(e.key==='Enter') $('#devGo').click(); });
+  function devCoinInput(){
+    const el=$('#devCoinVal');
+    const raw=String((el&&el.value)||'').trim();
+    if(!raw){ toast('先输入番茄数量 🍅'); if(el) el.focus(); return null; }
+    const n=Math.floor(Number(raw));
+    if(!isFinite(n)||n<0){ toast('请输入 0 或正整数'); return null; }
+    if(n>99999999){ toast('最多 99,999,999'); return null; }
+    return n;
+  }
+  $('#devSetCoins').onclick=function(){
+    const n=devCoinInput(); if(n==null) return;
+    DB.coins=n; if(DB.earned<n) DB.earned=n;
+    save(); syncCoin(); toast('🍅 番茄数量已设为 '+n);
+  };
+  $('#devAddCoins').onclick=function(){
+    const n=devCoinInput(); if(n==null) return;
+    if(n===0){ toast('数量为 0，余额不变'); return; }
+    give(n,'测试加赠'); toast('🍅 +'+n+' · 当前 '+DB.coins);
+  };
+  $('#devCoinVal').addEventListener('keydown',function(e){ if(e.key==='Enter') $('#devSetCoins').click(); });
   $('#devCoins').onclick=function(){ give(1000,'测试加赠'); toast('🍅 +1000'); };
   $('#devReset').onclick=function(){ relockAll(); closeSheet(); };
 }
