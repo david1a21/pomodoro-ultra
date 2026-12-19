@@ -3210,9 +3210,20 @@ input[type="range"].sat-range::-moz-range-thumb{width:20px;height:20px;border-ra
   .hdr-right .coin{padding:6px 8px;font-size:12px}
 }
 
+/* =====================================================================
+   v2.3.38：新增圆环款式 + 新内容
+   ===================================================================== */
+:root[data-ring="segments"]{--ringw:14}
+:root[data-ring="segments"] .trk{stroke-dasharray:22 8;opacity:.7}
+:root[data-ring="segments"] .head{display:none}
+:root[data-ring="halo"]{--ringw:17}
+:root[data-ring="halo"] .bar2{opacity:.45;filter:blur(2px)}
+:root[data-ring="glass"]{--ringw:12}
+:root[data-ring="glass"] .bar{opacity:.82}
+
 </style>
 <script>
-window.APP_VERSION='2.3.37';
+window.APP_VERSION='2.3.38';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -3752,7 +3763,7 @@ function own(k){
 /* ========== 订阅套餐（兑换码制 · 无真实支付） ========== */
 const SUB_PLANS=[
  {id:'lite',n:'轻享版',price:'¥9.9',unit:'/ 月',days:30,badge:'Lv.1',tone:'#4a9be8',desc:'轻松体验全部内容',
-  perks:['解锁全部主题、82 种白噪音、圆环、伙伴与提示音','解锁所有功能增益与标签包','分享工坊全部主题与背景场景']},
+  perks:['解锁全部主题、全部白噪音、圆环、伙伴与提示音','解锁所有功能增益与标签包','分享工坊全部主题与背景场景']},
  {id:'pro',n:'专注 Pro',price:'¥39',unit:'/ 年',days:365,badge:'Lv.2',tone:'#8b5cf6',desc:'重度专注者之选',
   perks:['轻享版全部权益','分享工坊 2K 超清导出 & 自定义配色/字体/卡片','伙伴专属 Pro 皇冠配饰与会员徽章']},
  {id:'ultra',n:'Ultra 终身',price:'¥199',unit:'/ 买断',days:0,badge:'Lv.3',tone:'#d98a1f',desc:'一次开通，终身陪伴',
@@ -3812,9 +3823,15 @@ const THEMES=[
 {id:'plum',n:'梅子酱',d:'暗紫，很沉得住气',p:14,e:'🍇',g:'linear-gradient(135deg,#1a1220,#3b1f45)',r:'稀有'},
 {id:'sand',n:'沙丘米',d:'旧书页的颜色',p:12,e:'🐪',g:'linear-gradient(135deg,#faf5ea,#f0e2c2)',r:'稀有'},
 {id:'neonmint',n:'电子薄荷',d:'暗底一抹荧光青',p:16,e:'🧪',g:'linear-gradient(135deg,#0b1a1c,#104a45)',r:'传说'},
-{id:'paper',n:'宣纸褐',d:'配古文卡刚好',p:16,e:'📜',g:'linear-gradient(135deg,#f7f1e4,#ecdcc0)',r:'传说'}
+{id:'paper',n:'宣纸褐',d:'配古文卡刚好',p:16,e:'📜',g:'linear-gradient(135deg,#f7f1e4,#ecdcc0)',r:'传说'},
+ {id:'melon',n:'蜜瓜绿',d:'清甜、轻盈',p:10,e:'🍈',g:'linear-gradient(135deg,#f4fcf0,#d3f3c8)',r:'常见'},
+ {id:'citrus',n:'柑橘阳光',d:'明亮又不刺眼',p:12,e:'🍊',g:'linear-gradient(135deg,#fffbea,#ffe3ad)',r:'稀有'},
+ {id:'wisteria',n:'紫藤雾',d:'淡紫，很安静',p:12,e:'🪻',g:'linear-gradient(135deg,#f8f4ff,#ded1ff)',r:'稀有'},
+ {id:'cocoa',n:'可可奶咖',d:'暖棕，像刚冲好的可可',p:12,e:'🍫',g:'linear-gradient(135deg,#f7efe6,#e3cbb4)',r:'稀有'},
+ {id:'bluehour',n:'蓝调时刻',d:'日落后那二十分钟',p:16,e:'🌆',g:'linear-gradient(135deg,#0d1526,#243a5e)',r:'传说'},
+ {id:'noir',n:'夜航黑',d:'沉静的黑，只留一点灯',p:14,e:'🛫',g:'linear-gradient(135deg,#0d0f12,#262b33)',r:'稀有'}
 ];
-const DARK=['night','cyber','starry','aurora','moss','ember','plum','neonmint'];
+const DARK=['night','cyber','starry','aurora','moss','ember','plum','neonmint','bluehour','noir'];
 const SOUNDS=[
   {id:'white',  n:'白噪音',   e:'📻',p:0, d:'均匀全频底噪 · 真实录制',       cat:'基础',level:.85,norm:.62,free:true},
   {id:'pink',   n:'粉噪音',   e:'🎀',p:0, d:'柔和粉噪实录 · 低频更饱满',         cat:'基础',level:.85,norm:.66,free:true},
@@ -3897,7 +3914,23 @@ const SOUNDS=[
   {id:'fireworks',n:'烟花',e:'🎆',p:7,d:'夜空实录 · 远处绽放与闷响',cat:'城市',level:0.85,norm:0.66},
   {id:'highway',n:'高速路',e:'🛣️',p:6,d:'高速实录 · 连绵车流底噪',cat:'城市',level:0.88,norm:0.72},
   {id:'road',n:'公路',e:'🛤️',p:6,d:'公路实录 · 偶尔驶过的车',cat:'城市',level:0.84,norm:0.62},
-  {id:'traffic',n:'车流',e:'🚦',p:6,d:'路口实录 · 起步、停顿与引擎',cat:'城市',level:0.88,norm:0.70}
+  {id:'traffic',n:'车流',e:'🚦',p:6,d:'路口实录 · 起步、停顿与引擎',cat:'城市',level:0.88,norm:0.70},
+  {id:'drizzle',n:'毛毛细雨',e:'🌦️',p:4,d:'细密雨雾 · 落在伞沿几乎无声',cat:'自然',level:0.85,norm:0.72},
+  {id:'downpour',n:'倾盆大雨',e:'🌧️',p:6,d:'暴雨如注 · 密实厚重的水幕',cat:'自然',level:0.88,norm:0.80},
+  {id:'hail',n:'冰雹敲窗',e:'🧊',p:7,d:'冰粒噼啪 · 硬而脆的敲击',cat:'自然',level:0.86,norm:0.78},
+  {id:'tide',n:'潮汐',e:'🌊',p:7,d:'缓慢涨落 · 一浪推来又退去',cat:'自然',level:0.88,norm:0.74},
+  {id:'lake',n:'湖畔微澜',e:'🛶',p:5,d:'轻波拍岸 · 很浅很柔的水声',cat:'自然',level:0.85,norm:0.66},
+  {id:'fountain',n:'庭院喷泉',e:'⛲',p:6,d:'水珠飞溅 · 细碎清亮的水花',cat:'场所',level:0.86,norm:0.72},
+  {id:'cicada',n:'午后蝉鸣',e:'🦗',p:7,d:'蝉声起伏 · 漫长夏天的午后',cat:'生灵',level:0.82,norm:0.64},
+  {id:'dawn',n:'清晨鸟鸣',e:'🐦',p:8,d:'林间晨鸟 · 几声清亮的啁啾',cat:'生灵',level:0.82,norm:0.62},
+  {id:'heartbeat',n:'心跳',e:'💗',p:5,d:'沉稳的咚哒 · 一分钟约六十下',cat:'基础',level:0.86,norm:0.72},
+  {id:'breathing',n:'平稳呼吸',e:'🫁',p:4,d:'吸气四秒、呼气四秒的节律',cat:'基础',level:0.80,norm:0.64},
+  {id:'fireplace',n:'壁炉柴火',e:'🪵',p:7,d:'木柴燃烧 · 偶尔一声脆裂',cat:'场所',level:0.86,norm:0.76},
+  {id:'steam',n:'蒸汽',e:'♨️',p:5,d:'持续的白噪音嘶声 · 像浴室热气',cat:'器物',level:0.84,norm:0.68},
+  {id:'hairdryer',n:'吹风机',e:'💨',p:5,d:'暖风低鸣 · 均匀的嗡声',cat:'器物',level:0.86,norm:0.70},
+  {id:'vacuum',n:'吸尘器',e:'🧹',p:5,d:'低频电机轰鸣 · 意外地好睡',cat:'器物',level:0.86,norm:0.74},
+  {id:'ferry',n:'渡轮',e:'⛴️',p:8,d:'船底水声与引擎 · 慢慢靠岸',cat:'交通',level:0.86,norm:0.74},
+  {id:'sleeper',n:'夜行卧铺',e:'🚆',p:8,d:'铁轨节律 · 摇晃着穿过夜色',cat:'交通',level:0.86,norm:0.74}
 ];
 const RINGS=[
  {id:'classic',n:'经典环',e:'⭕',p:0,d:'13px 渐变描边',g:'linear-gradient(135deg,#ffd8c2,#ffb08a)'},
@@ -3913,7 +3946,10 @@ const RINGS=[
 {id:'chunky',n:'厚涂环',e:'🟢',p:8,d:'存在感铺满一圈',g:'linear-gradient(135deg,#ffd6b8,#ff9d76)'},
 {id:'dots',n:'圆点环',e:'⋯',p:9,d:'底轨变成一串小点',g:'linear-gradient(135deg,#d9f0e6,#a9ddc8)'},
 {id:'twin',n:'双轨环',e:'◉',p:10,d:'细线叠在宽轨上',g:'linear-gradient(135deg,#e0e2ff,#b9c0ff)'},
-{id:'pulse',n:'呼吸环',e:'💫',p:12,d:'跟着节奏一明一暗',g:'linear-gradient(135deg,#ffe0ef,#c9b6ff)'}
+{id:'pulse',n:'呼吸环',e:'💫',p:12,d:'跟着节奏一明一暗',g:'linear-gradient(135deg,#ffe0ef,#c9b6ff)'},
+ {id:'segments',n:'分段环',e:'▮',p:9,d:'一段一段地走完',g:'linear-gradient(135deg,#ffe1c4,#ffb38a)'},
+ {id:'halo',n:'光晕环',e:'🌤️',p:11,d:'粗环外带一圈柔光',g:'linear-gradient(135deg,#dff0ff,#b6d6ff)'},
+ {id:'glass',n:'玻璃环',e:'🔮',p:12,d:'半透明，像水晶边缘',g:'linear-gradient(135deg,#e8f6ff,#d2e4ff)'}
 ];
 const PETS=[
  {id:'none',n:'无',e:'·',p:0,d:'保持清爽',g:'linear-gradient(135deg,#f0f0f0,#e2e2e2)'},
@@ -3933,7 +3969,19 @@ const PETS=[
 {id:'turtle',n:'慢慢龟',e:'🐢',p:10,d:'不着急，稳一点',g:'linear-gradient(135deg,#dff2dd,#b7dfb9)'},
 {id:'butterfly',n:'小蝴蝶',e:'🦋',p:12,d:'轻轻落在计时环上',g:'linear-gradient(135deg,#f0e2ff,#d8c0f5)'},
 {id:'mushroom',n:'小蘑菇',e:'🍄',p:10,d:'专注时悄悄冒出来',g:'linear-gradient(135deg,#ffe4dc,#ffc2c2)'},
-{id:'sunflower',n:'向日葵',e:'🌻',p:12,d:'永远朝着有光那边',g:'linear-gradient(135deg,#fff3cf,#ffd980)'}
+{id:'sunflower',n:'向日葵',e:'🌻',p:12,d:'永远朝着有光那边',g:'linear-gradient(135deg,#fff3cf,#ffd980)'},
+ {id:'rabbit',n:'兔兔',e:'🐰',p:10,d:'长耳朵会轻轻抖',g:'linear-gradient(135deg,#fff3ee,#ffdbe0)'},
+ {id:'hamster',n:'仓鼠',e:'🐹',p:9,d:'腮帮子鼓鼓的',g:'linear-gradient(135deg,#fff0d8,#ffd9a8)'},
+ {id:'bear',n:'抱抱熊',e:'🐻',p:11,d:'想给你一个拥抱',g:'linear-gradient(135deg,#f0dcc4,#d8b48c)'},
+ {id:'koala',n:'考拉',e:'🐨',p:12,d:'抱着树慢慢发呆',g:'linear-gradient(135deg,#edf1f5,#c8d1db)'},
+ {id:'otter',n:'水獭',e:'🦦',p:13,d:'仰着漂在水面上',g:'linear-gradient(135deg,#e9d3bf,#c9a17b)'},
+ {id:'sheep',n:'小绵羊',e:'🐑',p:10,d:'软绵绵地陪着你',g:'linear-gradient(135deg,#fffaf0,#e9e1d1)'},
+ {id:'deer',n:'小鹿',e:'🦌',p:13,d:'安静又警觉的搭子',g:'linear-gradient(135deg,#f1d7b8,#d0a372)'},
+ {id:'raccoon',n:'小浣熊',e:'🦝',p:12,d:'好奇地东张西望',g:'linear-gradient(135deg,#dfe3ea,#aab3c0)'},
+ {id:'seal',n:'海豹团团',e:'🦭',p:14,d:'圆滚滚地蹭过来',g:'linear-gradient(135deg,#e6f3ff,#bcd8f0)'},
+ {id:'chick',n:'小鸡仔',e:'🐤',p:8,d:'叽叽喳喳的小跟班',g:'linear-gradient(135deg,#fff6cc,#ffe07a)'},
+ {id:'frog',n:'小青蛙',e:'🐸',p:9,d:'蹲在荷叶上陪你',g:'linear-gradient(135deg,#dcf5c8,#a9df8f)'},
+ {id:'hedgehog',n:'小刺猬',e:'🦔',p:11,d:'看起来扎，其实很软',g:'linear-gradient(135deg,#f5e0cc,#d9b08c)'}
 ];
 
 /* ========== 伙伴 2.0：手绘感 SVG 小生命 + 互动 ========== */
@@ -3954,7 +4002,19 @@ const PET_ART={
  whale:{b:'#bfe4ff',b2:'#86c5f5',belly:'#eef8ff',special:'whale'},
  butterfly:{b:'#f0d9ff',b2:'#c9a0f5',special:'butterfly'},
  mushroom:{b:'#ffb3b3',b2:'#ff8585',special:'mushroom'},
- sunflower:{b:'#ffe082',b2:'#f5b93b',accent:'#8a5a2b',special:'sunflower'}
+ sunflower:{b:'#ffe082',b2:'#f5b93b',accent:'#8a5a2b',special:'sunflower'},
+ rabbit:{b:'#fff7f2',b2:'#f3d6d2',belly:'#ffffff',ear:'bunny'},
+ hamster:{b:'#ffe8c4',b2:'#eec78f',belly:'#fff8ec',ear:'round'},
+ bear:{b:'#d9b28a',b2:'#b98b5f',belly:'#f6e5d0',ear:'round',snout:1},
+ koala:{b:'#d5dce4',b2:'#a9b4c0',belly:'#f1f4f7',ear:'round',snout:1},
+ otter:{b:'#c39a74',b2:'#987250',belly:'#f3e3d0',ear:'none',snout:1,tail:'curl'},
+ sheep:{b:'#fbf8f0',b2:'#e2dbce',belly:'#ffffff',ear:'floppy'},
+ deer:{b:'#d8a878',b2:'#b07f51',belly:'#f8e9d4',ear:'pointy'},
+ raccoon:{b:'#bdc4ce',b2:'#8b94a3',belly:'#eef1f4',ear:'pointy',panda:1,tail:'bush'},
+ seal:{b:'#d7e8f7',b2:'#a9c8e4',belly:'#f3f8fd',special:'seal'},
+ chick:{b:'#ffe37a',b2:'#ffc94a',belly:'#fff4c2',special:'chick'},
+ frog:{b:'#a8e08c',b2:'#79c466',belly:'#e8f7dc',special:'frog'},
+ hedgehog:{b:'#e8c7a4',b2:'#a9754a',belly:'#f8e8d4',special:'hedgehog'}
 };
 let _petSeq=0;
 function petEyes(cx,cy,gap,r,patches){
@@ -4045,6 +4105,37 @@ function petSVG(id, stage){
       '<ellipse cx="60" cy="68" rx="38" ry="30" fill="url(#'+gid+')"/><path d="M36 68 q10 -18 24 -18 q14 0 24 18 q-12 16 -24 16 q-12 0 -24 -16Z" fill="'+c.b2+'" opacity=".5"/>'+
       '<circle cx="60" cy="42" r="20" fill="'+c.b+'"/>'+petEyes(60,40,8,2.8)+petSmile(60,49,4.5)+
       '<circle cx="46" cy="47" r="2.8" fill="#ffa8a8" opacity=".55"/><circle cx="74" cy="47" r="2.8" fill="#ffa8a8" opacity=".55"/></g>';
+  }else if(sp==='seal'){
+    body='<ellipse class="ps-shadow" cx="60" cy="108" rx="32" ry="5" fill="rgba(0,0,0,.11)"/>'+
+      '<g class="ps-body"><ellipse class="ps-wing wl2" cx="21" cy="88" rx="12" ry="18" fill="'+c.b2+'" transform="rotate(28 21 88)"/><ellipse class="ps-wing wr2" cx="99" cy="88" rx="12" ry="18" fill="'+c.b2+'" transform="rotate(-28 99 88)"/>'+
+      '<ellipse cx="60" cy="62" rx="40" ry="42" fill="url(#'+gid+')"/>'+
+      '<ellipse cx="60" cy="78" rx="26" ry="22" fill="'+c.belly+'"/>'+
+      petEyes(60,52,12,3.3)+'<ellipse cx="60" cy="64" rx="5" ry="3.6" fill="#40566b"/>'+petSmile(60,71,4.5)+
+      '<circle cx="35" cy="64" r="4" fill="#ff9fbf" opacity=".45"/><circle cx="85" cy="64" r="4" fill="#ff9fbf" opacity=".45"/>'+
+      '<path class="ps-spark" d="M28 24 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#bfe8ff"/></g>';
+  }else if(sp==='chick'){
+    body='<ellipse class="ps-shadow" cx="60" cy="108" rx="26" ry="5" fill="rgba(0,0,0,.11)"/>'+
+      '<g class="ps-body"><path d="M60 22 q-4 -10 3 -14 q0 7 4 9" stroke="#ffbf3a" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="60" cy="64" rx="38" ry="40" fill="url(#'+gid+')"/>'+
+      '<path class="ps-wing wl" d="M26 66 q-12 8 -2 20 q10 -4 14 -13Z" fill="'+c.b2+'"/><path class="ps-wing wr" d="M94 66 q12 8 2 20 q-10 -4 -14 -13Z" fill="'+c.b2+'"/>'+
+      petEyes(60,54,11,3.3)+'<path d="M53 64 L60 72 L67 64Z" fill="#ff8a3d"/>'+petSmile(60,75,4)+
+      '<path d="M36 92 l-5 8 M42 94 l-2 8 M78 94 l2 8 M84 92 l5 8" stroke="#ff9b30" stroke-width="4" stroke-linecap="round" fill="none"/></g>';
+  }else if(sp==='frog'){
+    body='<ellipse class="ps-shadow" cx="60" cy="108" rx="32" ry="5" fill="rgba(0,0,0,.11)"/>'+
+      '<g class="ps-body"><ellipse cx="20" cy="88" rx="11" ry="16" fill="'+c.b2+'" transform="rotate(30 20 88)"/><ellipse cx="100" cy="88" rx="11" ry="16" fill="'+c.b2+'" transform="rotate(-30 100 88)"/>'+
+      '<circle cx="40" cy="32" r="17" fill="'+c.b+'"/><circle cx="80" cy="32" r="17" fill="'+c.b+'"/>'+
+      petEyes(60,33,20,3.1)+
+      '<ellipse cx="60" cy="68" rx="42" ry="34" fill="url(#'+gid+')"/><ellipse cx="60" cy="78" rx="26" ry="16" fill="'+c.belly+'" opacity=".8"/>'+
+      petSmile(60,70,9)+'<circle cx="31" cy="74" r="4" fill="#ff8f9f" opacity=".45"/><circle cx="89" cy="74" r="4" fill="#ff8f9f" opacity=".45"/></g>';
+  }else if(sp==='hedgehog'){
+    let spk='';
+    for(let i=0;i<12;i++){ const a=(192+i*14.2)*Math.PI/180, rr=46+((i%2)?7:0);
+      spk+='<path d="M60 66 L'+(60+Math.cos(a-.09)*rr).toFixed(1)+' '+(64+Math.sin(a-.09)*rr).toFixed(1)+' L'+(60+Math.cos(a+.09)*rr).toFixed(1)+' '+(64+Math.sin(a+.09)*rr).toFixed(1)+'Z" fill="'+c.b2+'"/>'; }
+    body='<ellipse class="ps-shadow" cx="60" cy="108" rx="30" ry="5" fill="rgba(0,0,0,.11)"/>'+
+      '<g class="ps-body">'+spk+
+      '<ellipse cx="60" cy="70" rx="36" ry="34" fill="url(#'+gid+')"/><ellipse cx="60" cy="79" rx="24" ry="21" fill="'+c.belly+'"/>'+
+      petEyes(60,68,10,3)+'<ellipse cx="60" cy="78" rx="4.5" ry="3.4" fill="#3d2a20"/>'+petSmile(60,84,4)+
+      '<circle cx="40" cy="79" r="3.4" fill="#ff9f9f" opacity=".5"/><circle cx="80" cy="79" r="3.4" fill="#ff9f9f" opacity=".5"/></g>';
   }else{
     // 通用小动物：耳朵 / 尾巴 / 身体 / 表情
     let tail='';
@@ -4054,6 +4145,7 @@ function petSVG(id, stage){
     let ears='';
     if(c.ear==='cat') ears='<path d="M30 42 L32 14 L54 30Z" fill="url(#'+g2id+')"/><path d="M90 42 L88 14 L66 30Z" fill="url(#'+g2id+')"/><path d="M35 36 L36 22 L47 31Z" fill="#ffb0a8"/><path d="M85 36 L84 22 L73 31Z" fill="#ffb0a8"/>';
     else if(c.ear==='pointy') ears='<path d="M28 44 L28 12 L54 28Z" fill="url(#'+g2id+')"/><path d="M92 44 L92 12 L66 28Z" fill="url(#'+g2id+')"/><path d="M33 38 L33 22 L46 30Z" fill="#3a2a22" opacity=".5"/><path d="M87 38 L87 22 L74 30Z" fill="#3a2a22" opacity=".5"/>';
+    else if(c.ear==='bunny') ears='<ellipse cx="40" cy="14" rx="10" ry="24" fill="url(#'+g2id+')"/><ellipse cx="80" cy="14" rx="10" ry="24" fill="url(#'+g2id+')"/><ellipse cx="40" cy="16" rx="5" ry="16" fill="#ffc0c8"/><ellipse cx="80" cy="16" rx="5" ry="16" fill="#ffc0c8"/>';
     else if(c.ear==='floppy') ears='<ellipse cx="28" cy="52" rx="11" ry="22" fill="'+c.b2+'" transform="rotate(18 28 52)"/><ellipse cx="92" cy="52" rx="11" ry="22" fill="'+c.b2+'" transform="rotate(-18 92 52)"/>';
     else if(c.ear==='round') ears='<circle cx="34" cy="26" r="12" fill="'+c.b2+'"/><circle cx="86" cy="26" r="12" fill="'+c.b2+'"/>';
     else if(c.ear==='horn') ears='<path d="M40 32 L36 8 L52 24Z" fill="#ffe3a0"/><path d="M80 32 L84 8 L68 24Z" fill="#ffe3a0"/>';
@@ -4111,8 +4203,8 @@ const PET_STAGES=[
   {n:'闪耀期',min:140,max:250,icon:'⭐',desc:'眼里有光，会认真给你打气'},
   {n:'传说期',min:250,max:Infinity,icon:'👑',desc:'最默契的终身搭子，无所不能'}
 ];
-const PET_FAV={cat:'小鱼干',dog:'骨头饼干',fox:'小饭团',panda:'竹子小饼',dragon:'火龙果',penguin:'小银鱼',owl:'坚果',axolotl:'小虾米',turtle:'生菜叶',plant:'阳光露水',jelly:'海盐汽水',moon:'月光糖',rocket:'星尘能量棒',whale:'磷虾小饼',butterfly:'花蜜',mushroom:'森林露珠',sunflower:'葵花籽'};
-const PET_FOOD_EMOJI={cat:'🐟',dog:'🦴',fox:'🍙',panda:'🎋',dragon:'🍈',penguin:'🐟',owl:'🥜',axolotl:'🦐',turtle:'🥬',plant:'💧',jelly:'🥤',moon:'🍬',rocket:'⭐',whale:'🍤',butterfly:'🌸',mushroom:'🍄',sunflower:'🌻'};
+const PET_FAV={cat:'小鱼干',dog:'骨头饼干',fox:'小饭团',panda:'竹子小饼',dragon:'火龙果',penguin:'小银鱼',owl:'坚果',axolotl:'小虾米',turtle:'生菜叶',plant:'阳光露水',jelly:'海盐汽水',moon:'月光糖',rocket:'星尘能量棒',whale:'磷虾小饼',butterfly:'花蜜',mushroom:'森林露珠',sunflower:'葵花籽',rabbit:'胡萝卜条',hamster:'瓜子仁',bear:'蜂蜜饼',koala:'桉树叶',otter:'贝壳小贝',sheep:'青草团',deer:'苹果片',raccoon:'小浆果',seal:'小银鱼',chick:'小米粒',frog:'小飞虫',hedgehog:'小苹果'};
+const PET_FOOD_EMOJI={cat:'🐟',dog:'🦴',fox:'🍙',panda:'🎋',dragon:'🍈',penguin:'🐟',owl:'🥜',axolotl:'🦐',turtle:'🥬',plant:'💧',jelly:'🥤',moon:'🍬',rocket:'⭐',whale:'🍤',butterfly:'🌸',mushroom:'🍄',sunflower:'🌻',rabbit:'🥕',hamster:'🌰',bear:'🍯',koala:'🍃',otter:'🐚',sheep:'🌿',deer:'🍎',raccoon:'🫐',seal:'🐟',chick:'🌾',frog:'🦗',hedgehog:'🍎'};
 /* ========== 伙伴巨型语库（显式台词 + 组合生成，共 3000+ 句） ========== */
 const PET_DLG={
  greet:{
@@ -4553,7 +4645,13 @@ const CHIMES=[
 {id:'harp',n:'竖琴琶音',e:'🎼',p:8,d:'五个音一路往上',g:'linear-gradient(135deg,#e9e2ff,#c8d0ff)',seq:[523.25,659.25,783.99,1046.5,1318.5],wave:'sine'},
 {id:'musicbox',n:'八音盒',e:'🎠',p:8,d:'清亮、轻、带一点童真',g:'linear-gradient(135deg,#ffe6f0,#ffc8dc)',seq:[1046.5,1318.5,1567.98,2093],wave:'sine'},
 {id:'gong',n:'铜锣',e:'🥁',p:7,d:'低沉一记，余韵散开',g:'linear-gradient(135deg,#f4dfba,#dcb98a)',seq:[196,261.63,392],wave:'triangle'},
-{id:'retro',n:'电子音',e:'👾',p:7,d:'像老游戏通关',g:'linear-gradient(135deg,#d9f0ff,#a9d8f5)',seq:[880,1108.73,1318.5],wave:'sine'}
+{id:'retro',n:'电子音',e:'👾',p:7,d:'像老游戏通关',g:'linear-gradient(135deg,#d9f0ff,#a9d8f5)',seq:[880,1108.73,1318.5],wave:'sine'},
+{id:'sakura',n:'落樱',e:'🌸',p:6,d:'三声轻软的铃音',g:'linear-gradient(135deg,#ffe4ee,#ffc0d6)',seq:[659.25,783.99,987.77],wave:'sine'},
+{id:'dawn',n:'晨光',e:'🌅',p:7,d:'四音上行，温柔唤醒',g:'linear-gradient(135deg,#fff1d6,#ffd1a1)',seq:[523.25,587.33,659.25,783.99],wave:'sine'},
+{id:'star',n:'星屑',e:'✨',p:8,d:'亮晶晶的跳跃泛音',g:'linear-gradient(135deg,#e6e2ff,#c5b8ff)',seq:[1046.5,1567.98,1318.5,2093],wave:'sine'},
+{id:'kalimba',n:'拇指琴',e:'🎹',p:7,d:'木质、温润的拨弦',g:'linear-gradient(135deg,#f4e2c8,#dbb888)',seq:[440,523.25,659.25,783.99],wave:'triangle'},
+{id:'flute',n:'木笛',e:'🪈',p:8,d:'轻缓的三音小调',g:'linear-gradient(135deg,#e8f4e4,#bfe0b8)',seq:[587.33,659.25,783.99],wave:'sine'},
+{id:'crystal',n:'水晶',e:'💎',p:8,d:'清透的高音三连',g:'linear-gradient(135deg,#e0f4ff,#b5dcff)',seq:[1318.5,1567.98,2093],wave:'sine'}
 ];
 const PERKS=[
  {id:'yield',n:'双倍产量',e:'💰',p:16,d:'每个番茄额外 +1 🍅',g:'linear-gradient(135deg,#ffe9b8,#ffcf7a)'},
@@ -4597,7 +4695,15 @@ const AMBIENTS=[
   {id:'nightoffice',n:'深夜办公室',e:'💼',p:13,d:'办公室 + 键盘 + 钟摆',g:'linear-gradient(135deg,#e6e8f0,#c8cce0)',r:'套装',mix:[['office',1],['keyboard',0.45],['pendulum',0.3]]},
   {id:'kettle',n:'炉边烧水',e:'🫖',p:12,d:'沸水 + 篝火 + 猫呼噜',g:'linear-gradient(135deg,#ffe6cc,#f0d0b0)',r:'套装',mix:[['boil',0.75],['fire',0.6],['purr',0.35]]},
   {id:'oldstudy',n:'旧书斋',e:'📖',p:13,d:'翻纸 + 图书馆 + 钟摆',g:'linear-gradient(135deg,#f2e8d4,#dccdb0)',r:'套装',mix:[['paper',0.7],['library',0.65],['pendulum',0.35]]},
-  {id:'cityrain',n:'城市雨夜',e:'🌃',p:13,d:'车流 + 窗上雨 + 人群',g:'linear-gradient(135deg,#dfe4f2,#c4c8e0)',r:'套装',mix:[['traffic',0.8],['rainwindow',0.6],['crowd',0.3]]}
+  {id:'cityrain',n:'城市雨夜',e:'🌃',p:13,d:'车流 + 窗上雨 + 人群',g:'linear-gradient(135deg,#dfe4f2,#c4c8e0)',r:'套装',mix:[['traffic',0.8],['rainwindow',0.6],['crowd',0.3]]},
+  {id:'fireside',n:'壁炉夜读',e:'🪵',p:14,d:'壁炉柴火 + 翻纸 + 雪夜',g:'linear-gradient(135deg,#f5e3cc,#d8bfa4)',r:'套装',mix:[['fireplace',0.9],['paper',0.4],['snow',0.35]]},
+  {id:'tideshore',n:'潮汐海岸',e:'🌊',p:13,d:'潮汐 + 湖畔 + 海鸥',g:'linear-gradient(135deg,#d9effc,#c4d8ea)',r:'套装',mix:[['tide',0.9],['lake',0.5],['seagull',0.25]]},
+  {id:'summernoon',n:'夏日午后',e:'🌻',p:13,d:'蝉鸣 + 老风扇 + 山风',g:'linear-gradient(135deg,#fff4cf,#e3eec2)',r:'套装',mix:[['cicada',0.75],['fan',0.4],['wind',0.3]]},
+  {id:'forestdawn',n:'林间清晨',e:'🐦',p:14,d:'清晨鸟鸣 + 溪流 + 森林',g:'linear-gradient(135deg,#e6f4de,#c8e2b8)',r:'套装',mix:[['dawn',0.8],['stream',0.55],['forest',0.35]]},
+  {id:'ferrydeck',n:'渡轮甲板',e:'⛴️',p:14,d:'渡轮 + 海浪 + 山风',g:'linear-gradient(135deg,#dceaf5,#c2d4e6)',r:'套装',mix:[['ferry',0.85],['wave',0.5],['wind',0.3]]},
+  {id:'sleepcar',n:'夜行卧铺',e:'🚆',p:13,d:'卧铺 + 窗上雨 + 棕噪',g:'linear-gradient(135deg,#e1e4f2,#c3c8de)',r:'套装',mix:[['sleeper',0.85],['rainwindow',0.45],['brown',0.3]]},
+  {id:'sparoom',n:'蒸汽水疗',e:'♨️',p:14,d:'蒸汽 + 瀑布 + 颂钵',g:'linear-gradient(135deg,#e8f2f0,#cfe0dd)',r:'套装',mix:[['steam',0.6],['waterfall',0.45],['bowl',0.35]]},
+  {id:'cozyrain',n:'雨天窗边',e:'🌧️',p:12,d:'毛毛细雨 + 翻纸 + 黑胶',g:'linear-gradient(135deg,#e4ecf5,#ccd6e4)',r:'套装',mix:[['drizzle',0.85],['paper',0.35],['vinyl',0.3]]}
 ];
 const CATS=[
  {k:'theme',n:'🎨 主题',list:THEMES,pre:'theme'},
@@ -4785,7 +4891,7 @@ function updateMixInfo(){
   const sub=$('#mixSub');
   if(sub){
     const un=SOUNDS.filter(function(d){return own('sound:'+d.id);}).length;
-    sub.innerHTML='已解锁 <b>'+un+'</b> / '+SOUNDS.length+' · 全部为真实环境录音'+
+    sub.innerHTML='已解锁 <b>'+un+'</b> / '+SOUNDS.length+' · 内置环境音效'+
       (un<SOUNDS.length?' <button class="go-shop" data-goshop>去市场解锁更多 ↗</button>':'');
   }
   const q=$('#qMix'); if(q) q.textContent=n;
@@ -5126,6 +5232,112 @@ const GEN={
     }
   }
 };
+
+/* =====================================================================
+   v2.3.38 新增白噪音配方：drizzle / downpour / hail / tide / lake / fountain /
+   cicada / dawn / heartbeat / breathing / fireplace / steam / hairdryer /
+   vacuum / ferry / sleeper
+   ===================================================================== */
+Object.assign(GEN,{
+  drizzle(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.10,hi:5200,lo:400});
+    for(let i=0;i<Math.floor(LOOP_SEC*90);i++){
+      const at=Math.floor(r()*L.length);
+      transient(L,sr,at,.005+r()*.012,.08+r()*.14,r,{hi:1800+r()*3000,decay:260+r()*200});
+    }
+  },
+  downpour(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'white',amp:.16,hi:5200,lo:250});
+    noiseLayer(L,sr,r,{kind:'pink',amp:.22,hi:1500,lo:80});
+    for(let i=0;i<Math.floor(LOOP_SEC*260);i++){
+      const at=Math.floor(r()*L.length);
+      transient(L,sr,at,.004+r()*.01,.12+r()*.26,r,{hi:1200+r()*3600,decay:240+r()*260});
+    }
+  },
+  hail(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.08,hi:6000,lo:500});
+    for(let i=0;i<Math.floor(LOOP_SEC*48);i++){
+      const at=Math.floor(r()*L.length);
+      transient(L,sr,at,.006+r()*.01,.5+r()*.45,r,{hi:2600+r()*2600,decay:90+r()*90,thump:600+r()*500});
+    }
+  },
+  tide(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.55,hi:900,lo:40,env:function(t){ const c=.5+.5*Math.sin(2*Math.PI*t/8.0-1.2); return .18+.82*Math.pow(c,1.8); }});
+    for(let i=0;i<Math.floor(LOOP_SEC*10);i++){
+      const at=Math.floor(r()*L.length); transient(L,sr,at,.03,.09,r,{hi:1400,decay:120,thump:180+r()*120});
+    }
+  },
+  lake(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.35,hi:620,lo:40,env:function(t){ return .55+.45*Math.sin(2*Math.PI*t/6.3); }});
+    for(let i=0;i<Math.floor(LOOP_SEC*8);i++){
+      const at=Math.floor(r()*L.length); transient(L,sr,at,.05,.045,r,{hi:900,decay:80});
+    }
+  },
+  fountain(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'white',amp:.13,hi:6500,lo:800});
+    for(let i=0;i<Math.floor(LOOP_SEC*70);i++){
+      const at=Math.floor(r()*L.length); transient(L,sr,at,.004+r()*.008,.06+r()*.14,r,{hi:2200+r()*2600,decay:320+r()*200});
+    }
+    for(let i=0;i<Math.floor(LOOP_SEC*16);i++){
+      const at=Math.floor(r()*L.length),f=500+r()*500; tone(L,sr,at,f,f*1.9,.03,.035,{edge:1.2,curve:1.3,harm:.04});
+    }
+  },
+  cicada(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'white',amp:.10,hi:5600,lo:2200,env:function(t){ const a=.5+.5*Math.sin(2*Math.PI*t/7.3); return .25+.75*a; }});
+    for(let i=0;i<Math.floor(LOOP_SEC*.9);i++){ const at=Math.floor((i*9.5+r()*.4)*sr); tone(L,sr,at,3100+r()*300,2800,1.3,.10,{vib:.55,vibF:48,harm:.03,edge:.9}); }
+  },
+  dawn(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.07,hi:1000,lo:100});
+    let t=.4; while(t<LOOP_SEC-1){
+      const at=Math.floor(t*sr), f=2300+r()*2200, base=.10+r()*.10;
+      const notes=2+Math.floor(r()*4);
+      for(let k=0;k<notes;k++) tone(L,sr,at+Math.floor(k*(.08+r()*.05)*sr),f*(1+k*.08),f*(1.35+r()*.3),.09+r()*.07,base*(1-k*.12),{curve:1.4,harm:.08});
+      t+=1.1+r()*1.5;
+    }
+  },
+  heartbeat(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'brown',amp:.03,hi:160});
+    for(let b=0;b<Math.floor(LOOP_SEC/1.05);b++){
+      const at=Math.floor(b*1.05*sr+.1*sr);
+      tone(L,sr,at,62,42,.16,.85,{curve:.6,harm:.25,edge:1.4,attack:.012});
+      tone(L,sr,at+Math.floor(.27*sr),54,38,.2,.55,{curve:.6,harm:.2,edge:1.3,attack:.015});
+    }
+  },
+  breathing(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.32,hi:1600,lo:180,env:function(t){ const c=(t%4.4)/4.4; return Math.pow(Math.max(0,Math.sin(Math.PI*c)),1.6); }});
+  },
+  fireplace(L,sr,r){
+    GEN.fire(L,sr,r);
+    for(let i=0;i<Math.floor(LOOP_SEC*10);i++){
+      const at=Math.floor(r()*L.length);
+      transient(L,sr,at,.003+r()*.006,.25+r()*.45,r,{hi:2600+r()*2500,decay:600+r()*300});
+    }
+  },
+  steam(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'white',amp:.16,hi:9000,lo:1800,env:function(t){ return .8+.2*Math.sin(2*Math.PI*t/5.2); }});
+    noiseLayer(L,sr,r,{kind:'pink',amp:.06,hi:800});
+  },
+  hairdryer(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'pink',amp:.28,hi:2600,lo:220});
+    tone(L,sr,0,118,118,LOOP_SEC,.10,{edge:.01,harm:.35});
+  },
+  vacuum(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'brown',amp:.28,hi:900,lo:50});
+    noiseLayer(L,sr,r,{kind:'white',amp:.06,hi:5200,lo:900});
+    tone(L,sr,0,92,92,LOOP_SEC,.13,{edge:.01,harm:.4});
+    tone(L,sr,0,184,184,LOOP_SEC,.05,{edge:.01,harm:.2});
+  },
+  ferry(L,sr,r){
+    noiseLayer(L,sr,r,{kind:'brown',amp:.32,hi:280,lo:28,env:function(t){ return .8+.2*Math.sin(2*Math.PI*t/5.5); }});
+    noiseLayer(L,sr,r,{kind:'pink',amp:.14,hi:800,lo:120});
+    tone(L,sr,0,48,48,LOOP_SEC,.16,{edge:.01,harm:.3});
+    for(let i=0;i<Math.floor(LOOP_SEC*7);i++){ const at=Math.floor(r()*L.length); transient(L,sr,at,.08,.09,r,{hi:700,decay:40,thump:110+r()*40}); }
+  },
+  sleeper(L,sr,r){
+    GEN.train(L,sr,r);
+    noiseLayer(L,sr,r,{kind:'brown',amp:.09,hi:220,lo:30});
+  }
+});
 
 /* ---- 生成 / 缓存 ---- */
 function renderSound(def){
@@ -9559,7 +9771,7 @@ function homeLayout(){
   if(wide){
     if(tasks.parentElement!==side) side.appendChild(tasks);
     const sub=$('#v-focus .fold-head .ft small');
-    if(sub) sub.textContent=SOUNDS.length+' 段真实环境录音 · 点开混音台';
+    if(sub) sub.textContent=SOUNDS.length+' 种环境音效 · 点开混音台';
     const fi=$('#v-focus .fold-head .fi');
     if(fi) fi.textContent='🎧';
   }else{
