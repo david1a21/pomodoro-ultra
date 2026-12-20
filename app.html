@@ -1334,8 +1334,8 @@ html.app-ready #bootSplash{opacity:0;pointer-events:none}
 /* ---------- A. 全局氛围与动效 ---------- */
 .bg-float{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .bg-float i{
-  position:absolute;border-radius:50%;filter:blur(46px);opacity:.42;
-  background:radial-gradient(circle at 35% 35%,var(--accent),transparent 68%);
+  position:absolute;border-radius:50%;filter:none;opacity:.42;
+  background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--accent) 88%,transparent),color-mix(in srgb,var(--accent) 45%,transparent) 34%,transparent 70%);
   animation:orbFloat 16s ease-in-out infinite alternate;will-change:transform;
 }
 .bg-float i:nth-child(1){width:240px;height:240px;left:-70px;top:-40px;animation-duration:17s}
@@ -1461,7 +1461,7 @@ body.zen::after{
   animation:zenAura 6.5s ease-in-out infinite;
 }
 @keyframes zenAura{0%,100%{opacity:.55;transform:translate(-50%,-52%) scale(.95)}50%{opacity:.95;transform:translate(-50%,-52%) scale(1.06)}}
-body.zen .bg-float i{opacity:.5;filter:blur(56px)}
+body.zen .bg-float i{opacity:.5}
 body.zen .app{width:100%;max-width:none;min-height:100dvh;padding:0;display:block;position:relative;z-index:1}
 body.zen #v-focus{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
@@ -3515,9 +3515,29 @@ body.zen #timerCard .dur-chip span,body.zen #timerCard .dur-chip b{white-space:n
   }
 }
 
+
+/* ===== v2.3.49 性能优化：去掉实时背景采样与动态大模糊，保证主界面/氛围/全屏流畅 ===== */
+/* 1. 全局禁用毛玻璃实时采样（桌面端顶栏与遮罩是桌面卡顿的主要来源之一；相关底色本身已足够实） */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* 2. 背景漂浮光球与柔光不再使用 CSS blur 滤镜 */
+.bg-float i{filter:none!important;-webkit-filter:none!important}
+/* 3. 全屏背景氛围元素：径向/线性渐变本身已是软边，无需逐帧模糊 */
+.as-snow,.as-bokeh,.as-steam,.as-glow,.as-ray,.as-pass,.as-cloud,.as-smoke{filter:none!important;-webkit-filter:none!important}
+.as-mote{box-shadow:none!important}
+/* 4. 几十个氛围精灵不再每个都强制常驻合成层 */
+.amb-scene i{will-change:auto!important}
+/* 5. 计时圆环中心光晕改为径向渐变，替代 blur(10px)/blur(22px) */
+.halo{
+  background:radial-gradient(circle,var(--accent) 0%,color-mix(in srgb,var(--accent) 68%,transparent) 38%,transparent 72%)!important;
+  filter:none!important;-webkit-filter:none!important;
+}
+body.zen .ring-wrap .halo{filter:none!important;-webkit-filter:none!important}
+/* 6. 隐藏/切页后的氛围层彻底停止动画 */
+.amb-scene[hidden]{display:none!important}
+
 </style>
 <script>
-window.APP_VERSION='2.3.48';
+window.APP_VERSION='2.3.49';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -6376,7 +6396,7 @@ let sndCat='all';
 /* ============================================================
    v2.3.39 氛围动画：每个氛围套装对应一幕循环场景
    ============================================================ */
-function _ambSpans(n,cls,fn){ let h=''; for(let i=0;i<n;i++){ h+='<i class="'+cls+'" style="'+fn(i)+'"></i>'; } return h; }
+function _ambSpans(n,cls,fn){ const cap=(window.innerWidth||1200)<700?26:36; n=Math.min(n,cap); let h=''; for(let i=0;i<n;i++){ h+='<i class="'+cls+'" style="'+fn(i)+'"></i>'; } return h; }
 function _ambDrops(r,n,tint){
   return _ambSpans(n,'as-drop',()=>{
     const l=(r()*100).toFixed(1), d=(.7+r()*.8).toFixed(2), dl=(r()*5).toFixed(2), op=(.2+r()*.55).toFixed(2);
@@ -6393,7 +6413,7 @@ function _ambMotes(r,n,colors){
   colors=colors||['rgba(255,225,150,.9)','rgba(255,245,210,.8)','rgba(180,255,190,.8)'];
   return _ambSpans(n,'as-mote',i=>{
     const l=(r()*100).toFixed(1), t=(8+r()*84).toFixed(1), sz=(2.5+r()*5).toFixed(1), d=(5+r()*8).toFixed(1), dl=(r()*10).toFixed(1), c=colors[i%colors.length];
-    return 'left:'+l+'%;top:'+t+'%;width:'+sz+'px;height:'+sz+'px;background:'+c+';box-shadow:0 0 12px 3px '+c+';animation-duration:'+d+'s;animation-delay:-'+dl+'s';
+    return 'left:'+l+'%;top:'+t+'%;width:'+sz+'px;height:'+sz+'px;background:radial-gradient(circle,'+c+' 0%,transparent 72%);animation-duration:'+d+'s;animation-delay:-'+dl+'s';
   });
 }
 function _ambEmbers(r,n){
@@ -7628,7 +7648,7 @@ function updateAmbScene(){
   const focus=document.getElementById('v-focus');
   const onFocus=!!(focus&&focus.classList.contains('active'));
   const a=onFocus?activeAmbient():null;
-  if(!a){ host.classList.remove('on'); if(card) card.hidden=true; _ambCardCur=''; closeAwFull(); return; }
+  if(!a){ host.classList.remove('on'); host.hidden=true; host.innerHTML=''; _ambSceneCur=''; if(card) card.hidden=true; _ambCardCur=''; closeAwFull(); return; }
   if(_ambSceneCur!==a.id||!host.firstChild){
     const sc=AMB_SCENES[a.id]; if(!sc) return;
     const r=seeded(hashId('ambs:'+a.id));
@@ -7637,7 +7657,7 @@ function updateAmbScene(){
     host.innerHTML=sc.build(r);
     _ambSceneCur=a.id;
   }
-  host.classList.add('on');
+  host.hidden=false; host.classList.add('on');
   if(card&&stage){
     if(_ambCardCur!==a.id||!stage.firstChild){
       const fn=AMB_CARDS[a.id];
