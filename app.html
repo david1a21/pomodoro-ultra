@@ -3374,9 +3374,71 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 @media(max-width:600px){.amb-card{padding:10px 10px 11px;border-radius:18px}.amb-card .aw-head{padding-bottom:8px}.amb-card .aw-stage{border-radius:14px}}
 :root[data-skin="skeuo"] .amb-card{box-shadow:0 2px 0 rgba(255,255,255,.65) inset,0 -1px 0 rgba(0,0,0,.08),0 8px 18px rgba(60,80,120,.10)}
 
+/* ===== v2.3.43 氛围小窗质感升级 + 可互动场景 ===== */
+.amb-card{padding:13px 13px 12px;border-radius:22px;background:linear-gradient(155deg,color-mix(in srgb,var(--card) 92%,#fff) 0%,var(--card) 58%,color-mix(in srgb,var(--card) 94%,var(--accent) 6%) 100%);box-shadow:0 12px 32px rgba(40,32,24,.11),0 1px 0 rgba(255,255,255,.75) inset,0 0 0 1px color-mix(in srgb,var(--card) 76%,#fff)}
+.amb-card .aw-head{padding:1px 3px 10px}
+.amb-card .aw-emoji{width:34px;height:34px;border-radius:12px;font-size:18px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 13%,var(--track)),var(--track));box-shadow:inset 0 0 0 1px var(--line),0 2px 5px rgba(0,0,0,.05)}
+.amb-card .aw-title b{font-size:14px}
+.amb-card .aw-title small{font-size:9.5px}
+.amb-card .aw-live{background:linear-gradient(135deg,rgba(228,87,63,.13),rgba(255,155,92,.12));box-shadow:inset 0 0 0 1px rgba(228,87,63,.10)}
+.amb-card .aw-stage{border-radius:17px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 12px 26px rgba(10,14,28,.22),0 2px 4px rgba(10,14,28,.12)}
+.amb-card .aw-stage::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 13%,transparent 26%),radial-gradient(125% 95% at 50% 40%,transparent 55%,rgba(8,10,22,.28) 100%)}
+.amb-card .aw-stage::after{inset:0;border-radius:inherit;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,.13),transparent 12%,transparent 86%,rgba(0,0,0,.17));box-shadow:inset 0 0 0 1px rgba(255,255,255,.20),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -12px 22px rgba(0,0,0,.10)}
+.amb-card .aw-stage svg{transition:filter .38s ease}
+/* —— 可互动物件 —— */
+.amb-card .aw-stage [data-aw-act]{cursor:pointer;outline:none}
+.amb-card .aw-hot .aw-hit{fill:rgba(0,0,0,0);pointer-events:all;-webkit-tap-highlight-color:transparent}
+.amb-card .aw-hot:focus-visible .aw-hit{stroke:rgba(255,255,255,.7);stroke-width:1.6;stroke-dasharray:4 4}
+.amb-card .aw-hot:active .aw-hit{fill:rgba(255,255,255,.08)}
+.amb-card .aw-hint-mark{pointer-events:none;animation:awHintFloat 2.8s ease-in-out infinite}
+.amb-card .aw-hint-halo{fill:rgba(255,247,214,.10);stroke:rgba(255,249,225,.42);stroke-width:1;transform-origin:center;animation:awHintHalo 2.4s ease-out infinite}
+.amb-card .aw-hint-star{fill:#fff3c4;filter:drop-shadow(0 0 4px rgba(255,226,156,.95));transform-origin:center;animation:awHintStar 2.4s ease-in-out infinite}
+.amb-card.aw-touched .aw-hint-mark{opacity:0;transition:opacity .45s ease}
+@keyframes awHintFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes awHintHalo{0%{transform:scale(.35);opacity:.7}75%,100%{transform:scale(1.55);opacity:0}}
+@keyframes awHintStar{0%,100%{transform:scale(.72) rotate(0);opacity:.55}50%{transform:scale(1.15) rotate(28deg);opacity:1}}
+/* —— 场景反馈动画 —— */
+.aw-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.aw-p{position:absolute;border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:awParticle 1s cubic-bezier(.16,.75,.3,1) forwards;will-change:transform,opacity}
+@keyframes awParticle{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,-30px))) scale(var(--sc,.6));opacity:0}}
+.aw-p.aw-glyph{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;font-weight:800;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.aw-p.aw-blur{filter:blur(2px)}
+.aw-ring{position:absolute;width:16px;height:16px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;transform:translate(-50%,-50%);animation:awRingFx .95s ease-out forwards;pointer-events:none}
+@keyframes awRingFx{0%{transform:translate(-50%,-50%) scale(.3);opacity:.85}100%{transform:translate(-50%,-50%) scale(4.6);opacity:0}}
+.aw-say{position:absolute;z-index:2;transform:translate(-50%,-100%);padding:5px 10px;border-radius:999px;background:rgba(24,21,31,.80);color:#fff;font-size:10px;font-weight:700;letter-spacing:.15px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.15);backdrop-filter:blur(8px);animation:awSayFx 1.5s cubic-bezier(.2,.8,.3,1) forwards;pointer-events:none}
+@keyframes awSayFx{0%{opacity:0;transform:translate(-50%,-70%) scale(.86)}18%{opacity:1;transform:translate(-50%,-118%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-178%) scale(.96)}}
+/* —— 不同互动对应的场景反馈 —— */
+.amb-card .aw-stage.aw-lamps-off svg{filter:brightness(.64) saturate(.78) contrast(1.04)}
+.amb-card .aw-stage.aw-lamps-off::before{background:linear-gradient(118deg,rgba(255,255,255,.09) 0%,transparent 22%),radial-gradient(125% 95% at 50% 40%,transparent 42%,rgba(8,10,26,.42) 100%)}
+.amb-card .aw-stage.aw-flare svg .aw-flame{animation-duration:.27s!important;filter:drop-shadow(0 0 8px #ffb347)}
+.amb-card .aw-stage.aw-gust svg .aw-sway,.amb-card .aw-stage.aw-gust svg .aw-curtain,.amb-card .aw-stage.aw-gust svg .aw-flag,.amb-card .aw-stage.aw-gust svg .aw-petal{animation-duration:.95s!important}
+.amb-card .aw-stage.aw-gust svg .aw-spin{animation-duration:.55s!important}
+.amb-card .aw-stage.aw-rain-boost svg .aw-rain{stroke-width:2.2px;opacity:.95;animation-duration:.4s!important}
+.amb-card .aw-stage.aw-rain-boost svg .aw-ripple{animation-duration:1.1s!important}
+.amb-card .aw-stage.aw-rain-boost svg .aw-snow{animation-duration:2.2s!important}
+.amb-card .aw-stage.aw-music-fast svg .aw-spin{animation-duration:.55s!important}
+.amb-card .aw-stage.aw-twinkle svg .aw-star{animation-duration:.55s!important;fill:#fff8d8}
+.amb-card .aw-stage.aw-page-rush svg .aw-page{animation-duration:.9s!important}
+.amb-card .aw-stage.aw-splash svg .aw-wave{animation-duration:1.45s!important}
+.amb-card .aw-stage.aw-steamy svg .aw-steam{animation-duration:1.05s!important}
+.amb-card .aw-stage.aw-reacting{filter:brightness(1.05) saturate(1.06)}
+/* —— 下方互动按钮 —— */
+.amb-card .aw-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 1px;scrollbar-width:none}
+.amb-card .aw-chips[hidden]{display:none}
+.amb-card .aw-chips::-webkit-scrollbar{display:none}
+.amb-card .aw-chip{flex:none;border:1px solid color-mix(in srgb,var(--line) 80%,var(--accent) 20%);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--track)),var(--track));color:var(--ink);padding:6px 11px;border-radius:999px;font-size:10.5px;font-weight:750;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform .15s ease,background .2s,border-color .2s,box-shadow .2s;touch-action:manipulation}
+.amb-card .aw-chip:hover{background:color-mix(in srgb,var(--accent) 14%,var(--track));border-color:color-mix(in srgb,var(--accent) 28%,transparent);box-shadow:0 3px 9px rgba(0,0,0,.07)}
+.amb-card .aw-chip:active{transform:scale(.94)}
+:root[data-dark="1"] .amb-card{box-shadow:0 12px 28px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.08) inset,0 0 0 1px rgba(255,255,255,.07)}
+:root[data-dark="1"] .amb-card .aw-chip{color:var(--ink)}
+:root[data-skin="skeuo"] .amb-card{box-shadow:0 2px 0 rgba(255,255,255,.65) inset,0 -1px 0 rgba(0,0,0,.08),0 10px 22px rgba(60,80,120,.12)}
+@media(max-width:600px){.amb-card{padding:10px 10px 11px;border-radius:20px}.amb-card .aw-stage{border-radius:15px}.amb-card .aw-chips{padding-top:8px}}
+:root[data-motion="reduced"] .amb-card .aw-hint-mark,:root[data-motion="reduced"] .amb-card .aw-hint-halo,:root[data-motion="reduced"] .amb-card .aw-hint-star{animation:none!important}
+:root[data-motion="reduced"] .aw-p,:root[data-motion="reduced"] .aw-ring,:root[data-motion="reduced"] .aw-say{animation-duration:.01ms!important}
+
 </style>
 <script>
-window.APP_VERSION='2.3.42';
+window.APP_VERSION='2.3.43';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -6903,16 +6965,177 @@ const AMB_CARDS={
     '<g fill="#e8eef5" opacity=".6"><circle cx="70" cy="188" r="1.5"/><circle cx="120" cy="180" r="1"/><circle cx="210" cy="190" r="1.4"/></g></svg>';
   }
 };
+/* 可互动物件热点（SVG viewBox 360×200 坐标） */
+const AMB_HOTSPOTS={
+  rainyroom:[{act:'lamp',label:'💡 台灯',say:'啪嗒 · 灯光暖暖的',x:292,y:84,r:34},{act:'steam',label:'☕ 热茶',say:'热茶冒着气',x:267,y:122,r:24},{act:'rain',label:'🌧 雨窗',say:'雨声更密了',x:140,y:72,r:48}],
+  seaside:[{act:'star',label:'🌅 朝阳',say:'海面亮起来了',x:270,y:64,r:30},{act:'water',label:'⛵ 帆船',say:'小船晃呀晃',x:130,y:110,r:30},{act:'water',label:'🌊 海浪',say:'哗啦——',x:180,y:158,r:44}],
+  rainforest:[{act:'water',label:'💦 瀑布',say:'水花溅起来了',x:300,y:84,r:34},{act:'pet',label:'🐸 小青蛙',say:'呱 · 跳一下',x:140,y:148,r:24},{act:'wind',label:'🍃 雨林',say:'树叶沙沙响',x:70,y:92,r:42}],
+  cafecorner:[{act:'steam',label:'☕ 咖啡',say:'咖啡香飘出来了',x:275,y:120,r:30},{act:'wind',label:'🍰 甜点',say:'看起来很甜',x:70,y:128,r:30},{act:'rain',label:'🌧 窗外雨',say:'雨下大了',x:96,y:72,r:48}],
+  nighttrain:[{act:'star',label:'🚆 窗外',say:'列车驶向下一站',x:150,y:74,r:48},{act:'lamp',label:'💡 阅读灯',say:'暖光打开',x:270,y:110,r:30},{act:'steam',label:'☕ 热饮',say:'热气腾腾',x:237,y:124,r:24}],
+  zenroom:[{act:'steam',label:'🪷 檀香',say:'青烟袅袅',x:212,y:110,r:28},{act:'star',label:'🌙 圆窗',say:'月色真静',x:270,y:62,r:38},{act:'steam',label:'🍵 茶碗',say:'茶还温着',x:160,y:126,r:24}],
+  snowcabin:[{act:'fire',label:'🔥 壁炉',say:'噼啪 · 火更旺了',x:285,y:146,r:42},{act:'wind',label:'❄️ 窗外雪',say:'雪又落下来了',x:100,y:70,r:46},{act:'steam',label:'☕ 热可可',say:'暖暖的',x:200,y:132,r:24}],
+  deepnight:[{act:'lamp',label:'💡 阅读灯',say:'绿光映着书页',x:218,y:118,r:36},{act:'page',label:'📖 书页',say:'翻过一页',x:154,y:132,r:30},{act:'star',label:'🌙 夜空',say:'星星亮了一下',x:190,y:74,r:40}],
+  farm:[{act:'wind',label:'🌬 风车',say:'风车转起来啦',x:302,y:104,r:34},{act:'pet',label:'🐓 小鸡',say:'咯咯哒',x:248,y:156,r:24},{act:'pet',label:'🐑 绵羊',say:'咩~',x:164,y:162,r:26}],
+  raindrive:[{act:'wind',label:'🧹 雨刷',say:'唰——视野清楚了',x:150,y:100,r:42},{act:'music',label:'🎵 车载音乐',say:'♪ 换首歌',x:176,y:172,r:34},{act:'rain',label:'🚗 前车',say:'雨更大了',x:180,y:112,r:26}],
+  nightoffice:[{act:'star',label:'💻 电脑',say:'屏幕亮了一下',x:126,y:120,r:44},{act:'lamp',label:'💡 台灯',say:'灯光变暗了',x:296,y:120,r:30},{act:'star',label:'🌃 夜景',say:'城市还没睡',x:180,y:56,r:46}],
+  kettle:[{act:'steam',label:'🫖 水壶',say:'咕嘟咕嘟',x:184,y:82,r:42},{act:'fire',label:'🔥 炉火',say:'火旺起来了',x:192,y:154,r:42},{act:'pet',label:'🐱 猫咪',say:'呼噜呼噜~',x:58,y:168,r:34}],
+  oldstudy:[{act:'page',label:'📖 书页',say:'又翻过一页',x:180,y:128,r:40},{act:'star',label:'🕯 蜡烛',say:'烛光晃了一下',x:119,y:112,r:28},{act:'star',label:'🪶 羽毛笔',say:'写下今晚的句子',x:278,y:108,r:30}],
+  cityrain:[{act:'star',label:'🌆 霓虹灯',say:'霓虹闪了一下',x:85,y:112,r:28},{act:'rain',label:'🚗 车流',say:'雨刷不过来了',x:80,y:150,r:32},{act:'water',label:'☂️ 雨伞',say:'水花溅起来了',x:170,y:162,r:28}],
+  fireside:[{act:'fire',label:'🔥 壁炉',say:'噼啪 · 火更旺了',x:250,y:144,r:46},{act:'page',label:'📖 翻书',say:'翻过一页',x:76,y:140,r:34},{act:'star',label:'❄️ 雪夜',say:'雪落在窗外',x:72,y:62,r:42}],
+  tideshore:[{act:'star',label:'🗼 灯塔',say:'灯塔亮了',x:331,y:62,r:34},{act:'water',label:'🌊 潮水',say:'潮水漫上来了',x:140,y:150,r:44},{act:'water',label:'⛵ 小船',say:'小船摇呀摇',x:143,y:112,r:24}],
+  summernoon:[{act:'wind',label:'🌀 风扇',say:'呼——风大了一点',x:261,y:104,r:36},{act:'water',label:'🍋 冰饮',say:'咕噜 · 好清爽',x:328,y:128,r:26},{act:'wind',label:'🌻 向日葵',say:'轻轻摆了摆',x:305,y:88,r:24}],
+  forestdawn:[{act:'pet',label:'🦌 小鹿',say:'呦呦~',x:76,y:136,r:36},{act:'water',label:'💧 溪流',say:'溪水叮咚',x:185,y:172,r:42},{act:'star',label:'🌅 晨光',say:'太阳升起来了',x:278,y:62,r:36}],
+  ferrydeck:[{act:'steam',label:'🛳 汽笛',say:'呜——',x:298,y:54,r:30},{act:'wind',label:'🚩 旗帜',say:'海风吹过',x:86,y:68,r:26},{act:'water',label:'🌊 海浪',say:'浪花翻起来了',x:170,y:140,r:46}],
+  sleepcar:[{act:'star',label:'🌙 车窗',say:'月光跟着列车走',x:252,y:76,r:52},{act:'lamp',label:'💡 小灯',say:'灯光调暗了',x:212,y:124,r:30},{act:'pet',label:'🛏 铺位',say:'软软的床',x:40,y:114,r:30}],
+  sparoom:[{act:'water',label:'♨️ 热汤',say:'水波荡开',x:190,y:110,r:64},{act:'steam',label:'🪨 石堆',say:'热气慢慢升起来',x:320,y:158,r:26},{act:'fire',label:'🕯 香薰',say:'烛光摇了一下',x:315,y:174,r:24}],
+  cozyrain:[{act:'music',label:'🎵 唱片机',say:'♪ 唱片转快啦',x:270,y:124,r:30},{act:'pet',label:'🐱 猫咪',say:'呼噜呼噜~',x:150,y:140,r:34},{act:'rain',label:'🌧 雨窗',say:'雨又下密了',x:110,y:76,r:48},{act:'steam',label:'☕ 热饮',say:'暖暖的热气',x:233,y:122,r:24}]
+};
+function _awExpandHex(c){
+  let h=String(c||'').replace('#','');
+  if(h.length===3) h=h.split('').map(function(x){return x+x;}).join('');
+  return h.length===6?h:'';
+}
+function _awPolishSvg(svg,id){
+  const seen={}; let defs='';
+  svg=String(svg||'').replace(/fill="(#[0-9a-fA-F]{3,6})"/g,function(m,c){
+    const h=_awExpandHex(c); if(!h) return m;
+    const key='awg'+h.toLowerCase();
+    if(!seen[key]){
+      seen[key]=1;
+      const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+      const up=function(v,a){return Math.round(v+(255-v)*a);}, dn=function(v,a){return Math.round(v*(1-a));};
+      const hi='rgb('+up(r,.20)+','+up(g,.20)+','+up(b,.20)+')';
+      const lo='rgb('+dn(r,.20)+','+dn(g,.20)+','+dn(b,.20)+')';
+      defs+='<linearGradient id="'+key+'" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="'+hi+'"/><stop offset=".52" stop-color="'+c+'"/><stop offset="1" stop-color="'+lo+'"/></linearGradient>';
+    }
+    return 'fill="url(#'+key+')"';
+  });
+  const hs=(AMB_HOTSPOTS[id]||[]).map(function(h){
+    const r=h.r||30;
+    return '<g class="aw-hot" data-aw-act="'+h.act+'" data-aw-label="'+h.label+'" data-aw-say="'+(h.say||'')+'" data-aw-x="'+h.x+'" data-aw-y="'+h.y+'" role="button" aria-label="'+h.label+'">'+
+      '<circle class="aw-hit" cx="'+h.x+'" cy="'+h.y+'" r="'+r+'"/>'+
+      '<g transform="translate('+(h.x+(h.ox||0))+','+(h.y+(h.oy||0))+'"><g class="aw-hint-mark"><circle class="aw-hint-halo" r="8"/><path class="aw-hint-star" d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1Z"/></g></g></g>';
+  }).join('');
+  return svg.replace(/(<svg\b[^>]*>)/,'$1<defs>'+defs+'</defs>').replace(/<\/svg>\s*$/,'<g class="aw-hots">'+hs+'</g></svg>');
+}
+function _awBurst(stage,x,y,o){
+  o=o||{};
+  let fx=stage.querySelector('.aw-fx');
+  if(!fx){ fx=document.createElement('div'); fx.className='aw-fx'; stage.appendChild(fx); }
+  const n=o.n||6;
+  for(let i=0;i<n;i++){
+    const el=document.createElement('i');
+    el.className='aw-p'+(o.glyph?' aw-glyph':'')+(o.blur?' aw-blur':'');
+    el.style.left=(x/360*100)+'%'; el.style.top=(y/200*100)+'%';
+    const a=-Math.PI/2+(i-(n-1)/2)*(o.spread||.28)+(Math.random()-.5)*.22;
+    const d=(o.dist||24)+Math.random()*(o.distVar||18);
+    el.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px');
+    el.style.setProperty('--dy',(Math.sin(a)*d+(o.gravity||0)).toFixed(1)+'px');
+    el.style.setProperty('--sc',(o.sc||(.45+Math.random()*.5)).toFixed(2));
+    el.style.animationDuration=((o.dur||900)+Math.random()*260)+'ms';
+    el.style.animationDelay=(i*26)+'ms';
+    if(o.glyph){
+      el.textContent=Array.isArray(o.glyph)?o.glyph[i%o.glyph.length]:o.glyph;
+      el.style.color=o.color||'#ff8da1';
+      el.style.fontSize=((o.size||12)+Math.random()*5).toFixed(0)+'px';
+    }else{
+      const sz=(o.size||5)+Math.random()*3;
+      el.style.width=sz.toFixed(1)+'px'; el.style.height=sz.toFixed(1)+'px';
+      el.style.background=o.color||'#ffd66b';
+      el.style.boxShadow='0 0 '+(o.glow||8)+'px '+(o.color||'#ffd66b');
+    }
+    fx.appendChild(el); setTimeout(function(){ el.remove(); },1500);
+  }
+}
+function _awRing(stage,x,y,color){
+  let fx=stage.querySelector('.aw-fx');
+  if(!fx){ fx=document.createElement('div'); fx.className='aw-fx'; stage.appendChild(fx); }
+  const r=document.createElement('i'); r.className='aw-ring';
+  r.style.left=(x/360*100)+'%'; r.style.top=(y/200*100)+'%'; r.style.borderColor=color||'rgba(255,255,255,.7)';
+  fx.appendChild(r); setTimeout(function(){ r.remove(); },1000);
+}
+function _awSpeak(stage,text,x,y){
+  if(!text) return;
+  let fx=stage.querySelector('.aw-fx');
+  if(!fx){ fx=document.createElement('div'); fx.className='aw-fx'; stage.appendChild(fx); }
+  const el=document.createElement('span'); el.className='aw-say'; el.textContent=text;
+  el.style.left=Math.max(14,Math.min(86,x/360*100))+'%'; el.style.top=Math.max(20,Math.min(82,y/200*100))+'%';
+  fx.appendChild(el); setTimeout(function(){ el.remove(); },1600);
+}
+function awReact(h,stage){
+  if(!h||!stage) return;
+  const card=document.getElementById('ambCard'); if(card) card.classList.add('aw-touched');
+  const add=function(cls,ms){ stage.classList.add(cls); clearTimeout(stage['_awT_'+cls]); stage['_awT_'+cls]=setTimeout(function(){ stage.classList.remove(cls); },ms); };
+  let say=h.say||h.label||'';
+  const x=+h.x||180,y=+h.y||100;
+  add('aw-reacting',480);
+  if(h.act==='lamp'){
+    const was=stage.classList.contains('aw-lamps-off');
+    stage.classList.toggle('aw-lamps-off');
+    say=was?'啪嗒 · 灯又亮啦':'啪嗒 · 关灯，安静一下';
+    _awBurst(stage,x,y,{glyph:'✦',n:4,color:'#ffe6a6',dist:18,dur:800,size:9});
+  }else if(h.act==='fire'){
+    add('aw-flare',1300); _awBurst(stage,x,y,{n:12,color:'#ffb14d',dist:30,distVar:28,dur:1100,size:4.5,glow:10,spread:.38});
+  }else if(h.act==='water'){
+    add('aw-splash',1000); _awRing(stage,x,y,'rgba(190,238,255,.78)');
+    _awBurst(stage,x,y-4,{n:8,color:'#b8ecff',dist:30,distVar:22,dur:950,size:4.5,glow:7,spread:.5});
+  }else if(h.act==='rain'){
+    const on=stage.classList.toggle('aw-rain-boost');
+    say=on?'雨下得更密了':'雨小了一点';
+    _awRing(stage,x,y,'rgba(190,225,255,.65)');
+    _awBurst(stage,x,y,{n:7,color:'rgba(190,225,255,.9)',dist:28,distVar:18,dur:850,size:4,glow:6,spread:.45});
+  }else if(h.act==='pet'){
+    _awBurst(stage,x,y,{glyph:['♥','♡','♥'],n:6,color:'#ff8299',dist:26,distVar:16,dur:1100,size:13});
+  }else if(h.act==='steam'){
+    add('aw-steamy',1000); _awBurst(stage,x,y-5,{n:7,color:'rgba(255,255,255,.65)',dist:26,distVar:14,dur:1200,size:7,glow:10,blur:true,spread:.25});
+  }else if(h.act==='music'){
+    const fast=stage.classList.toggle('aw-music-fast');
+    say=fast?'♪ 节奏快起来了':'♪ 慢悠悠地转';
+    _awBurst(stage,x,y,{glyph:['♪','♫','♬'],n:5,color:'#fff1c9',dist:28,distVar:18,dur:1150,size:14});
+  }else if(h.act==='wind'){
+    add('aw-gust',1400); _awBurst(stage,x,y,{glyph:['🍃','✦','🍂'],n:5,color:'#dff3c4',dist:30,distVar:20,dur:1100,size:12,spread:.55});
+  }else if(h.act==='star'){
+    add('aw-twinkle',1200); _awBurst(stage,x,y,{glyph:'✦',n:7,color:'#ffe9a8',dist:24,distVar:20,dur:950,size:10,spread:.55});
+  }else if(h.act==='page'||h.act==='book'){
+    add('aw-page-rush',1400); _awBurst(stage,x,y,{glyph:['✦','·'],n:4,color:'#fff0cf',dist:22,distVar:12,dur:900,size:9});
+  }else{
+    _awBurst(stage,x,y,{glyph:'✦',n:6,color:'#ffe6a6',dist:24,distVar:16,dur:900,size:10});
+  }
+  _awSpeak(stage,say,x,y-8);
+}
+function _awBindStage(stage){
+  if(!stage||stage._awBound) return; stage._awBound=true;
+  stage.addEventListener('click',function(e){
+    const t=e.target&&e.target.closest?e.target.closest('[data-aw-act]'):null;
+    if(!t||!stage.contains(t)) return;
+    awReact({act:t.dataset.awAct,label:t.dataset.awLabel,say:t.dataset.awSay,x:+t.dataset.awX,y:+t.dataset.awY},stage);
+  });
+  stage.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    const t=e.target&&e.target.closest?e.target.closest('[data-aw-act]'):null;
+    if(!t) return; e.preventDefault();
+    awReact({act:t.dataset.awAct,label:t.dataset.awLabel,say:t.dataset.awSay,x:+t.dataset.awX,y:+t.dataset.awY},stage);
+  });
+}
+function _awRenderChips(id,stage){
+  const wrap=document.getElementById('ambCardChips'); if(!wrap) return;
+  const hs=AMB_HOTSPOTS[id]||[];
+  wrap.innerHTML=hs.map(function(h,i){ return '<button type="button" class="aw-chip" data-aw-i="'+i+'">'+h.label+'</button>'; }).join('');
+  wrap.hidden=!hs.length;
+  wrap.querySelectorAll('.aw-chip').forEach(function(b){
+    b.onclick=function(){ const h=hs[+b.dataset.awI]; if(h) awReact(h,stage); };
+  });
+}
 function ensureAmbWindow(){
   if(document.getElementById('ambCard')) return;
   const side=document.querySelector('#v-focus .focus-side');
   if(!side) return;
   const card=document.createElement('div');
   card.className='card amb-card'; card.id='ambCard'; card.hidden=true;
-  card.innerHTML='<div class="aw-head"><div class="aw-title"><span class="aw-emoji" id="ambCardEmoji">🌧️</span><div><b id="ambCardName">氛围小窗</b><small>循环微缩场景 · 跟随氛围套装</small></div></div><span class="aw-live"><i></i>循环中</span></div><div class="aw-stage" id="ambStage" aria-hidden="true"></div>';
+  card.innerHTML='<div class="aw-head"><div class="aw-title"><span class="aw-emoji" id="ambCardEmoji">🌧️</span><div><b id="ambCardName">氛围小窗</b><small id="ambCardSub">循环微缩场景 · 轻点闪光处互动</small></div></div><span class="aw-live"><i></i>循环中</span></div><div class="aw-stage" id="ambStage" aria-hidden="true"></div><div class="aw-chips" id="ambCardChips" hidden></div>';
   side.insertBefore(card, side.firstChild);
+  _awBindStage(card.querySelector('#ambStage'));
 }
-
 let _ambSceneCur='',_ambCardCur='';
 function updateAmbScene(){
   let host=document.getElementById('ambScene');
@@ -6938,9 +7161,13 @@ function updateAmbScene(){
   if(card&&stage){
     if(_ambCardCur!==a.id||!stage.firstChild){
       const fn=AMB_CARDS[a.id];
-      stage.innerHTML=fn?fn():'';
+      stage.className='aw-stage';
+      stage.innerHTML=_awPolishSvg(fn?fn():'',a.id);
       const nm=document.getElementById('ambCardName'), em=document.getElementById('ambCardEmoji');
       if(nm) nm.textContent=a.n; if(em) em.textContent=a.e;
+      card.classList.remove('aw-touched');
+      _awRenderChips(a.id,stage);
+      _awBindStage(stage);
       _ambCardCur=a.id;
     }
     card.hidden=false;
