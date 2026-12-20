@@ -3477,9 +3477,22 @@ body.aw-fs-open{overflow:hidden!important}
 @media(orientation:landscape) and (max-height:500px){.aw-full-hud{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px}.aw-full-exit{top:calc(env(safe-area-inset-top,0px) + 8px);right:10px}.aw-full.aw-full .aw-full-chips{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}}
 :root[data-motion="reduced"] .aw-full-bg svg{filter:blur(26px) brightness(.72)}
 
+/* ===== v2.3.45 全屏性能优化：静态渐变背景 + 无毛玻璃 + 无整图滤镜 ===== */
+.aw-full-bg{filter:none!important;-webkit-filter:none!important;contain:strict;background-color:#0d1224;background-repeat:no-repeat;background-size:cover}
+.aw-full-bg svg{display:none!important}
+.aw-full-shade{background:radial-gradient(120% 85% at 50% 48%,transparent 35%,rgba(5,8,18,.32) 100%)}
+.aw-full .aw-full-stage svg{filter:none!important;-webkit-filter:none!important}
+.aw-full-hud{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(18,21,34,.78)}
+.aw-full-exit{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(18,21,34,.74)}
+.aw-full.aw-full .aw-chip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(18,21,34,.72)}
+.aw-full.aw-full .aw-chip:hover{background:rgba(34,38,56,.82)}
+.aw-full .aw-say{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(20,22,34,.9);box-shadow:0 4px 12px rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.14)}
+.aw-full .aw-full-stage.aw-lamps-off svg{filter:none!important;-webkit-filter:none!important}
+.aw-full .aw-full-stage.aw-lamps-off::after{content:""!important;position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:0;background:rgba(8,10,26,.36);box-shadow:none}
+
 </style>
 <script>
-window.APP_VERSION='2.3.44';
+window.APP_VERSION='2.3.45';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -6568,8 +6581,10 @@ function _awFlames(x,y,s){
     '<path class="aw-flame" d="M0 -1 C-9 -7 -8 -19 -2 -26 C0 -20 4 -21 4 -30 C11 -21 12 -9 5 -1 Z" fill="#ffc247" style="animation-duration:.86s;animation-delay:-.3s"/>'+
     '<path class="aw-flame" d="M0 -2 C-4 -6 -4 -13 -1 -18 C0 -14 2 -15 2 -20 C6 -14 6 -6 2 -2 Z" fill="#fff2b5" style="animation-duration:.66s;animation-delay:-.15s"/></g>';
 }
+let _awGlowSeq=0;
 function _awGlow(x,y,r,col,op){
-  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" opacity="'+(op||.22)+'" class="aw-breathe" style="filter:blur(10px)"/>';
+  const id='awgl'+(++_awGlowSeq), o=(op==null?.22:op);
+  return '<defs><radialGradient id="'+id+'"><stop offset="0" stop-color="'+col+'" stop-opacity="'+o+'"/><stop offset=".38" stop-color="'+col+'" stop-opacity="'+(o*.78).toFixed(3)+'"/><stop offset=".72" stop-color="'+col+'" stop-opacity="'+(o*.28).toFixed(3)+'"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient></defs><circle cx="'+x+'" cy="'+y+'" r="'+(r*1.52)+'" fill="url(#'+id+')"/>';
 }
 function _awWave(d,fill,op,dur,del){
   return '<path class="aw-wave" d="'+d+'" fill="'+fill+'" opacity="'+(op||.7)+'" style="animation-duration:'+(dur||4)+'s;animation-delay:'+(del||0)+'s"/>';
@@ -7084,7 +7099,7 @@ const AMB_CARDS={
     // small bench beside path right, correctly on ground
     '<g transform="translate(218,156)"><rect x="0" y="4" width="54" height="7" rx="3" fill="#8b5f40"/><rect x="0" y="-8" width="54" height="7" rx="3" fill="#a3724c"/><rect x="4" y="11" width="5" height="16" fill="#5f4231"/><rect x="45" y="11" width="5" height="16" fill="#5f4231"/><rect x="4" y="-8" width="5" height="19" fill="#5f4231"/><rect x="45" y="-8" width="5" height="19" fill="#5f4231"/></g>'+
     // lamp post aligned on stone base
-    '<rect x="300" y="90" width="4" height="88" fill="#4f4a48"/><rect x="294" y="176" width="16" height="8" rx="3" fill="#6e6864"/><path d="M302 90 q12 -6 14 4" fill="none" stroke="#4f4a48" stroke-width="4" stroke-linecap="round"/><path d="M312 92 h14 l-3 12 h-8Z" fill="#ffd98a"/><circle cx="319" cy="98" r="18" fill="#ffe2a2" opacity=".28" class="aw-breathe" style="filter:blur(6px)"/>'+
+    '<rect x="300" y="90" width="4" height="88" fill="#4f4a48"/><rect x="294" y="176" width="16" height="8" rx="3" fill="#6e6864"/><path d="M302 90 q12 -6 14 4" fill="none" stroke="#4f4a48" stroke-width="4" stroke-linecap="round"/><path d="M312 92 h14 l-3 12 h-8Z" fill="#ffd98a"/>'+_awGlow(319,98,18,'#ffe2a2',0.28)+''+
     // falling leaves + grass tufts
     '<g fill="#e9823e"><ellipse class="aw-petal" cx="240" cy="60" rx="5" ry="2.4"/><ellipse class="aw-petal" cx="180" cy="70" rx="4" ry="2" style="animation-delay:-3s"/><ellipse class="aw-petal" cx="270" cy="50" rx="4.5" ry="2" style="animation-delay:-5.5s"/></g>'+
     '<g stroke="#7f9b58" stroke-width="2" stroke-linecap="round"><path d="M18 188 l-3 -10 M24 188 l1 -12 M30 188 l4 -9 M338 184 l-3 -10 M344 184 l2 -11"/></g></svg>';
@@ -7104,7 +7119,7 @@ const AMB_CARDS={
     _awWave('M0 162 Q40 152 80 162 T160 162 T240 162 T320 162 T400 162 V200 H0Z','#3b487e',.6,4.9,-2.2)+
     // foreground reeds left + wooden jetty right with lantern
     '<g stroke="#253348" stroke-width="2" stroke-linecap="round"><path d="M8 200 Q12 168 6 148"/><path d="M18 200 Q22 172 28 154"/><path d="M28 200 Q28 176 22 160"/></g><g fill="#253348"><ellipse cx="6" cy="150" rx="3" ry="8"/><ellipse cx="28" cy="156" rx="3" ry="8"/></g>'+
-    '<g><rect x="250" y="158" width="110" height="8" rx="2" fill="#6b4c3f"/><rect x="262" y="166" width="5" height="24" fill="#4d342c"/><rect x="302" y="166" width="5" height="24" fill="#4d342c"/><rect x="342" y="166" width="5" height="24" fill="#4d342c"/><rect x="304" y="130" width="4" height="28" fill="#4d342c"/><path d="M297 130 h18 l-3 15 h-12Z" fill="#ffd486"/><circle cx="306" cy="138" r="22" fill="#ffda96" opacity=".28" class="aw-breathe" style="filter:blur(7px)"/></g>'+
+    '<g><rect x="250" y="158" width="110" height="8" rx="2" fill="#6b4c3f"/><rect x="262" y="166" width="5" height="24" fill="#4d342c"/><rect x="302" y="166" width="5" height="24" fill="#4d342c"/><rect x="342" y="166" width="5" height="24" fill="#4d342c"/><rect x="304" y="130" width="4" height="28" fill="#4d342c"/><path d="M297 130 h18 l-3 15 h-12Z" fill="#ffd486"/>'+_awGlow(306,138,22,'#ffda96',0.28)+'</g>'+
     // tiny rowboat silhouette on water
     '<g transform="translate(96,128)"><g class="aw-bob"><path d="M0 4 q18 10 38 0 l-6 -4 h-26Z" fill="#2a3352"/><path d="M18 0 v-14 l12 14Z" fill="#f6dcb4"/></g></g></svg>';
   },
@@ -7152,7 +7167,7 @@ const AMB_CARDS={
     '<rect x="222" y="88" width="76" height="94" rx="5" fill="#5a3e34"/><rect x="230" y="96" width="60" height="58" rx="4" fill="#ffdf9e"/><rect x="230" y="162" width="60" height="12" rx="2" fill="#48312b"/><circle cx="284" cy="142" r="3.5" fill="#e7c47f"/>'+
     '<g fill="#d8b16e" opacity=".85"><rect x="238" y="124" width="8" height="28"/><rect x="248" y="118" width="7" height="34" fill="#c96a5a"/><rect x="257" y="126" width="9" height="26" fill="#85a57e"/><rect x="268" y="120" width="7" height="32" fill="#9b84bd"/></g>'+
     // hanging lantern left of door
-    '<line x1="206" y1="54" x2="206" y2="68" stroke="#3d2d27" stroke-width="2"/><path d="M198 68 h16 l-3 15 h-10Z" fill="#ffd287"/><circle cx="206" cy="76" r="20" fill="#ffd58d" opacity=".3" class="aw-breathe" style="filter:blur(6px)"/>'+
+    '<line x1="206" y1="54" x2="206" y2="68" stroke="#3d2d27" stroke-width="2"/><path d="M198 68 h16 l-3 15 h-10Z" fill="#ffd287"/>'+_awGlow(206,76,20,'#ffd58d',0.3)+''+
     // potted plant beside door + doormat
     '<path d="M310 164 h20 l-3 18 h-14Z" fill="#b46d55"/><g class="aw-sway" style="transform-origin:320px 164px"><path d="M320 164 q-4 -22 2 -36 M320 150 q-10 -8 -12 -16 M320 154 q10 -8 14 -16" fill="none" stroke="#4d8658" stroke-width="3"/><g fill="#6baa70"><ellipse cx="306" cy="134" rx="9" ry="4" transform="rotate(-30 306 134)"/><ellipse cx="336" cy="136" rx="9" ry="4" transform="rotate(30 336 136)"/><ellipse cx="322" cy="126" rx="8" ry="4"/></g></g>'+
     '<rect x="218" y="180" width="84" height="8" rx="3" fill="#8d5d4f"/>'+
@@ -7168,7 +7183,7 @@ const AMB_CARDS={
     // ground
     '<path d="M0 144 Q90 132 180 142 T360 138 V200 H0Z" fill="url(#awGround)"/>'+
     // tent centered left, base aligned on ground
-    '<g><path d="M42 158 L96 96 L150 158Z" fill="#d9824d"/><path d="M42 158 L96 96 L104 158Z" fill="#e89a63"/><path d="M96 96 L150 158 H104Z" fill="#b9643a"/><path d="M84 158 L96 124 L110 158Z" fill="#ffd88d"/><path d="M42 158 L96 96 L150 158" fill="none" stroke="#f1c08e" stroke-width="2" opacity=".7"/><path d="M96 96 V88" stroke="#c9a57a" stroke-width="2"/><path d="M96 88 l12 3 l-12 4Z" fill="#ffd684"/><circle cx="97" cy="146" r="28" fill="#ffcf82" opacity=".28" class="aw-breathe" style="filter:blur(8px)"/></g>'+
+    '<g><path d="M42 158 L96 96 L150 158Z" fill="#d9824d"/><path d="M42 158 L96 96 L104 158Z" fill="#e89a63"/><path d="M96 96 L150 158 H104Z" fill="#b9643a"/><path d="M84 158 L96 124 L110 158Z" fill="#ffd88d"/><path d="M42 158 L96 96 L150 158" fill="none" stroke="#f1c08e" stroke-width="2" opacity=".7"/><path d="M96 96 V88" stroke="#c9a57a" stroke-width="2"/><path d="M96 88 l12 3 l-12 4Z" fill="#ffd684"/>'+_awGlow(97,146,28,'#ffcf82',0.28)+'</g>'+
     // campfire right, logs aligned at base, flame from logs
     _awGlow(238,142,38,'#ff9c4a',.2)+'<ellipse cx="238" cy="166" rx="30" ry="7" fill="#3a2b26"/><g transform="translate(238,163)">'+_awFlames(0,0,1.16)+'</g>'+
     '<rect x="216" y="164" width="44" height="7" rx="3.5" fill="#6b4632" transform="rotate(-8 238 167)"/><rect x="218" y="164" width="42" height="7" rx="3.5" fill="#8a5b3c" transform="rotate(9 238 167)"/>'+
@@ -7196,7 +7211,7 @@ const AMB_CARDS={
     // tea bushes dotted along rows
     '<g fill="#5b9666"><circle cx="28" cy="180" r="5"/><circle cx="48" cy="177" r="5"/><circle cx="70" cy="178" r="5"/><circle cx="96" cy="182" r="5"/><circle cx="124" cy="184" r="5"/><circle cx="154" cy="188" r="5"/><circle cx="210" cy="180" r="5"/><circle cx="240" cy="176" r="5"/><circle cx="272" cy="178" r="5"/><circle cx="304" cy="182" r="5"/></g>'+
     // tea pavilion right, properly roofed and posts on ground
-    '<g transform="translate(252,126)"><rect x="0" y="0" width="5" height="34" fill="#6f4f3a"/><rect x="44" y="0" width="5" height="34" fill="#6f4f3a"/><rect x="0" y="30" width="49" height="4" fill="#8c6a4f"/><path d="M-8 2 Q24 -18 57 2Z" fill="#9b5a45"/><path d="M-8 2 H57" stroke="#6f4032" stroke-width="2"/><rect x="18" y="10" width="12" height="10" fill="#ffd98b"/><circle cx="24" cy="15" r="17" fill="#ffd58d" opacity=".26" class="aw-breathe" style="filter:blur(6px)"/></g>'+
+    '<g transform="translate(252,126)"><rect x="0" y="0" width="5" height="34" fill="#6f4f3a"/><rect x="44" y="0" width="5" height="34" fill="#6f4f3a"/><rect x="0" y="30" width="49" height="4" fill="#8c6a4f"/><path d="M-8 2 Q24 -18 57 2Z" fill="#9b5a45"/><path d="M-8 2 H57" stroke="#6f4032" stroke-width="2"/><rect x="18" y="10" width="12" height="10" fill="#ffd98b"/>'+_awGlow(24,15,17,'#ffd58d',0.26)+'</g>'+
     // tea picker basket left foreground aligned
     '<g transform="translate(38,158)"><path d="M0 0 h22 l-3 14 h-16Z" fill="#c79a5a"/><path d="M2 -2 q9 -12 18 0" fill="none" stroke="#a67b43" stroke-width="2.5"/><g fill="#5f9a63"><ellipse cx="5" cy="-4" rx="6" ry="3" transform="rotate(-28 5 -4)"/><ellipse cx="17" cy="-4" rx="6" ry="3" transform="rotate(28 17 -4)"/></g></g>'+
     '<g stroke="#75a36e" stroke-width="2" stroke-linecap="round"><path d="M8 196 l-2 -10 M16 196 l1 -11 M26 196 l3 -9"/></g></svg>';
@@ -7233,7 +7248,7 @@ const AMB_CARDS={
     '<g><path d="M196 18 h150 l14 26 H182Z" fill="#d97b62"/><path d="M218 18 h26 l-8 26 h-30Z M276 18 h26 l-6 26 h-28Z M334 18 h12 l10 26 h-28Z" fill="#fff3e0"/><path d="M182 44 h178 v6 H182Z" fill="#b35f4c"/></g>'+
     // wall menu + hanging light
     '<rect x="204" y="70" width="46" height="54" rx="4" fill="#5f6f5f"/><g stroke="#f0e4cb" stroke-width="2" stroke-linecap="round"><path d="M212 82 h30 M212 92 h24 M212 102 h28 M212 112 h18"/></g>'+
-    '<line x1="300" y1="50" x2="300" y2="68" stroke="#8b6f53" stroke-width="2"/><path d="M288 68 h24 l-4 14 h-16Z" fill="#ffd480"/><circle cx="300" cy="78" r="22" fill="#ffd88d" opacity=".32" class="aw-breathe" style="filter:blur(7px)"/>'+
+    '<line x1="300" y1="50" x2="300" y2="68" stroke="#8b6f53" stroke-width="2"/><path d="M288 68 h24 l-4 14 h-16Z" fill="#ffd480"/>'+_awGlow(300,78,22,'#ffd88d',0.32)+''+
     // round bistro table centered right, top & pedestal aligned (x=278)
     '<ellipse cx="278" cy="152" rx="54" ry="13" fill="#b88c60"/><ellipse cx="278" cy="149" rx="54" ry="12" fill="#f1dfc2"/><rect x="274" y="158" width="8" height="34" fill="#7d6048"/><ellipse cx="278" cy="192" rx="28" ry="6" fill="#7d6048"/>'+
     // cup & saucer on table (centered x=250, base at y=146), steam rising
@@ -7284,7 +7299,7 @@ const AMB_CARDS={
     '<rect x="214" y="150" width="52" height="8" rx="3" fill="#9c7652"/><rect x="220" y="158" width="5" height="32" fill="#7a5a40"/><rect x="254" y="158" width="5" height="32" fill="#7a5a40"/>'+
     '<rect x="220" y="140" width="12" height="10" rx="2" fill="#e06e63"/><rect x="234" y="138" width="12" height="12" rx="2" fill="#f2c14e"/><rect x="248" y="141" width="12" height="9" rx="2" fill="#6fa8c4"/><path d="M240 136 l6 -18" stroke="#d9b48a" stroke-width="2.5" stroke-linecap="round"/>'+
     // hanging light bulbs from beam, warm aligned at x=286 y=90
-    '<line x1="286" y1="0" x2="286" y2="78" stroke="#3a2d32" stroke-width="2"/><path d="M278 78 h16 l-3 10 h-10Z" fill="#4a3d42"/><circle cx="286" cy="92" r="7" fill="#ffe0a0"/><circle cx="286" cy="92" r="26" fill="#ffd58a" opacity=".3" class="aw-breathe" style="filter:blur(8px)"/>'+
+    '<line x1="286" y1="0" x2="286" y2="78" stroke="#3a2d32" stroke-width="2"/><path d="M278 78 h16 l-3 10 h-10Z" fill="#4a3d42"/><circle cx="286" cy="92" r="7" fill="#ffe0a0"/>'+_awGlow(286,92,26,'#ffd58a',0.3)+''+
     // stool with palette + brushes right floor
     '<rect x="294" y="160" width="44" height="8" rx="3" fill="#9c7652"/><rect x="300" y="168" width="5" height="26" fill="#7a5a40"/><rect x="328" y="168" width="5" height="26" fill="#7a5a40"/><ellipse cx="316" cy="152" rx="22" ry="8" fill="#d9b48a"/><g fill="#e06e63"><circle cx="302" cy="152" r="3"/><circle cx="314" cy="149" r="3" fill="#f2c14e"/><circle cx="326" cy="152" r="3" fill="#6fa8c4"/></g><path d="M306 144 l8 -22 M322 144 l4 -24" stroke="#c9b18e" stroke-width="2.5" stroke-linecap="round"/>'+
     // dust motes
@@ -7515,7 +7530,11 @@ function _awSyncFullStage(a){
   if(!full||!st||!a||!AMB_CARDS[a.id]) return;
   if(_awFullCur===a.id&&st.firstChild){ updateAwFullHud(); return; }
   const polished=_awPolishSvg(AMB_CARDS[a.id](),a.id);
-  if(bg) bg.innerHTML=polished;
+  if(bg){
+    bg.innerHTML='';
+    const sc=AMB_SCENES[a.id]||{};
+    bg.style.backgroundImage=(sc.tint?sc.tint+',':'')+'radial-gradient(120% 80% at 50% 45%,rgba(255,255,255,.08),transparent 62%),linear-gradient(180deg,#0b1020 0%,#12172b 55%,#0a0f1c 100%)';
+  }
   st.className='aw-stage aw-full-stage';
   st.innerHTML=polished.replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMid meet"');
   const card=document.getElementById('ambCard');
