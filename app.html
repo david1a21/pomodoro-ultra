@@ -3490,9 +3490,33 @@ body.aw-fs-open{overflow:hidden!important}
 .aw-full .aw-full-stage.aw-lamps-off svg{filter:none!important;-webkit-filter:none!important}
 .aw-full .aw-full-stage.aw-lamps-off::after{content:""!important;position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:0;background:rgba(8,10,26,.36);box-shadow:none}
 
+/* ===== v2.3.46 桌面沉浸全屏布局修复：按钮与时长胶囊不再溢出/挤压 ===== */
+body.zen #timerCard .dur-chip{
+  flex:none;white-space:nowrap;min-width:max-content;
+  max-width:none;overflow:visible;text-overflow:clip;
+}
+body.zen #timerCard .dur-chip span,body.zen #timerCard .dur-chip b{white-space:nowrap;display:inline-block}
+@media (min-width:900px) and (orientation:landscape){
+  body.zen #v-focus{padding-left:24px;padding-right:24px}
+  body.zen .timer-card{
+    flex-direction:row;width:100%;max-width:min(1180px,94vw);
+    gap:clamp(18px,4.2vw,64px);align-items:center;justify-content:center;box-sizing:border-box;
+  }
+  body.zen .ring-wrap{width:min(52vh,40vw,480px);min-width:240px;flex:none}
+  body.zen .time{font-size:clamp(54px,7vw,92px)}
+  body.zen .controls{order:-1;flex:none;gap:clamp(12px,1.8vw,24px);margin-top:0}
+  body.zen .play{min-width:clamp(140px,15vw,188px);padding:16px 26px;font-size:16px}
+  body.zen .side{width:clamp(48px,4.4vw,56px);height:clamp(48px,4.4vw,56px)}
+  body.zen #v-focus .timer-card .controls,body.zen #v-focus .timer-card .dur-chip{position:static;margin-top:0}
+  body.zen #timerCard .dur-chip{
+    background:color-mix(in srgb,var(--card) 65%,transparent);padding:9px 15px;
+    font-size:12px;border-radius:999px;box-shadow:0 6px 16px rgba(40,30,20,.06);
+  }
+}
+
 </style>
 <script>
-window.APP_VERSION='2.3.45';
+window.APP_VERSION='2.3.46';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
