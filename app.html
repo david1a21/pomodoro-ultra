@@ -3517,7 +3517,7 @@ body.zen #timerCard .dur-chip span,body.zen #timerCard .dur-chip b{white-space:n
 
 </style>
 <script>
-window.APP_VERSION='2.3.47';
+window.APP_VERSION='2.3.48';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -12620,11 +12620,53 @@ function appIconPlatform(){
 function appIconPlugin(){
   try{ const C=window.Capacitor; if(!C) return null; return (C.Plugins&&C.Plugins.AppIcon)||null; }catch(e){ return null; }
 }
+function _macDockMaskDataUrl(src){
+  return new Promise(function(resolve){
+    try{
+      const ns=window.NativeShell;
+      if(!src||!ns||ns.platform!=='darwin'){ resolve(src); return; }
+      const im=new Image();
+      im.onload=function(){
+        try{
+          const S=1024, x=100, y=100, w=824, h=824, r=185;
+          const cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+          const c=cv.getContext('2d');
+          const shape=function(){
+            c.beginPath();
+            if(c.roundRect){ c.roundRect(x,y,w,h,r); }
+            else{
+              c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+              c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+            }
+          };
+          c.save(); c.shadowColor='rgba(0,0,0,.26)'; c.shadowBlur=20; c.shadowOffsetY=12;
+          c.fillStyle='#000'; shape(); c.fill(); c.restore();
+          c.save(); shape(); c.clip();
+          const sc=Math.max(w/im.width,h/im.height), dw=im.width*sc, dh=im.height*sc;
+          c.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+          c.restore();
+          resolve(cv.toDataURL('image/png'));
+        }catch(e){ resolve(src); }
+      };
+      im.onerror=function(){ resolve(src); };
+      im.src=src;
+    }catch(e){ resolve(src); }
+  });
+}
+function setShellAppIcon(payload){
+  try{
+    const ns=window.NativeShell; if(!ns||!ns.setAppIcon) return Promise.resolve({ok:false});
+    if(ns.platform==='darwin' && payload && payload.dataUrl){
+      return _macDockMaskDataUrl(payload.dataUrl).then(function(url){ return ns.setAppIcon({dataUrl:url}); });
+    }
+    return Promise.resolve(ns.setAppIcon(payload));
+  }catch(e){ return Promise.resolve({ok:false}); }
+}
 function applyAppIconToShell(){
   const plat=appIconPlatform();
   if(plat==='desktop'){
-    if(S.appIcon==='custom' && S.appIconData){ try{ window.NativeShell.setAppIcon({dataUrl:S.appIconData}); }catch(e){} }
-    else { try{ window.NativeShell.setAppIcon({id:S.appIcon||'classic'}); }catch(e){} }
+    if(S.appIcon==='custom' && S.appIconData){ setShellAppIcon({dataUrl:S.appIconData}); }
+    else { setShellAppIcon({id:S.appIcon||'classic'}); }
     return;
   }
   if(plat==='android' || plat==='ios'){
@@ -12677,7 +12719,7 @@ function initAppIconSettings(){
     b.onclick=function(){
       const id=b.dataset.id; S.appIcon=id; save(); paint();
       const pl=plat==='android'||plat==='ios'?appIconPlugin():null;
-      if(plat==='desktop'){ try{ window.NativeShell.setAppIcon({id:id}); }catch(e){} toast('🎨 已切换图标：'+((APP_ICONS.find(function(x){return x.id===id;})||{}).name||id)); }
+      if(plat==='desktop'){ setShellAppIcon({id:id}); toast('🎨 已切换图标：'+((APP_ICONS.find(function(x){return x.id===id;})||{}).name||id)); }
       else if(pl){ try{ Promise.resolve(pl.setIcon({id:id})).then(function(){ toast('🎨 已切换图标：'+((APP_ICONS.find(function(x){return x.id===id;})||{}).name||id)); }).catch(function(e){ toast('切换失败：'+(e&&e.message||'请稍后重试')); }); }catch(e){ toast('当前环境暂不支持切换'); } }
       else { toast('已记住选择，安装 App 后生效'); }
     };
@@ -12696,7 +12738,7 @@ function initAppIconSettings(){
           const g=ctx.createLinearGradient(0,0,size,size); g.addColorStop(0,'#fff8f0'); g.addColorStop(1,'#ffd9b8'); ctx.fillStyle=g; ctx.fillRect(0,0,size,size);
           ctx.drawImage(im,(size-w)/2,(size-h)/2,w,h);
           try{ customData=cv.toDataURL('image/png'); }catch(e){ toast('图片处理失败'); return; }
-          if(plat==='desktop'){ S.appIconData=customData; S.appIcon='custom'; save(); try{ window.NativeShell.setAppIcon({dataUrl:customData}); }catch(e){} toast('🎨 自定义图标已应用'); }
+          if(plat==='desktop'){ S.appIconData=customData; S.appIcon='custom'; save(); setShellAppIcon({dataUrl:customData}); toast('🎨 自定义图标已应用'); }
           paint();
         };
         im.onerror=function(){ toast('图片读取失败'); };
@@ -12708,7 +12750,7 @@ function initAppIconSettings(){
       if(!customData){ toast('请先选择一张图片'); return; }
       if(plat==='desktop'){
         S.appIconData=customData; S.appIcon='custom'; save();
-        try{ Promise.resolve(window.NativeShell.setAppIcon({dataUrl:customData})).then(function(r){ if(r&&r.ok===false) toast('应用失败'); else toast('🎨 自定义图标已应用'); }); }catch(e){ toast('应用失败'); }
+        setShellAppIcon({dataUrl:customData}).then(function(r){ if(r&&r.ok===false) toast('应用失败'); else toast('🎨 自定义图标已应用'); });
       } else if(plat==='android'){
         const pl=appIconPlugin(); if(!pl){ toast('当前版本不支持自定义快捷方式，请升级安装包'); return; }
         try{ Promise.resolve(pl.createShortcut({dataUrl:customData})).then(function(){ toast('📌 已发起创建桌面快捷方式，请在桌面确认固定'); }).catch(function(e){ toast('创建失败：'+(e&&e.message||'当前桌面不支持固定快捷方式')); }); }catch(e){ toast('创建失败'); }
