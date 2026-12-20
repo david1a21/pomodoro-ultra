@@ -3544,7 +3544,7 @@ body.zen .ring-wrap .halo{filter:none!important;-webkit-filter:none!important}
 
 </style>
 <script>
-window.APP_VERSION='2.3.50';
+window.APP_VERSION='2.3.51';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -6127,6 +6127,8 @@ function finish(skipped){
     setMode(next,true);
     saveTimer();
     if(S.auto) start();
+    /* v2.3.51：专注结束（或休息结束）落盘后立刻同步，插在自动开始下一阶段之后，云端拿到的是最新完整状态 */
+    if(!skipped && (focus || wasMode==='long')){ try{ triggerFinishSync(); }catch(e){} }
     if(lastId&&S.review&&own('feat:review')) openReview(lastId);
   } finally {
     st.finishing=false;
@@ -9233,7 +9235,7 @@ function ensureV235Dom(){
      '</div>'+
      '<div id="cloudLoggedIn" hidden>'+
        '<div class="cloud-acct-line"><span>同步账号</span><b id="cloudWho"></b></div>'+
-      '<div class="set-row acct-auto"><div>自动同步<small id="acctAutoHint">每 10 分钟，先合并再上传</small></div><div class="sw" id="acctAutoSw" role="switch"></div></div>'+
+      '<div class="set-row acct-auto"><div>自动同步<small id="acctAutoHint">专注结束立即同步 · 每 '+(S.syncMin||10)+' 分钟再合并上传</small></div><div class="sw" id="acctAutoSw" role="switch"></div></div>'+
        '<div class="me-btns"><button class="btn-main" id="cloudSyncBtn">☁️ 立即双向同步</button></div>'+
        '<div class="me-btns" style="margin-top:8px"><button class="btn-ghost" id="cloudUpload">上传本机</button><button class="btn-ghost" id="cloudPull">下载并合并</button><button class="btn-ghost" id="cloudLogout">退出登录</button></div>'+
        '<div class="acct-tip">头像、昵称、简介、专注记录、花园与访客进度、伙伴亲密度、订阅与全部已购内容都会一起同步。</div>'+
@@ -9282,7 +9284,7 @@ function renderAcctPanel(){
   const tx=$('#pfAcctTx'); if(tx) tx.textContent=S.acctEmail?'已登录':'账号';
   const pb=$('#pfAcctBtn'); if(pb) pb.classList.toggle('on',!!S.acctEmail);
   const asw=$('#acctAutoSw'); if(asw) asw.classList.toggle('on',!!S.syncAuto);
-  const ah=$('#acctAutoHint'); if(ah) ah.textContent='每 '+(S.syncMin||10)+' 分钟，先合并再上传';
+  const ah=$('#acctAutoHint'); if(ah) ah.textContent='专注结束立即同步 · 每 '+(S.syncMin||10)+' 分钟再合并上传';
   try{ if(typeof AcctSync==='object') AcctSync.refresh(); }catch(e){}
 }
 function openAcct(){
@@ -12388,6 +12390,25 @@ const AcctSync=(function(){
   return {register:register,login:login,logout:logout,upload:upload,pullMerge:pullMerge,syncNow:syncNow,
     schedule:schedule,boot:boot,refresh:refresh,state:state,testServer:testServer,isBusy:function(){ return busy; }};
 })();
+/* ========== v2.3.51 · 专注结束即时同步 ========== */
+function triggerFinishSync(){
+  if(typeof navigator!=='undefined' && navigator.onLine===false) return;
+  let tries=0;
+  const attempt=function(){
+    tries++;
+    try{
+      const hasCred=!!((S.syncUser||'').trim() && (S.syncPass||'').trim());
+      if(!hasCred) return;
+      const useAcct=!!S.acctEmail;
+      const busy=useAcct ? AcctSync.isBusy() : UserSync.isBusy();
+      if(busy){ if(tries<8) setTimeout(attempt,700); return; }
+      const p=useAcct ? AcctSync.syncNow(true) : UserSync.syncNow(true);
+      Promise.resolve(p).catch(function(){});
+    }catch(e){}
+  };
+  setTimeout(attempt, 300);
+}
+
 /* ========== 云同步 / 热更新 的界面绑定 ========== */
 const CloudUI=(function(){
   function stateOf(el,msg,tone){ if(el){ el.textContent=msg; if(tone) el.dataset.tone=tone; } }
@@ -12421,7 +12442,7 @@ const CloudUI=(function(){
       asw.classList.toggle('on',S.syncAuto);
       try{ UserSync.schedule(); }catch(e){}
       try{ AcctSync.schedule(); }catch(e){}
-      toast(S.syncAuto?'自动同步已开启（每 '+(S.syncMin||10)+' 分钟）':'自动同步已关闭');
+      toast(S.syncAuto?'自动同步已开启：专注结束立即同步，每 '+(S.syncMin||10)+' 分钟再合并上传':'自动同步已关闭');
     };
     try{ AcctSync.refresh(); }catch(e){}
 
@@ -12444,11 +12465,11 @@ const CloudUI=(function(){
         sw.classList.toggle('on',S.syncAuto);
         UserSync.schedule();
         try{ AcctSync.schedule(); }catch(e){}
-        toast(S.syncAuto?'自动同步已开启（每 '+S.syncMin+' 分钟）':'自动同步已关闭');
+        toast(S.syncAuto?'自动同步已开启：专注结束立即同步，每 '+S.syncMin+' 分钟再合并上传':'自动同步已关闭');
       };
     }
     const hint=$('#syncAutoHint');
-    if(hint) hint.textContent='每 '+(S.syncMin||10)+' 分钟，先合并再上传';
+    if(hint) hint.textContent='专注结束立即同步 · 每 '+(S.syncMin||10)+' 分钟再合并上传';
     const st=$('#syncStateText');
     if(st){
       if(S.lastSync) st.textContent='上次'+(S.lastSyncDir==='upload'?'上传':'同步')+'：'+new Date(S.lastSync).toLocaleString('zh-CN');
