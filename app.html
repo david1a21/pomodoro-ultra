@@ -4620,9 +4620,13 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 .src-prev .src-badge{display:block!important;opacity:1!important;visibility:visible!important}
 .st-rpick-art{background-clip:padding-box}
 
+/* v2.4.7 · 列表封面改为直接内联 SVG 元素 + 内联样式，不依赖旧封面类与背景图/CSS变量 */
+.src-cover,.st-rpick-cover{contain:layout paint;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.src-cover svg,.st-rpick-cover svg{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important}
+
 </style>
 <script>
-window.APP_VERSION='2.4.6';
+window.APP_VERSION='2.4.7';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -14656,7 +14660,7 @@ const STUDY_COVER_PAL={
  observatory:['#29304f','#14182e','#323047','#69729e','#060b21','#172c5c','#14203c','#b3d8ff','#4a4c70','#e8cbb7','#171828','#9d8cf0','#67bce8','#63859c'],
  airport:['#e1e7ee','#b5c0cd','#aeb8c3','#eef3fa','#0c1833','#294066','#223142','#e7f0ff','#8093a8','#ecc7aa','#1d202a','#7f9ed6','#df9b74','#6e9c8e']
 };
-function studyCoverSVG(room){
+function studyCoverMarkup(room){
   const id=room.id, p=STUDY_COVER_PAL[id]||STUDY_COVER_PAL.dawn;
   const wall=p[0],wall2=p[1],floor=p[2],frame=p[3],sky=p[4],sky2=p[5],board=p[6],lamp=p[7],desk=p[8],skin=p[9],hair=p[10],p1=p[11],p2=p[12],plant=p[13];
   const night=/^(night|snow|roof|train|camp|space|music|lighthouse|observatory|airport)$/.test(id);
@@ -14715,14 +14719,27 @@ function studyCoverSVG(room){
       '<rect x="'+(hx-14)+'" y="'+(by-6)+'" width="28" height="7" rx="3" fill="#d8dee8"/>';
   });
   const lamps='<path d="M96 0v18M270 0v20" stroke="'+frame+'" stroke-width="2"/><path d="M80 34h32l-7-16h-18z" fill="'+lamp+'"/><path d="M254 36h32l-7-16h-18z" fill="'+lamp+'"/><ellipse cx="96" cy="40" rx="30" ry="11" fill="'+lamp+'" opacity=".28"/><ellipse cx="270" cy="42" rx="30" ry="11" fill="'+lamp+'" opacity=".24"/>';
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid slice">'+
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display:block;width:100%;height:100%">'+
     '<rect width="360" height="230" fill="'+wall+'"/><rect width="360" height="230" fill="'+wall2+'" opacity=".35"/>'+
     '<rect y="158" width="360" height="72" fill="'+floor+'"/><rect y="155" width="360" height="5" fill="'+frame+'" opacity=".4"/>'+
     '<ellipse cx="270" cy="36" rx="110" ry="76" fill="'+lamp+'" opacity=".12"/>'+
     win+boardEl+lamps+
     '<rect x="20" y="150" width="320" height="8" rx="4" fill="'+frame+'" opacity=".35"/>'+desks+
     '</svg>';
-  return "data:image/svg+xml,"+encodeURIComponent(svg);
+  return svg;
+}
+function studyCoverSVG(room){ return "data:image/svg+xml,"+encodeURIComponent(studyCoverMarkup(room)); }
+function studyCoverInner(room,on,picker){
+  const iconSize=picker?17:20, ix=picker?5:7, iy=picker?4:6;
+  return studyCoverMarkup(room)+
+    '<i style="position:absolute;left:0;right:0;bottom:0;height:40%;z-index:3;background:linear-gradient(180deg,transparent,rgba(14,14,20,.32));pointer-events:none"></i>'+
+    '<span style="position:absolute;left:'+ix+'px;bottom:'+iy+'px;z-index:5;display:block;opacity:1;visibility:visible;font-style:normal;font-size:'+iconSize+'px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.4)">'+room.icon+'</span>'+
+    (picker?'':'<em style="position:absolute;right:6px;top:6px;z-index:5;display:block;opacity:1;visibility:visible;padding:2px 6px;border-radius:999px;background:rgba(18,20,28,.55);color:#fff;font-size:8px;font-weight:750;font-style:normal;line-height:1.45;white-space:nowrap">'+(on?'当前预览':'点选预览')+'</em>');
+}
+function studyCoverBoxStyle(room,picker){
+  const pal=STUDY_COVER_PAL[room.id]||STUDY_COVER_PAL.dawn;
+  return 'position:relative;display:block;flex:none;overflow:hidden;background:'+pal[0]+';'+
+    (picker?'width:92px;height:64px;min-width:92px;border-radius:12px;':'width:100%;height:88px;min-height:88px;border-radius:14px;');
 }
 function studyCoverStyle(room){
   const pal=STUDY_COVER_PAL[room.id]||STUDY_COVER_PAL.dawn;
@@ -14839,7 +14856,7 @@ function renderStudyLobby(){
       const online=studyRoomOnline(r,r.id===cfg.room?cfg.seat:(studyState.roomId===r.id?studyState.userSeat:cfg.seat));
       return '<div class="study-room-card'+(on?' on':'')+'" data-room="'+r.id+'">'+
         '<button class="src-main" type="button" data-pick="'+r.id+'" aria-pressed="'+(on?'true':'false')+'">'+
-          '<div class="src-prev" style="'+studyCoverStyle(r)+'"><span class="src-ic">'+r.icon+'</span><em class="src-badge">'+(on?'当前预览':'点选预览')+'</em></div>'+
+          '<div class="src-cover" style="'+studyCoverBoxStyle(r,false)+'">'+studyCoverInner(r,on,false)+'</div>'+
           '<div class="src-name"><b>'+r.name+'</b><small>'+r.tag+'</small></div>'+
           '<div class="src-desc">'+r.desc+'</div>'+
           '<div class="src-amb">🎧 '+esc(studyRoomAmbNames(r))+'</div>'+
@@ -15320,7 +15337,7 @@ function openStudyRoomSheet(){
     const online=studyRoomOnline(r,r.id===studyState.roomId?studyState.userSeat:cfg.seat);
     return '<div class="st-rpick-wrap'+(r.id===cur?' on':'')+'" data-room="'+r.id+'">'+
       '<button type="button" class="st-rpick-item'+(r.id===cur?' on':'')+'" data-room="'+r.id+'">'+
-        '<span class="st-rpick-art" style="'+studyCoverStyle(r)+'"><i>'+r.icon+'</i></span>'+
+        '<span class="st-rpick-cover" style="'+studyCoverBoxStyle(r,true)+'">'+studyCoverInner(r,false,true)+'</span>'+
         '<span class="st-rpick-copy"><b>'+r.name+'</b><small>'+r.tag+' · '+online+' 人在线</small><p>'+r.desc+'</p><em class="st-rpick-amb">🎧 '+esc(studyRoomAmbNames(r))+'</em></span>'+
         '<em class="st-rpick-go">'+(r.id===cur?'当前':'去这里 →')+'</em>'+
       '</button>'+
