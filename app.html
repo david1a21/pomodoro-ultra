@@ -4605,9 +4605,18 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 .st-seat.off .st-laptop,.st-seat.off .st-mug,.st-seat.off .st-book{opacity:.32}
 .st-seat.off .st-desk{filter:saturate(.72)}
 
+/* v2.4.5 · 封面兜底：SVG 场景始终垫底，微缩细节样式异常时也不会空白 */
+.src-prev .sh-svg,.st-rpick-art .sh-svg{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;display:block}
+.src-prev .src-mini,.st-rpick-art .src-mini{top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:1;background:transparent!important}
+.src-prev::after{pointer-events:none}
+.st-rpick-art>*{position:relative}
+.st-rpick-art>.sh-svg{position:absolute}
+.st-rpick-art>.src-mini{position:absolute}
+.st-rpick-art>i{z-index:3}
+
 </style>
 <script>
-window.APP_VERSION='2.4.4';
+window.APP_VERSION='2.4.5';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -14616,7 +14625,7 @@ function studyHeroArt(id){
     '</svg>';
 }
 function studyRoomCover(room){
-  return '<div class="st-room src-mini" data-room="'+room.id+'" aria-hidden="true">'+
+  return '<div class="st-room src-mini" data-room="'+room.id+'" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%">'+
     '<i class="sm-wall"></i><i class="sm-floor"></i><i class="sm-rug"></i>'+
     '<div class="sm-window"><div class="st-out">'+
       '<i class="st-skyglow"></i><i class="st-sun"></i><i class="st-moon"></i><div class="st-stars"></div>'+
@@ -14726,7 +14735,7 @@ function renderStudyLobby(){
       const online=studyRoomOnline(r,r.id===cfg.room?cfg.seat:(studyState.roomId===r.id?studyState.userSeat:cfg.seat));
       return '<div class="study-room-card'+(on?' on':'')+'" data-room="'+r.id+'">'+
         '<button class="src-main" type="button" data-pick="'+r.id+'" aria-pressed="'+(on?'true':'false')+'">'+
-          '<div class="src-prev">'+studyRoomCover(r)+'<span class="src-ic">'+r.icon+'</span><em class="src-badge">'+(on?'当前预览':'点选预览')+'</em></div>'+
+          '<div class="src-prev">'+studyHeroArt(r.id)+studyRoomCover(r)+'<span class="src-ic">'+r.icon+'</span><em class="src-badge">'+(on?'当前预览':'点选预览')+'</em></div>'+
           '<div class="src-name"><b>'+r.name+'</b><small>'+r.tag+'</small></div>'+
           '<div class="src-desc">'+r.desc+'</div>'+
           '<div class="src-amb">🎧 '+esc(studyRoomAmbNames(r))+'</div>'+
@@ -15207,7 +15216,7 @@ function openStudyRoomSheet(){
     const online=studyRoomOnline(r,r.id===studyState.roomId?studyState.userSeat:cfg.seat);
     return '<div class="st-rpick-wrap'+(r.id===cur?' on':'')+'" data-room="'+r.id+'">'+
       '<button type="button" class="st-rpick-item'+(r.id===cur?' on':'')+'" data-room="'+r.id+'">'+
-        '<span class="st-rpick-art">'+studyRoomCover(r)+'<i>'+r.icon+'</i></span>'+
+        '<span class="st-rpick-art">'+studyHeroArt(r.id)+studyRoomCover(r)+'<i>'+r.icon+'</i></span>'+
         '<span class="st-rpick-copy"><b>'+r.name+'</b><small>'+r.tag+' · '+online+' 人在线</small><p>'+r.desc+'</p><em class="st-rpick-amb">🎧 '+esc(studyRoomAmbNames(r))+'</em></span>'+
         '<em class="st-rpick-go">'+(r.id===cur?'当前':'去这里 →')+'</em>'+
       '</button>'+
