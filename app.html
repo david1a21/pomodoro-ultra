@@ -4485,9 +4485,129 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 @media (prefers-reduced-motion:reduce){.src-mini,.src-mini *{animation:none!important}}
 :root[data-motion="reduced"] .src-mini,:root[data-motion="reduced"] .src-mini *{animation:none!important}
 
+/* ============================================================
+   v2.4.4 · 24 间自习室 + 更真实的场景细节
+   ============================================================ */
+/* 新 8 间 Hero / 卡片主题 */
+.study-hero[data-room="libhall"],.study-room-card[data-room="libhall"]{--h-wall:#efe4d1;--h-floor:#b98a5d;--h-trim:#8c623f;--h-sky:#f6e4be;--h-frame:#fbf5ea;--h-board:#32453a;--h-glow:#ffcb7d;--h-lamp:#e8bd6f;--h-cord:#7a634e;--h-desk:#c89b68;--h-desk2:#94683f;--h-plant:#7fa27a;--h-pot:#b57b5c;--h-laptop:#dde1e2;--h-screen:#2e3b3c;--h-p1:#d98c68;--h-p2:#7d9bb5;--h-skin:#f0c9a9;--h-skin2:#e0b28f;--h-hair:#31261f;--h-hair2:#2a2c34;--h-wave:#82b7c4;--h-wave2:#5d95a4;--h-tree:#7ca278;--h-tree2:#5b7d59;--hero-ink:#3c2c20;--hero-sub:#7d6754;--hero-cta:#c78a4e;--hero-cta2:#e6b272;--hero-chip:rgba(255,255,255,.58)}
+.study-hero[data-room="school"],.study-room-card[data-room="school"]{--h-wall:#eef2ef;--h-floor:#b9b7b0;--h-trim:#8c9997;--h-sky:#cfddea;--h-frame:#fbfdff;--h-board:#2f5243;--h-glow:#eaf3ff;--h-lamp:#f4f8ff;--h-cord:#8a9499;--h-desk:#d2b083;--h-desk2:#9c7c53;--h-plant:#7daa7f;--h-pot:#b97c5f;--h-laptop:#dce2e8;--h-screen:#2b3c47;--h-p1:#6f9bd0;--h-p2:#d98c76;--h-skin:#efc9ab;--h-skin2:#dcae8d;--h-hair:#2c2b30;--h-hair2:#3c2f28;--h-wave:#84b4c8;--h-wave2:#5e94ad;--h-tree:#7ba17e;--h-tree2:#5b7f60;--hero-ink:#29343a;--hero-sub:#65757c;--hero-cta:#4f8bb5;--hero-cta2:#77b6c9;--hero-chip:rgba(255,255,255,.62)}
+.study-hero[data-room="lighthouse"],.study-room-card[data-room="lighthouse"]{--h-wall:#253147;--h-floor:#4f4742;--h-trim:#121a2a;--h-sky:#0a1a38;--h-frame:#7b8fae;--h-board:#1d2c3d;--h-glow:#ffe0a0;--h-lamp:#ffe2a6;--h-cord:#8b8ea8;--h-desk:#6f5a4b;--h-desk2:#483a31;--h-plant:#5f8e88;--h-pot:#93655a;--h-laptop:#cfd8e6;--h-screen:#0e1a2e;--h-p1:#e09a70;--h-p2:#7e9ec9;--h-skin:#ecc9ae;--h-skin2:#d5ae94;--h-hair:#1e2029;--h-hair2:#302827;--h-wave:#3f608f;--h-wave2:#2a466d;--h-tree:#3c5968;--h-tree2:#283f4d;--hero-ink:#f2f5ff;--hero-sub:#b4c1dd;--hero-cta:#e6a25f;--hero-cta2:#f5cb86;--hero-chip:rgba(255,255,255,.12)}
+.study-hero[data-room="lake"],.study-room-card[data-room="lake"]{--h-wall:#e9e5d4;--h-floor:#c1a17c;--h-trim:#8f8b72;--h-sky:#f2d9b4;--h-frame:#fdf8ee;--h-board:#3d5246;--h-glow:#ffd79a;--h-lamp:#ffd694;--h-cord:#817c6b;--h-desk:#cfa978;--h-desk2:#9d7a4f;--h-plant:#80a87e;--h-pot:#ba7f60;--h-laptop:#dfe1dd;--h-screen:#2f3c3e;--h-p1:#6fa9ac;--h-p2:#d99470;--h-skin:#f0c9a8;--h-skin2:#deb28e;--h-hair:#322a23;--h-hair2:#2b2e36;--h-wave:#78b7c5;--h-wave2:#5598aa;--h-tree:#7fa67c;--h-tree2:#5e8560;--hero-ink:#32382f;--hero-sub:#707864;--hero-cta:#4f99a2;--hero-cta2:#7fc2b9;--hero-chip:rgba(255,255,255,.58)}
+.study-hero[data-room="courtyard"],.study-room-card[data-room="courtyard"]{--h-wall:#b9a99a;--h-floor:#9b8064;--h-trim:#5d534c;--h-sky:#d9d3d3;--h-frame:#7c4d3e;--h-board:#3e3530;--h-glow:#ffbe7a;--h-lamp:#f0a878;--h-cord:#7b6b5f;--h-desk:#b18a63;--h-desk2:#7f5f41;--h-plant:#7c9c6d;--h-pot:#a66a56;--h-laptop:#dad9d4;--h-screen:#2f3038;--h-p1:#c97e62;--h-p2:#7d91a8;--h-skin:#efc7a7;--h-skin2:#dab08f;--h-hair:#2c2420;--h-hair2:#312b2c;--h-wave:#86a9b2;--h-wave2:#648991;--h-tree:#72956a;--h-tree2:#4f704d;--hero-ink:#3a2e26;--hero-sub:#7d6a5b;--hero-cta:#c56a4f;--hero-cta2:#e29a70;--hero-chip:rgba(255,255,255,.5)}
+.study-hero[data-room="treehouse"],.study-room-card[data-room="treehouse"]{--h-wall:#2f4433;--h-floor:#59402c;--h-trim:#18261a;--h-sky:#1c3b2d;--h-frame:#6a4e35;--h-board:#213727;--h-glow:#ffd287;--h-lamp:#ffd28b;--h-cord:#7f6a54;--h-desk:#785a3d;--h-desk2:#4b3524;--h-plant:#85b57b;--h-pot:#a56d4e;--h-laptop:#d0d7d0;--h-screen:#0f2117;--h-p1:#e09a6b;--h-p2:#84b88e;--h-skin:#edc9aa;--h-skin2:#d6ae8d;--h-hair:#211b16;--h-hair2:#342a22;--h-wave:#41725d;--h-wave2:#2d5543;--h-tree:#457a52;--h-tree2:#285137;--hero-ink:#f3f1df;--hero-sub:#b7c4a9;--hero-cta:#75a86a;--hero-cta2:#a7cf8e;--hero-chip:rgba(255,255,255,.12)}
+.study-hero[data-room="observatory"],.study-room-card[data-room="observatory"]{--h-wall:#242a47;--h-floor:#323047;--h-trim:#101327;--h-sky:#060b21;--h-frame:#69729e;--h-board:#14203c;--h-glow:#9eccff;--h-lamp:#b3d8ff;--h-cord:#7c7c9c;--h-desk:#4a4c70;--h-desk2:#2e3050;--h-plant:#63859c;--h-pot:#776183;--h-laptop:#d3dcee;--h-screen:#091126;--h-p1:#9d8cf0;--h-p2:#67bce8;--h-skin:#e9ccb8;--h-skin2:#cfb09f;--h-hair:#171828;--h-hair2:#292538;--h-wave:#3e578f;--h-wave2:#2a3e6b;--h-tree:#3d4d76;--h-tree2:#273557;--hero-ink:#eef2ff;--hero-sub:#aab5dc;--hero-cta:#7c8fe8;--hero-cta2:#7bd0ff;--hero-chip:rgba(255,255,255,.12)}
+.study-hero[data-room="airport"],.study-room-card[data-room="airport"]{--h-wall:#e5eaf0;--h-floor:#b3bcc7;--h-trim:#7a8794;--h-sky:#0d1830;--h-frame:#eef3fa;--h-board:#223142;--h-glow:#cfe2ff;--h-lamp:#e7f0ff;--h-cord:#8b95a5;--h-desk:#8093a8;--h-desk2:#56687c;--h-plant:#6e9c8e;--h-pot:#9a7181;--h-laptop:#e1e7ee;--h-screen:#121c2f;--h-p1:#7f9ed6;--h-p2:#df9b74;--h-skin:#edc8ab;--h-skin2:#d8ad8e;--h-hair:#1d202a;--h-hair2:#30292b;--h-wave:#6c8fb8;--h-wave2:#4b6f98;--h-tree:#5f7f86;--h-tree2:#415f66;--hero-ink:#26313d;--hero-sub:#637282;--hero-cta:#4b7ec4;--hero-cta2:#6fa9df;--hero-chip:rgba(255,255,255,.6)}
+
+/* 新 8 间选房弹层主题 */
+.st-rpick-item[data-room="libhall"]{--h-wall:#efe4d1;--h-floor:#b98a5d;--h-trim:#8c623f;--h-sky:#f6e4be;--h-frame:#fbf5ea;--h-board:#32453a;--h-glow:#ffcb7d;--h-lamp:#e8bd6f;--h-cord:#7a634e;--h-desk:#c89b68;--h-desk2:#94683f;--h-plant:#7fa27a;--h-pot:#b57b5c;--h-laptop:#dde1e2;--h-screen:#2e3b3c;--h-p1:#d98c68;--h-p2:#7d9bb5;--h-skin:#f0c9a9;--h-skin2:#e0b28f;--h-hair:#31261f;--h-hair2:#2a2c34;--h-wave:#82b7c4;--h-wave2:#5d95a4;--h-tree:#7ca278;--h-tree2:#5b7d59;--hero-ink:#3c2c20;--hero-sub:#7d6754;--hero-cta:#c78a4e;--hero-cta2:#e6b272;--hero-chip:rgba(255,255,255,.58)}
+.st-rpick-item[data-room="school"]{--h-wall:#eef2ef;--h-floor:#b9b7b0;--h-trim:#8c9997;--h-sky:#cfddea;--h-frame:#fbfdff;--h-board:#2f5243;--h-glow:#eaf3ff;--h-lamp:#f4f8ff;--h-cord:#8a9499;--h-desk:#d2b083;--h-desk2:#9c7c53;--h-plant:#7daa7f;--h-pot:#b97c5f;--h-laptop:#dce2e8;--h-screen:#2b3c47;--h-p1:#6f9bd0;--h-p2:#d98c76;--h-skin:#efc9ab;--h-skin2:#dcae8d;--h-hair:#2c2b30;--h-hair2:#3c2f28;--h-wave:#84b4c8;--h-wave2:#5e94ad;--h-tree:#7ba17e;--h-tree2:#5b7f60;--hero-ink:#29343a;--hero-sub:#65757c;--hero-cta:#4f8bb5;--hero-cta2:#77b6c9;--hero-chip:rgba(255,255,255,.62)}
+.st-rpick-item[data-room="lighthouse"]{--h-wall:#253147;--h-floor:#4f4742;--h-trim:#121a2a;--h-sky:#0a1a38;--h-frame:#7b8fae;--h-board:#1d2c3d;--h-glow:#ffe0a0;--h-lamp:#ffe2a6;--h-cord:#8b8ea8;--h-desk:#6f5a4b;--h-desk2:#483a31;--h-plant:#5f8e88;--h-pot:#93655a;--h-laptop:#cfd8e6;--h-screen:#0e1a2e;--h-p1:#e09a70;--h-p2:#7e9ec9;--h-skin:#ecc9ae;--h-skin2:#d5ae94;--h-hair:#1e2029;--h-hair2:#302827;--h-wave:#3f608f;--h-wave2:#2a466d;--h-tree:#3c5968;--h-tree2:#283f4d;--hero-ink:#f2f5ff;--hero-sub:#b4c1dd;--hero-cta:#e6a25f;--hero-cta2:#f5cb86;--hero-chip:rgba(255,255,255,.12)}
+.st-rpick-item[data-room="lake"]{--h-wall:#e9e5d4;--h-floor:#c1a17c;--h-trim:#8f8b72;--h-sky:#f2d9b4;--h-frame:#fdf8ee;--h-board:#3d5246;--h-glow:#ffd79a;--h-lamp:#ffd694;--h-cord:#817c6b;--h-desk:#cfa978;--h-desk2:#9d7a4f;--h-plant:#80a87e;--h-pot:#ba7f60;--h-laptop:#dfe1dd;--h-screen:#2f3c3e;--h-p1:#6fa9ac;--h-p2:#d99470;--h-skin:#f0c9a8;--h-skin2:#deb28e;--h-hair:#322a23;--h-hair2:#2b2e36;--h-wave:#78b7c5;--h-wave2:#5598aa;--h-tree:#7fa67c;--h-tree2:#5e8560;--hero-ink:#32382f;--hero-sub:#707864;--hero-cta:#4f99a2;--hero-cta2:#7fc2b9;--hero-chip:rgba(255,255,255,.58)}
+.st-rpick-item[data-room="courtyard"]{--h-wall:#b9a99a;--h-floor:#9b8064;--h-trim:#5d534c;--h-sky:#d9d3d3;--h-frame:#7c4d3e;--h-board:#3e3530;--h-glow:#ffbe7a;--h-lamp:#f0a878;--h-cord:#7b6b5f;--h-desk:#b18a63;--h-desk2:#7f5f41;--h-plant:#7c9c6d;--h-pot:#a66a56;--h-laptop:#dad9d4;--h-screen:#2f3038;--h-p1:#c97e62;--h-p2:#7d91a8;--h-skin:#efc7a7;--h-skin2:#dab08f;--h-hair:#2c2420;--h-hair2:#312b2c;--h-wave:#86a9b2;--h-wave2:#648991;--h-tree:#72956a;--h-tree2:#4f704d;--hero-ink:#3a2e26;--hero-sub:#7d6a5b;--hero-cta:#c56a4f;--hero-cta2:#e29a70;--hero-chip:rgba(255,255,255,.5)}
+.st-rpick-item[data-room="treehouse"]{--h-wall:#2f4433;--h-floor:#59402c;--h-trim:#18261a;--h-sky:#1c3b2d;--h-frame:#6a4e35;--h-board:#213727;--h-glow:#ffd287;--h-lamp:#ffd28b;--h-cord:#7f6a54;--h-desk:#785a3d;--h-desk2:#4b3524;--h-plant:#85b57b;--h-pot:#a56d4e;--h-laptop:#d0d7d0;--h-screen:#0f2117;--h-p1:#e09a6b;--h-p2:#84b88e;--h-skin:#edc9aa;--h-skin2:#d6ae8d;--h-hair:#211b16;--h-hair2:#342a22;--h-wave:#41725d;--h-wave2:#2d5543;--h-tree:#457a52;--h-tree2:#285137;--hero-ink:#f3f1df;--hero-sub:#b7c4a9;--hero-cta:#75a86a;--hero-cta2:#a7cf8e;--hero-chip:rgba(255,255,255,.12)}
+.st-rpick-item[data-room="observatory"]{--h-wall:#242a47;--h-floor:#323047;--h-trim:#101327;--h-sky:#060b21;--h-frame:#69729e;--h-board:#14203c;--h-glow:#9eccff;--h-lamp:#b3d8ff;--h-cord:#7c7c9c;--h-desk:#4a4c70;--h-desk2:#2e3050;--h-plant:#63859c;--h-pot:#776183;--h-laptop:#d3dcee;--h-screen:#091126;--h-p1:#9d8cf0;--h-p2:#67bce8;--h-skin:#e9ccb8;--h-skin2:#cfb09f;--h-hair:#171828;--h-hair2:#292538;--h-wave:#3e578f;--h-wave2:#2a3e6b;--h-tree:#3d4d76;--h-tree2:#273557;--hero-ink:#eef2ff;--hero-sub:#aab5dc;--hero-cta:#7c8fe8;--hero-cta2:#7bd0ff;--hero-chip:rgba(255,255,255,.12)}
+.st-rpick-item[data-room="airport"]{--h-wall:#e5eaf0;--h-floor:#b3bcc7;--h-trim:#7a8794;--h-sky:#0d1830;--h-frame:#eef3fa;--h-board:#223142;--h-glow:#cfe2ff;--h-lamp:#e7f0ff;--h-cord:#8b95a5;--h-desk:#8093a8;--h-desk2:#56687c;--h-plant:#6e9c8e;--h-pot:#9a7181;--h-laptop:#e1e7ee;--h-screen:#121c2f;--h-p1:#7f9ed6;--h-p2:#df9b74;--h-skin:#edc8ab;--h-skin2:#d8ad8e;--h-hair:#1d202a;--h-hair2:#30292b;--h-wave:#6c8fb8;--h-wave2:#4b6f98;--h-tree:#5f7f86;--h-tree2:#415f66;--hero-ink:#26313d;--hero-sub:#637282;--hero-cta:#4b7ec4;--hero-cta2:#6fa9df;--hero-chip:rgba(255,255,255,.6)}
+
+/* 新 8 间完整场景变量 */
+.st-room[data-room="libhall"]{--wall1:#f0e6d6;--wall2:#d4c2a9;--wall-line:rgba(90,63,40,.07);--floor1:#bd8f62;--floor2:#8b623f;--floor-edge:#5d4027;--frame:#fbf5ea;--sky1:#f8e9c9;--sky2:#e3c79b;--board:#314439;--board-ink:#f4f1e4;--lamp:#f0c87c;--lamp-glow:rgba(255,205,125,.5);--cord:#7a634e;--desk1:#c99c69;--desk2:#94683f;--desk-edge:#5c3d24;--scene-ink:#30271f;--scene-mut:#6c5b4a;--me-ring:rgba(199,138,78,.9);--out-water:#82b7c4;--out-water2:#5d95a4;--out-tree:#7ca278;--out-tree2:#5b7d59}
+.st-room[data-room="school"]{--wall1:#edf1ee;--wall2:#cbd6d5;--wall-line:rgba(45,70,65,.07);--floor1:#c2c0b8;--floor2:#98968f;--floor-edge:#6c6a64;--frame:#fbfdff;--sky1:#cfe0ee;--sky2:#9ebbd1;--board:#2d5143;--board-ink:#f7faf4;--lamp:#f6f9ff;--lamp-glow:rgba(230,242,255,.55);--cord:#8a9499;--desk1:#d5b486;--desk2:#9e7e55;--desk-edge:#6b5238;--scene-ink:#273137;--scene-mut:#5f6c70;--me-ring:rgba(79,139,181,.9);--out-water:#84b4c8;--out-water2:#5e94ad;--out-tree:#7ba17e;--out-tree2:#5b7f60}
+.st-room[data-room="lighthouse"]{--wall1:#28354c;--wall2:#141c2e;--wall-line:rgba(255,255,255,.04);--floor1:#514943;--floor2:#322c29;--floor-edge:#1c1816;--frame:#7b8fae;--sky1:#08173a;--sky2:#25436f;--board:#1c2b3c;--board-ink:#eef4ff;--lamp:#ffe2a6;--lamp-glow:rgba(255,215,145,.48);--cord:#8b8ea8;--desk1:#735d4d;--desk2:#4a3c32;--desk-edge:#241c17;--scene-ink:#f2f5ff;--scene-mut:#aebbd6;--me-ring:rgba(236,166,96,.92);--out-water:#3f608f;--out-water2:#2a466d;--out-tree:#3c5968;--out-tree2:#283f4d}
+.st-room[data-room="lake"]{--wall1:#ebe7d6;--wall2:#cac7b1;--wall-line:rgba(80,70,45,.07);--floor1:#c4a37d;--floor2:#977752;--floor-edge:#6b5238;--frame:#fdf8ee;--sky1:#f6e2bf;--sky2:#e4b98b;--board:#3a5044;--board-ink:#f6f4e8;--lamp:#ffd694;--lamp-glow:rgba(255,215,155,.5);--cord:#817c6b;--desk1:#d2aa78;--desk2:#9f7b50;--desk-edge:#6d5034;--scene-ink:#30362e;--scene-mut:#67705e;--me-ring:rgba(79,153,162,.9);--out-water:#78b7c5;--out-water2:#5598aa;--out-tree:#7fa67c;--out-tree2:#5e8560}
+.st-room[data-room="courtyard"]{--wall1:#bfae9e;--wall2:#8f7e70;--wall-line:rgba(60,45,35,.09);--floor1:#a28668;--floor2:#735c46;--floor-edge:#4a3929;--frame:#7a4d3f;--sky1:#dcd6d6;--sky2:#a9a3ad;--board:#3a322d;--board-ink:#f9f1e0;--lamp:#ffb57a;--lamp-glow:rgba(255,175,110,.5);--cord:#7b6b5f;--desk1:#b79068;--desk2:#836345;--desk-edge:#543c29;--scene-ink:#f8efe0;--scene-mut:#c8b8a5;--me-ring:rgba(214,120,86,.92);--out-water:#86a9b2;--out-water2:#648991;--out-tree:#72956a;--out-tree2:#4f704d}
+.st-room[data-room="treehouse"]{--wall1:#314735;--wall2:#17261a;--wall-line:rgba(255,255,255,.04);--floor1:#5c422d;--floor2:#372619;--floor-edge:#1f140c;--frame:#6a4e35;--sky1:#183526;--sky2:#3e6a4c;--board:#203526;--board-ink:#f1f6e7;--lamp:#ffd28b;--lamp-glow:rgba(255,200,120,.45);--cord:#7f6a54;--desk1:#7b5c3f;--desk2:#4d3726;--desk-edge:#281b11;--scene-ink:#f3f1df;--scene-mut:#b2c1a4;--me-ring:rgba(130,190,125,.9);--out-water:#41725d;--out-water2:#2d5543;--out-tree:#457a52;--out-tree2:#285137}
+.st-room[data-room="observatory"]{--wall1:#252c49;--wall2:#11152b;--wall-line:rgba(255,255,255,.04);--floor1:#353348;--floor2:#1d1c2e;--floor-edge:#101020;--frame:#69729e;--sky1:#040a20;--sky2:#172c5c;--board:#15213d;--board-ink:#ecf4ff;--lamp:#b3d8ff;--lamp-glow:rgba(150,205,255,.42);--cord:#7c7c9c;--desk1:#50527a;--desk2:#323355;--desk-edge:#191a30;--scene-ink:#eef2ff;--scene-mut:#a7b2d8;--me-ring:rgba(135,200,255,.95);--out-water:#3e578f;--out-water2:#2a3e6b;--out-tree:#3d4d76;--out-tree2:#273557}
+.st-room[data-room="airport"]{--wall1:#e3e9f0;--wall2:#b8c3d0;--wall-line:rgba(35,55,80,.08);--floor1:#b8c0c9;--floor2:#8b96a2;--floor-edge:#66717d;--frame:#eef3fa;--sky1:#0c1833;--sky2:#294066;--board:#223142;--board-ink:#eef4ff;--lamp:#eef4ff;--lamp-glow:rgba(225,238,255,.5);--cord:#8b95a5;--desk1:#8a9cb0;--desk2:#5e7084;--desk-edge:#3b495a;--scene-ink:#242f3c;--scene-mut:#5e6d7a;--me-ring:rgba(75,126,196,.9);--out-water:#6c8fb8;--out-water2:#4b6f98;--out-tree:#5f7f86;--out-tree2:#415f66}
+
+/* 新教室专属窗外元素：默认隐藏，按房间显示 */
+.st-out>i.st-libstack,.st-out>i.st-school,.st-out>i.st-lighthouse,.st-out>i.st-reeds,.st-out>i.st-courtyard,.st-out>i.st-canopy,.st-out>i.st-scope,.st-out>i.st-planes{display:none;position:absolute;pointer-events:none}
+.st-room[data-room="libhall"] .st-sun,.st-room[data-room="libhall"] .st-libstack{display:block}
+.st-room[data-room="libhall"] .st-sun{width:54px;height:54px;left:38%;top:10%;background:radial-gradient(circle,#ffecb6 0 52%,rgba(255,238,190,.2) 70%,transparent 74%);box-shadow:0 0 40px 18px rgba(255,220,150,.32)}
+.st-room[data-room="libhall"] .st-libstack{left:5%;right:5%;top:11%;bottom:10%;border-radius:5px;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 30px,#6b4a30 30px 34px),repeating-linear-gradient(180deg,transparent 0 24px,#5b3d26 24px 28px),linear-gradient(180deg,#d8b27f,#b68656);box-shadow:inset 0 0 0 3px #5a3c25,0 12px 18px rgba(60,40,20,.18)}
+.st-room[data-room="libhall"] .st-libstack::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 34%,rgba(255,224,160,.85) 0 3px,transparent 4px),radial-gradient(circle at 56% 58%,rgba(255,224,160,.8) 0 3px,transparent 4px),radial-gradient(circle at 84% 30%,rgba(255,224,160,.8) 0 3px,transparent 4px)}
+.st-room[data-room="school"] .st-moon,.st-room[data-room="school"] .st-stars,.st-room[data-room="school"] .st-school{display:block}
+.st-room[data-room="school"] .st-school{left:9%;right:9%;bottom:8%;height:58%;z-index:2;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#d9d2c2 0 30%,#c6bfae 30% 100%);box-shadow:0 8px 14px rgba(0,0,0,.18),inset 0 5px 0 #bdb5a4}
+.st-room[data-room="school"] .st-school::before{content:"";position:absolute;left:9%;right:9%;top:18%;height:32%;background:repeating-linear-gradient(90deg,#ffe2a0 0 12%,transparent 12% 23%),repeating-linear-gradient(0deg,transparent 0 42%,rgba(90,80,60,.18) 42% 52%);opacity:.96}
+.st-room[data-room="school"] .st-school::after{content:"";position:absolute;left:46%;top:-46%;width:3px;height:46%;background:linear-gradient(#7c8692 0 0) 0 0/3px 100% no-repeat,linear-gradient(#d76a57 0 0) 3px 2px/19px 12px no-repeat}
+.st-room[data-room="lighthouse"] .st-moon,.st-room[data-room="lighthouse"] .st-stars,.st-room[data-room="lighthouse"] .st-wave,.st-room[data-room="lighthouse"] .st-lighthouse{display:block}
+.st-room[data-room="lighthouse"] .st-wave.w1{height:30%;background:linear-gradient(90deg,#27456e,#3d618f 45%,#2b4a75);opacity:.94;animation:stLakeWave 7s ease-in-out infinite alternate}
+.st-room[data-room="lighthouse"] .st-wave.w2{height:18%;opacity:.9}
+.st-room[data-room="lighthouse"] .st-lighthouse{right:18%;bottom:24%;width:54px;height:112px;z-index:3}
+.st-room[data-room="lighthouse"] .st-lighthouse::before{content:"";position:absolute;left:9px;right:9px;bottom:0;top:0;background:linear-gradient(180deg,#3d4a5a 0 9%,#fff3b8 9% 20%,#e9e1d3 20% 36%,#c85b4b 36% 50%,#e9e1d3 50% 66%,#c85b4b 66% 80%,#e2dbce 80% 100%);clip-path:polygon(32% 0,68% 0,86% 100%,14% 100%);box-shadow:0 8px 14px rgba(0,0,0,.28)}
+.st-room[data-room="lighthouse"] .st-lighthouse::after{content:"";position:absolute;left:50%;bottom:56%;width:150px;height:44px;margin-left:-75px;background:linear-gradient(90deg,transparent,rgba(255,233,160,.14) 26%,rgba(255,233,160,.6) 50%,rgba(255,233,160,.14) 74%,transparent);filter:blur(3px);transform-origin:50% 50%;animation:stBeam 5.5s ease-in-out infinite alternate}
+.st-room[data-room="lake"] .st-sun,.st-room[data-room="lake"] .st-cloud,.st-room[data-room="lake"] .st-wave,.st-room[data-room="lake"] .st-sail,.st-room[data-room="lake"] .st-reeds{display:block}
+.st-room[data-room="lake"] .st-sun{width:58px;height:58px;left:59%;top:30%;background:radial-gradient(circle,#fff1c1 0 48%,#ffd892 70%,rgba(255,210,130,0) 74%);box-shadow:0 0 44px 18px rgba(255,206,130,.4)}
+.st-room[data-room="lake"] .st-wave.w1{height:38%;background:linear-gradient(180deg,rgba(150,205,210,.75),rgba(86,152,170,.92));opacity:.9;animation:stLakeWave 7s ease-in-out infinite alternate}
+.st-room[data-room="lake"] .st-wave.w2{height:24%;opacity:.9}
+.st-room[data-room="lake"] .st-sail{right:38%;bottom:30%;width:52px;height:58px;z-index:3}
+.st-room[data-room="lake"] .st-reeds{left:2%;right:2%;bottom:5%;height:52%;z-index:3;opacity:.78;background:repeating-linear-gradient(90deg,transparent 0 14px,#4f7554 14px 16px,transparent 16px 31px),repeating-linear-gradient(90deg,transparent 0 24px,#6a8c63 24px 26px,transparent 26px 47px);-webkit-mask-image:linear-gradient(90deg,#000 0 24%,transparent 38% 64%,#000 78% 100%);mask-image:linear-gradient(90deg,#000 0 24%,transparent 38% 64%,#000 78% 100%);transform-origin:50% 100%;animation:stReeds 5.5s ease-in-out infinite alternate}
+.st-room[data-room="courtyard"] .st-cloud,.st-room[data-room="courtyard"] .st-moon,.st-room[data-room="courtyard"] .st-courtyard{display:block}
+.st-room[data-room="courtyard"] .st-moon{width:30px;height:30px;right:18%;top:10%;box-shadow:0 0 24px rgba(255,240,200,.4)}
+.st-room[data-room="courtyard"] .st-courtyard{left:3%;right:3%;bottom:5%;height:64%;z-index:2;background:linear-gradient(180deg,transparent 0 26%,#575059 26% 33%,transparent 33% 39%,#675e66 39% 47%,transparent 47% 53%,#776b6e 53% 100%);clip-path:polygon(0 36%,24% 14%,48% 36%,62% 24%,100% 46%,100% 100%,0 100%);opacity:.96}
+.st-room[data-room="courtyard"] .st-courtyard::before{content:"";position:absolute;left:14%;right:10%;top:62%;height:20%;background:repeating-linear-gradient(90deg,transparent 0 28px,#ffdf9f 28px 46px,transparent 46px 76px);opacity:.92}
+.st-room[data-room="courtyard"] .st-courtyard::after{content:"";position:absolute;left:44%;top:48%;width:12px;height:14px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#ffe49a 0 28%,#e65f48 34% 100%);box-shadow:0 0 16px 4px rgba(240,120,80,.45),-146px 24px 0 -2px #e65f48}
+.st-room[data-room="treehouse"] .st-trees,.st-room[data-room="treehouse"] .st-canopy,.st-room[data-room="treehouse"] .st-rain{display:block}
+.st-room[data-room="treehouse"] .st-trees{bottom:4%;height:72%;opacity:.86}
+.st-room[data-room="treehouse"] .st-canopy{left:0;right:0;top:0;height:48%;z-index:2;opacity:.96;background:radial-gradient(ellipse at 16% 30%,#3f7548 0 25%,transparent 26%),radial-gradient(ellipse at 44% 18%,#315f3d 0 30%,transparent 31%),radial-gradient(ellipse at 76% 28%,#3b6c45 0 26%,transparent 27%),radial-gradient(ellipse at 96% 14%,#2d5739 0 24%,transparent 25%)}
+.st-room[data-room="treehouse"] .st-canopy::after{content:"";position:absolute;left:8%;right:8%;top:40%;height:60%;background:repeating-linear-gradient(90deg,transparent 0 22px,#315f3d 22px 24px,transparent 24px 45px);-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent);opacity:.7}
+.st-room[data-room="treehouse"] .st-rain{opacity:.45;background-size:18px 30px;animation-duration:.85s}
+.st-room[data-room="observatory"] .st-moon,.st-room[data-room="observatory"] .st-stars,.st-room[data-room="observatory"] .st-scope{display:block}
+.st-room[data-room="observatory"] .st-skyglow{opacity:.85;background:radial-gradient(ellipse at 34% 34%,rgba(150,180,255,.4),transparent 46%),radial-gradient(ellipse at 68% 48%,rgba(170,145,255,.26),transparent 42%)}
+.st-room[data-room="observatory"] .st-stars{opacity:1}
+.st-room[data-room="observatory"] .st-scope{right:9%;bottom:8%;width:104px;height:112px;z-index:3}
+.st-room[data-room="observatory"] .st-scope::before{content:"";position:absolute;left:44px;top:4px;width:62px;height:15px;border-radius:8px;background:linear-gradient(180deg,#e2e9f6,#98a4bd);transform:rotate(-27deg);transform-origin:0 50%;box-shadow:7px -5px 0 -5px #8fe0ff,0 8px 14px rgba(0,0,0,.3)}
+.st-room[data-room="observatory"] .st-scope::after{content:"";position:absolute;left:22px;bottom:0;width:58px;height:78px;background:linear-gradient(180deg,#c8d1e6,#7f8ba6);clip-path:polygon(46% 0,54% 0,100% 100%,88% 100%,50% 30%,12% 100%,0 100%);opacity:.96}
+.st-room[data-room="airport"] .st-stars,.st-room[data-room="airport"] .st-city,.st-room[data-room="airport"] .st-planes{display:block}
+.st-room[data-room="airport"] .st-city{height:34%;background:linear-gradient(180deg,#0f1c36,#0b152b);opacity:.92}
+.st-room[data-room="airport"] .st-planes{left:0;right:0;bottom:6%;height:52%;z-index:3;background:linear-gradient(180deg,transparent 0 58%,#1b2435 58% 100%),repeating-linear-gradient(90deg,transparent 0 34px,#ffd27d 34px 38px,transparent 38px 72px) 0 88%/100% 5% no-repeat;opacity:.98}
+.st-room[data-room="airport"] .st-planes::before{content:"";position:absolute;left:14%;top:24%;width:74px;height:30px;background:linear-gradient(180deg,#e2e8f2,#c2cbd9);clip-path:polygon(0 52%,34% 40%,48% 8%,57% 8%,54% 38%,86% 36%,96% 50%,84% 58%,60% 58%,48% 90%,39% 90%,44% 60%,12% 64%);filter:drop-shadow(0 5px 8px rgba(0,0,0,.3));animation:stPlane 9s ease-in-out infinite alternate}
+.st-room[data-room="airport"] .st-planes::after{content:"";position:absolute;left:8%;right:8%;bottom:9%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,220,150,.8) 0 22px,transparent 22px 52px);opacity:.75}
+@keyframes stBeam{0%{transform:rotate(-8deg) scaleX(.9);opacity:.7}100%{transform:rotate(8deg) scaleX(1.04);opacity:1}}
+@keyframes stReeds{0%{transform:skewX(-2.5deg)}100%{transform:skewX(2.5deg)}}
+@keyframes stLakeWave{0%{transform:translateY(0)}100%{transform:translateY(-4px)}}
+@keyframes stPlane{0%{transform:translate(0,0)}100%{transform:translate(14px,-7px)}}
+
+/* 微缩封面里的新教室元素尺寸 */
+.src-mini .st-out .st-sun{width:14px;height:14px}
+.src-mini .st-out .st-moon{width:11px;height:11px}
+.src-mini .st-out .st-libstack{left:4%;right:4%;top:9%;bottom:10%;border-radius:3px;box-shadow:inset 0 0 0 2px #5a3c25}
+.src-mini .st-out .st-school{left:8%;right:8%;bottom:5%;height:58%;box-shadow:inset 0 3px 0 #bdb5a4}
+.src-mini .st-out .st-school::after{top:-46%;height:46%;box-shadow:none;background:linear-gradient(#7c8692 0 0) 0 0/2px 100% no-repeat,linear-gradient(#d76a57 0 0) 2px 2px/10px 7px no-repeat}
+.src-mini .st-out .st-lighthouse{right:15%;bottom:22%;width:20px;height:38px}
+.src-mini .st-out .st-lighthouse::before{left:3px;right:3px}
+.src-mini .st-out .st-lighthouse::after{width:54px;height:20px;margin-left:-27px;filter:blur(1px)}
+.src-mini .st-out .st-reeds{height:50%;bottom:2%;background:repeating-linear-gradient(90deg,transparent 0 5px,#4f7554 5px 6px,transparent 6px 12px),repeating-linear-gradient(90deg,transparent 0 9px,#6a8c63 9px 10px,transparent 10px 18px)}
+.src-mini .st-out .st-courtyard{left:2%;right:2%;bottom:3%;height:64%}
+.src-mini .st-out .st-courtyard::before{top:60%;height:22%;background:repeating-linear-gradient(90deg,transparent 0 9px,#ffdf9f 9px 14px,transparent 14px 24px)}
+.src-mini .st-out .st-courtyard::after{left:44%;top:44%;width:5px;height:6px;box-shadow:0 0 6px 2px rgba(240,120,80,.45),-49px 9px 0 -1px #e65f48}
+.src-mini .st-out .st-canopy{height:46%}
+.src-mini .st-out .st-canopy::after{background:repeating-linear-gradient(90deg,transparent 0 7px,#315f3d 7px 8px,transparent 8px 15px)}
+.src-mini .st-out .st-rain{background-size:12px 20px;animation-duration:1s}
+.src-mini .st-out .st-scope{right:9%;bottom:6%;width:32px;height:38px}
+.src-mini .st-out .st-scope::before{left:13px;top:2px;width:20px;height:6px;border-radius:3px;box-shadow:none}
+.src-mini .st-out .st-scope::after{left:6px;width:20px;height:27px}
+.src-mini .st-out .st-planes{height:54%;bottom:3%;background:linear-gradient(180deg,transparent 0 58%,#1b2435 58% 100%),repeating-linear-gradient(90deg,transparent 0 10px,#ffd27d 10px 12px,transparent 12px 22px) 0 86%/100% 5% no-repeat}
+.src-mini .st-out .st-planes::before{left:12%;top:22%;width:24px;height:10px}
+.src-mini .st-out .st-planes::after{bottom:8%;height:1px;background:repeating-linear-gradient(90deg,rgba(255,220,150,.8) 0 6px,transparent 6px 14px)}
+.src-mini .st-out .st-sail{right:36%;bottom:28%;width:17px;height:19px;transform:none}
+.src-mini .st-out .st-wave.w1{height:36%}
+.src-mini .st-out .st-wave.w2{height:22%}
+.src-mini .st-out .st-school::before{top:16%;height:34%;background:repeating-linear-gradient(90deg,#ffe2a0 0 12%,transparent 12% 23%),repeating-linear-gradient(0deg,transparent 0 42%,rgba(90,80,60,.18) 42% 52%)}
+.src-mini .st-out .st-libstack::after{background:radial-gradient(circle at 18% 34%,rgba(255,224,160,.85) 0 1.5px,transparent 2px),radial-gradient(circle at 56% 58%,rgba(255,224,160,.8) 0 1.5px,transparent 2px),radial-gradient(circle at 84% 30%,rgba(255,224,160,.8) 0 1.5px,transparent 2px)}
+/* 封面动画跟随选中/悬停/试听规则统一由上方通用规则控制；新元素同样默认暂停 */
+.src-mini *{animation-play-state:paused!important}
+.study-room-card.on .src-mini *,.study-room-card:hover .src-mini *,.study-room-card.audition .src-mini *,
+.st-rpick-wrap.on .src-mini *,.st-rpick-wrap:hover .src-mini *,.st-rpick-wrap.audition .src-mini *{animation-play-state:running!important}
+@media (prefers-reduced-motion:reduce){.st-lighthouse::after,.st-planes::before,.st-reeds,.st-lakeWave{animation:none!important}}
+:root[data-motion="reduced"] .st-lighthouse::after,:root[data-motion="reduced"] .st-planes::before,:root[data-motion="reduced"] .st-reeds{animation:none!important}
+
+/* 不在线的同学桌面留空，不再显示成坐着休息 */
+.st-seat.off .st-person{display:none}
+.st-seat.off .st-laptop,.st-seat.off .st-mug,.st-seat.off .st-book{opacity:.32}
+.st-seat.off .st-desk{filter:saturate(.72)}
+
 </style>
 <script>
-window.APP_VERSION='2.4.3';
+window.APP_VERSION='2.4.4';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -14122,8 +14242,162 @@ const STUDY_ROOMS=[
     {n:'阿禾',subj:'论文提纲',c:6,focus:45,off:2400,done:2},
     {n:'苏晚',subj:'文案练习',c:7,focus:30,off:620,done:3},
     {n:'季风',subj:'音乐编曲',c:8,focus:45,off:1840,done:2}
+   ]},
+  {id:'libhall',name:'城市图书馆',icon:'🏛️',tag:'高大 · 安静',desc:'高挑书架围着一排长桌，台灯一盏盏亮着，只剩翻页声。',quote:'把手机放远一点，把这一页读近一点。',
+   greeting:'靠窗的长桌还有位置，坐过来吧。',
+   lines:['有人在书架间轻轻走过。','台灯的光落在纸面上，很稳。','推书车轱辘响了一下，又停了。','远处还书箱“咚”地响了一声。'],
+   replies:['嗯，图书馆里就是容易静下来。','我把台灯往你那边挪了一点。','慢慢读，不急着翻页。','好，我也把这一章看完。'],
+   amb:[['library',.5],['paper',.24],['keyboard',.1]],
+   people:[
+    {n:'陆知',subj:'文献综述',c:0,focus:50,off:420,done:3},
+    {n:'沈砚',subj:'民法总则',c:1,focus:45,off:1340,done:2},
+    {n:'周遥',subj:'英文原著',c:2,focus:30,off:760,done:4},
+    {n:'顾清',subj:'古代汉语',c:3,focus:45,off:2020,done:2},
+    {n:'林越',subj:'数学分析',c:4,focus:50,off:1080,done:3},
+    {n:'白芷',subj:'读书笔记',c:5,focus:30,off:1760,done:2},
+    {n:'程远',subj:'考公申论',c:6,focus:45,off:2460,done:1},
+    {n:'许宁',subj:'世界史',c:7,focus:50,off:620,done:3},
+    {n:'闻溪',subj:'论文提纲',c:8,focus:45,off:1880,done:2}
+   ]},
+  {id:'school',name:'校园晚自习',icon:'🏫',tag:'晚自习 · 青春',desc:'日光灯、黑板报和窗外的操场，像回到那间熟悉的教室。',quote:'铃声还没响，先把这张卷子写完。',
+   greeting:'晚自习刚开始，前排位置给你留着。',
+   lines:['吊扇慢悠悠地转着，教室里很静。','窗外操场传来一声很远的哨响。','黑板右上角的值日表还没擦。','后排有人翻了一下卷子。'],
+   replies:['嗯，跟高中晚自习一模一样。','我把这道题再算一遍。','下课一起去走廊吹吹风吧。','好，先把这张写完。'],
+   amb:[['fan',.24],['night',.2],['library',.26]],
+   people:[
+    {n:'陈默',subj:'数学卷子',c:0,focus:45,off:380,done:3},
+    {n:'李想',subj:'英语完形',c:1,focus:30,off:1260,done:4},
+    {n:'王宁',subj:'文综整理',c:2,focus:45,off:720,done:2},
+    {n:'赵禾',subj:'物理错题',c:3,focus:45,off:2080,done:2},
+    {n:'周舟',subj:'语文默写',c:4,focus:30,off:1540,done:3},
+    {n:'许嘉',subj:'化学笔记',c:5,focus:50,off:940,done:1},
+    {n:'林可',subj:'历史时间轴',c:6,focus:45,off:2380,done:2},
+    {n:'何川',subj:'地理大题',c:7,focus:45,off:1720,done:2},
+    {n:'苏念',subj:'英语阅读',c:8,focus:30,off:2620,done:3}
+   ]},
+  {id:'lighthouse',name:'海边灯塔',icon:'🗼',tag:'海风 · 夜航',desc:'灯塔的光慢慢扫过海面，浪声一阵一阵推上来。',quote:'风浪再大，灯总归亮着。',
+   greeting:'塔顶风有点大，把外套扣好再坐。',
+   lines:['灯塔的光束扫过海面，又慢慢转回来。','浪拍在礁石上，声音很沉。','远处有一艘船的灯，亮了一下。','风从塔窗钻进来，带着咸味。'],
+   replies:['嗯，听着浪声心里很稳。','刚才那道光扫过去了。','慢慢写，夜航的人也不急。','好，我再陪你坐一会儿。'],
+   amb:[['wave',.48],['seagull',.16],['gale',.16]],
+   people:[
+    {n:'海生',subj:'航海日志',c:0,focus:50,off:400,done:3},
+    {n:'望舒',subj:'英文阅读',c:1,focus:30,off:1300,done:4},
+    {n:'林灯',subj:'小说写作',c:2,focus:45,off:740,done:2},
+    {n:'顾潮',subj:'海洋生物',c:3,focus:50,off:2060,done:1},
+    {n:'白鸥',subj:'读书摘抄',c:4,focus:30,off:1520,done:3},
+    {n:'南汐',subj:'翻译练习',c:5,focus:45,off:920,done:2},
+    {n:'周屿',subj:'论文提纲',c:6,focus:45,off:2400,done:2},
+    {n:'陈渡',subj:'考公行测',c:7,focus:50,off:1760,done:3},
+    {n:'月白',subj:'日语听力',c:8,focus:30,off:2640,done:2}
+   ]},
+  {id:'lake',name:'湖畔栈道',icon:'🛶',tag:'傍晚 · 湖水',desc:'木栈道伸进湖里，芦苇、水波和远处的山影都安静下来。',quote:'水面很平，心也慢慢平下来。',
+   greeting:'湖边的风软软的，坐这儿写吧。',
+   lines:['一只小船慢慢划过湖心。','芦苇被风压低了一点，又直起来。','水面泛起一圈很小的波纹。','远处的山影暗下来了一些。'],
+   replies:['嗯，湖面看着特别舒服。','船刚划过去了，水面还在动。','不急，天黑前把这段写完。','好，一起安静坐一会儿。'],
+   amb:[['wave',.28],['rowing',.14],['droplets',.2],['frog',.14]],
+   people:[
+    {n:'湖生',subj:'地理笔记',c:0,focus:45,off:420,done:3},
+    {n:'苏堤',subj:'散文写作',c:1,focus:45,off:1320,done:2},
+    {n:'小舟',subj:'英语阅读',c:2,focus:30,off:760,done:4},
+    {n:'林苇',subj:'植物图鉴',c:3,focus:50,off:2040,done:1},
+    {n:'向晚',subj:'读书摘抄',c:4,focus:30,off:1500,done:3},
+    {n:'云水',subj:'论文第三章',c:5,focus:50,off:960,done:2},
+    {n:'程湖',subj:'摄影后期',c:6,focus:30,off:2380,done:2},
+    {n:'许岸',subj:'考公资料',c:7,focus:45,off:620,done:3},
+    {n:'夏汐',subj:'背单词',c:8,focus:30,off:1880,done:2}
+   ]},
+  {id:'courtyard',name:'胡同小院',icon:'🏮',tag:'傍晚 · 烟火',desc:'葡萄架下摆着竹椅和小桌，鸽哨从灰瓦上掠过。',quote:'小院不大，够放下一张安静的书桌。',
+   greeting:'院门虚掩着，竹椅刚擦过。',
+   lines:['鸽哨从屋顶上掠过，声音很远。','葡萄叶的影子在桌上轻轻晃。','隔壁院里传来水壶烧开的响声。','檐下的风铃碰了两下。'],
+   replies:['嗯，这院子有小时候的味道。','我把灯往这边挪了一点。','不着急，晚饭前写完就好。','好，我也继续了。'],
+   amb:[['leaves',.28],['wind',.2],['crows',.12],['chimes',.12]],
+   people:[
+    {n:'京生',subj:'历史笔记',c:0,focus:45,off:380,done:3},
+    {n:'小满',subj:'文言文整理',c:1,focus:30,off:1280,done:4},
+    {n:'白鸽',subj:'英语听力',c:2,focus:30,off:720,done:3},
+    {n:'沈院',subj:'建筑速写',c:3,focus:45,off:2060,done:2},
+    {n:'林枣',subj:'现代文学',c:4,focus:50,off:1540,done:1},
+    {n:'周槐',subj:'论文提纲',c:5,focus:45,off:920,done:2},
+    {n:'阿梨',subj:'读书笔记',c:6,focus:30,off:2400,done:3},
+    {n:'程巷',subj:'法考主观',c:7,focus:50,off:1760,done:2},
+    {n:'夏蝉',subj:'背单词',c:8,focus:30,off:2620,done:2}
+   ]},
+  {id:'treehouse',name:'雨林树屋',icon:'🌿',tag:'雨季 · 树冠',desc:'树屋藏在雨林深处，雨水敲着芭蕉叶，溪声从下面传来。',quote:'雨林很吵，但这一角刚好安静。',
+   greeting:'顺着木梯上来吧，屋里没漏水。',
+   lines:['雨点砸在芭蕉叶上，啪嗒作响。','一只鸟从树冠间掠过去。','木屋下的溪水涨了一点。','藤蔓被风吹得轻轻摇。'],
+   replies:['嗯，像被整片森林包起来了。','雨声大，但反而更专心。','慢慢写，雨一时半会儿停不了。','好，我也把这一节看完。'],
+   amb:[['jungle',.34],['rainleaf',.32],['stream',.18]],
+   people:[
+    {n:'木青',subj:'生态笔记',c:0,focus:45,off:420,done:3},
+    {n:'叶知',subj:'植物分类',c:1,focus:50,off:1320,done:2},
+    {n:'阿藤',subj:'英文原著',c:2,focus:30,off:760,done:4},
+    {n:'雨林',subj:'纪录片脚本',c:3,focus:45,off:2040,done:1},
+    {n:'青苔',subj:'读书摘抄',c:4,focus:30,off:1520,done:3},
+    {n:'南叶',subj:'翻译练习',c:5,focus:45,off:960,done:2},
+    {n:'程木',subj:'论文提纲',c:6,focus:45,off:2360,done:2},
+    {n:'许森',subj:'地理笔记',c:7,focus:50,off:620,done:3},
+    {n:'小鹿',subj:'背单词',c:8,focus:30,off:1880,done:2}
+   ]},
+  {id:'observatory',name:'山顶观星台',icon:'🔭',tag:'深夜 · 星轨',desc:'山顶风清，望远镜对着银河，屋里只亮着一盏暗灯。',quote:'星星走得很慢，我们也不用急。',
+   greeting:'今晚云很少，望远镜已经架好了。',
+   lines:['望远镜的镜筒转向了另一边。','一颗流星划过去，很快就不见了。','山风把窗缝吹得轻轻响。','远处的城市只剩一条细光。'],
+   replies:['嗯，抬头看一会儿眼睛舒服多了。','刚才那颗星很亮，你看到了吗？','慢慢来，今晚时间很长。','好，我也继续看文献。'],
+   amb:[['night',.34],['wind',.22],['owl',.12],['chimes',.08]],
+   people:[
+    {n:'观星',subj:'天体物理',c:0,focus:50,off:380,done:3},
+    {n:'顾夜',subj:'天文观测',c:1,focus:45,off:1260,done:2},
+    {n:'银河',subj:'英文文献',c:2,focus:30,off:720,done:4},
+    {n:'沈穹',subj:'科幻写作',c:3,focus:45,off:2100,done:1},
+    {n:'小北',subj:'物理刷题',c:4,focus:50,off:1540,done:2},
+    {n:'云台',subj:'论文第三章',c:5,focus:50,off:900,done:3},
+    {n:'迟星',subj:'读书笔记',c:6,focus:30,off:2420,done:2},
+    {n:'南斗',subj:'高数刷题',c:7,focus:50,off:1760,done:2},
+    {n:'月海',subj:'背单词',c:8,focus:30,off:2640,done:3}
+   ]},
+  {id:'airport',name:'深夜候机厅',icon:'✈️',tag:'旅途 · 夜航',desc:'落地窗外航班起落，候机厅的灯亮到天明，等的人都低头做自己的事。',quote:'飞机还没来，先把这一页看完。',
+   greeting:'登机口还没开始广播，坐这边吧。',
+   lines:['广播响了一次，是另一个登机口。','窗外一架飞机滑过跑道，灯很亮。','拉杆箱的轮子从身后滚过去。','航班信息牌翻了一页。'],
+   replies:['嗯，候机的时候反而能静下来。','我的航班也还没开始登机。','不赶，先把这段写完。','好，一起等广播吧。'],
+   amb:[['airport',.4],['white',.12],['airplane',.14]],
+   people:[
+    {n:'行舟',subj:'出差报告',c:0,focus:45,off:380,done:3},
+    {n:'云间',subj:'英文文献',c:1,focus:30,off:1280,done:4},
+    {n:'程航',subj:'产品文档',c:2,focus:45,off:720,done:2},
+    {n:'林渡',subj:'小说大纲',c:3,focus:45,off:2060,done:1},
+    {n:'白夜',subj:'考公申论',c:4,focus:45,off:1520,done:3},
+    {n:'苏飞',subj:'论文提纲',c:5,focus:50,off:940,done:2},
+    {n:'何夕',subj:'读书笔记',c:6,focus:30,off:2380,done:2},
+    {n:'沈途',subj:'财务管理',c:7,focus:45,off:1760,done:2},
+    {n:'小满',subj:'背单词',c:8,focus:30,off:2620,done:3}
    ]}
 ];
+const STUDY_ROOM_QUIET={
+ dawn:['晨光慢慢铺过桌面，教室里越来越亮。','有人在窗边深呼吸了一下，翻开新的一页。'],
+ night:['雨声盖住了翻页声，图书馆里只剩零星几盏灯。','远处有人合上书，椅脚轻轻响了一声。'],
+ sea:['海风把窗帘吹起一角，又慢慢落回去。','浪声一阵接一阵，像很慢的呼吸。'],
+ forest:['雨落在木檐上，屋里的火轻轻响了一声。','树影在窗上晃了晃，风从林子里穿过。'],
+ cafe:['咖啡机嗡了一声，店里又安静下来。','有人轻轻放下杯子，杯底碰到碟子。'],
+ snow:['雪在窗台上又厚了一点，炉火噼啪响了一声。','屋外很静，只听见火和翻书的声音。'],
+ roof:['远处的车流像一条很远的河。','天台的风把纸角吹起，又按了下去。'],
+ classic:['钟摆一下一下，书房里时间变得很清楚。','台灯的光落在书脊上，暖得很稳。'],
+ train:['轮轨声稳稳地响着，窗外的小站灯一闪而过。','车厢轻轻晃了一下，又恢复平稳。'],
+ camp:['篝火噼啪响了一声，火星飘进夜色里。','山上很静，远处传来一声很轻的风。'],
+ bookstore:['雨顺着玻璃滑下来，店里放着很轻的爵士。','书页被翻过，纸的味道在暖灯里散开。'],
+ zen:['远处钟声余韵很长，廊下的铜铃轻轻响了一声。','香炉的烟慢慢直上去，屋里很静。'],
+ space:['舱里的低频声很稳，舷窗外地球慢慢转过去。','指示灯轻轻闪了一下，舱里又安静下来。'],
+ music:['推子推到一半，底噪刚好，霓虹在窗外闪了一下。','监听里换了一段很轻的鼓点，房间跟着有了节拍。'],
+ greenhouse:['风从玻璃缝里带进一点花香。','喷壶洒了几下水，叶子上挂着亮亮的珠子。'],
+ artloft:['阳光把白墙照得发亮，洗笔筒里的水轻轻晃。','画架上的白纸被风掀起一个角，又落下。'],
+ libhall:['高挑的书架间有人轻轻走过，推车轱辘响了一下。','台灯一盏盏亮着，长桌那边只剩翻纸声。'],
+ school:['吊扇慢悠悠地转着，黑板上的粉笔字被光照得发白。','窗外操场很安静，远处传来一声很远的哨响。'],
+ lighthouse:['灯塔的光束慢慢扫过海面，又转回来。','浪拍在礁石上，塔窗的风带着一点咸味。'],
+ lake:['水面很平，一只小船慢慢划过湖心。','芦苇被风压低了一点，又慢慢直起来。'],
+ courtyard:['鸽哨从灰瓦上掠过，院里的葡萄叶轻轻晃。','檐下的风铃碰了两下，隔壁传来水壶烧开的声音。'],
+ treehouse:['雨水敲着芭蕉叶，树屋下的溪声一直没停。','一只鸟从树冠间掠过去，藤蔓轻轻摇了一下。'],
+ observatory:['望远镜对着银河，山风把窗缝吹得轻轻响。','一颗流星划过去，很快就不见了。'],
+ airport:['广播响了一次，是另一个登机口。','窗外一架飞机滑过跑道，灯很亮。']
+};
 const STUDY_MOTES='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';
 let studyState={open:false,roomId:'',room:null,peers:[],feed:[],unread:0,userSeat:5,timer:null,ambActive:false,ambPrev:null,
   nextEventAt:0,lastBoardAt:0,lastSessions:0,lastRunning:false,lastFocusMode:true,lastTxt:'',cardPeer:null,replyBusy:false,openAt:0,rankRoom:'',rankPrev:{},typing:[],
@@ -14230,8 +14504,8 @@ function ensureStudyDom(){
         '<div class="study-rank" id="studyRank"></div>'+
       '</div>'+
       '<div class="card tight study-note">'+
-        '<div class="sn-top"><span>📖</span><div><b>这里怎么玩</b><small>16 间主题教室，点卡片就能预览画面并试听环境声；同学按真实作息在线，可自定义环境声与自习时长，计时照常记入统计与云同步。</small></div></div>'+
-        '<div class="sn-chips"><span>16 间主题教室</span><span>点选即预览</span><span>环境音试听</span><span>实时自习榜</span><span>自定义时长</span><span>留言互动</span></div>'+
+        '<div class="sn-top"><span>📖</span><div><b>这里怎么玩</b><small>24 间主题教室，点卡片就能预览画面并试听环境声；同学按真实作息在线，可自定义环境声与自习时长，计时照常记入统计与云同步。</small></div></div>'+
+        '<div class="sn-chips"><span>24 间主题教室</span><span>点选即预览</span><span>环境音试听</span><span>实时自习榜</span><span>自定义时长</span><span>留言互动</span></div>'+
         '<div class="sn-foot" id="studyLobbyFoot">来自习室 0 次 · 送出鼓励 0 次</div>'+
       '</div>';
     const anchor=document.getElementById('v-stats');
@@ -14282,6 +14556,22 @@ function studyHeroArt(id){
     sky='<circle cx="160" cy="58" r="17" fill="#fff0bd"/><path d="M36 136h28v-20h20v10h18v-28h24v24h22v-14h20v20h22v18H36z" fill="var(--h-tree2)" opacity=".38"/><path d="M112 148l22-38 22 38z" fill="#fffdf7" stroke="#b8946f" stroke-width="2"/><path d="M128 128c9-6 19-6 27 0" stroke="#e79a75" stroke-width="4" fill="none"/><path d="M134 146v16M134 162l-9 10M134 162l10 10" stroke="#8d6847" stroke-width="3"/>';
   } else if(id==='cafe'){
     sky='<circle cx="160" cy="56" r="17" fill="#ffeccb" opacity=".9"/><path d="M36 128h26v-18h18v10h16V98h26v22h22V108h20v20h26V112h24v18h22v34H36z" fill="var(--h-tree2)" opacity=".72"/><path d="M36 146c20-18 36-22 54-8 16-18 34-18 48 0 12-12 28-10 38 6v20H36z" fill="var(--h-tree)" opacity=".85"/>';
+  } else if(id==='libhall'){
+    sky='<circle cx="160" cy="58" r="20" fill="#fff1c9" opacity=".55"/><path d="M36 142h174v14H36z" fill="#8f6842"/><g opacity=".92">'+[44,78,112,146,180].map(function(x,i){ return '<rect x="'+x+'" y="52" width="28" height="88" rx="3" fill="#6b4a30"/><rect x="'+(x+3)+'" y="57" width="22" height="78" rx="2" fill="#c9a271"/><path d="M'+(x+4)+' 66h20M'+(x+4)+' 78h20M'+(x+4)+' 90h20M'+(x+4)+' 102h20M'+(x+4)+' 114h20" stroke="#7d5636" stroke-width="3" opacity=".72"/><circle cx="'+(x+19)+'" cy="'+(120-i*4)+'" r="2.4" fill="#ffe0a0"/>'; }).join('')+'</g>';
+  } else if(id==='school'){
+    sky=stars+'<circle cx="160" cy="52" r="16" fill="#fff2c6"/><circle cx="152" cy="46" r="16" fill="var(--h-sky)"/><rect x="46" y="88" width="150" height="54" rx="4" fill="#d8d2c2"/><rect x="66" y="72" width="110" height="22" rx="3" fill="#c2bcae"/><rect x="118" y="34" width="3" height="42" fill="#7c8692"/><path d="M121 36h22v13h-22z" fill="#e06b5a"/><g fill="#ffe3a2" opacity=".9">'+[56,80,104,128,152,176].map(function(x){ return '<rect x="'+x+'" y="102" width="14" height="12" rx="2"/><rect x="'+x+'" y="122" width="14" height="12" rx="2"/>'; }).join('')+'</g><path d="M36 142c24-8 44-8 64 0" stroke="#6f9a70" stroke-width="5" fill="none" opacity=".7"/>';
+  } else if(id==='lighthouse'){
+    sky=stars+'<circle cx="160" cy="52" r="17" fill="#fff2c4"/><circle cx="151" cy="46" r="17" fill="var(--h-sky)"/><path d="M36 124q30-10 60 0t60 0 54-2v32H36z" fill="var(--h-wave)" opacity=".82"/><path d="M36 138q30-8 60 0t60 0 54-2v22H36z" fill="var(--h-wave2)"/><path d="M138 142l6-68h22l6 68z" fill="#e7dfd0"/><path d="M142 104h26l2 18h-30zM138 74h30v10h-30z" fill="#c65b4b"/><rect x="146" y="52" width="14" height="14" fill="#fff3b8"/><path d="M124 58l22 4-22 8z" fill="#ffe9a0" opacity=".62"/><path d="M186 58l-22 4 22 8z" fill="#ffe9a0" opacity=".35"/><path d="M144 64l5-12h8l5 12z" fill="#3d4a5a"/>';
+  } else if(id==='lake'){
+    sky='<circle cx="166" cy="76" r="18" fill="#ffe7b0" opacity=".9"/><path d="M36 112c30-12 52-12 70-2 16-18 38-22 58-8 18-10 36-8 48 2v20H36z" fill="var(--h-tree2)" opacity=".55"/><path d="M36 122q28-10 56 0t56 0 48-2v32H36z" fill="var(--h-wave)" opacity=".78"/><path d="M36 136q26-8 52 0t54 0 46-2v22H36z" fill="var(--h-wave2)"/><path d="M132 132l24-4 11 10-22 5z" fill="#7a5a3e"/><path d="M148 130v-22l18 20z" fill="#fff5df"/><g stroke="var(--h-tree)" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M52 138v-24M58 138v-18M64 138v-21M182 138v-20M188 138v-26"/></g><path d="M36 138q30-6 60 0M150 140q30-6 54 0" stroke="rgba(255,255,255,.32)" stroke-width="1.4" fill="none"/>';
+  } else if(id==='courtyard'){
+    sky=stars+'<circle cx="158" cy="52" r="16" fill="#fff0c2"/><circle cx="150" cy="46" r="16" fill="var(--h-sky)"/><path d="M36 122l38-26 38 26v34H36z" fill="#6a6068"/><path d="M36 122l38-26 38 26" stroke="#4d454d" stroke-width="6" fill="none"/><path d="M112 132l34-22 34 22v24h-68z" fill="#786c70"/><path d="M112 132l34-22 34 22" stroke="#524a50" stroke-width="5" fill="none"/><rect x="88" y="104" width="20" height="52" fill="#a64f43"/><rect x="54" y="122" width="20" height="18" rx="2" fill="#ffdf9f" opacity=".95"/><rect x="144" y="122" width="20" height="18" rx="2" fill="#ffdf9f" opacity=".85"/><circle cx="98" cy="104" r="6" fill="#e76a4f"/><circle cx="98" cy="104" r="2" fill="#ffe49a"/><path d="M154 142v-34M154 110c-18-10-30-8-42 2M154 114c14-12 26-12 38-2" stroke="var(--h-tree)" stroke-width="3" fill="none" opacity=".8"/><circle cx="132" cy="108" r="15" fill="var(--h-tree)" opacity=".72"/><circle cx="176" cy="110" r="13" fill="var(--h-tree2)" opacity=".8"/>';
+  } else if(id==='treehouse'){
+    sky='<path d="M36 112c34-10 60-8 84 4 22-16 46-18 66-4 10-8 18-10 24-10v52H36z" fill="var(--h-tree2)" opacity=".86"/><g fill="var(--h-tree)" opacity=".9"><ellipse cx="76" cy="72" rx="28" ry="17" transform="rotate(-18 76 72)"/><ellipse cx="126" cy="56" rx="32" ry="18" transform="rotate(8 126 56)"/><ellipse cx="176" cy="76" rx="28" ry="16" transform="rotate(20 176 76)"/><ellipse cx="98" cy="98" rx="26" ry="15" transform="rotate(-6 98 98)"/></g><path d="M160 156V76M160 96c-14-8-22-12-32-12M160 112c12-8 22-10 32-8" stroke="#5a4431" stroke-width="6" fill="none"/><path d="M40 40l-7 14M78 26l-6 14M118 34l-6 14M148 24l-5 13M184 40l-6 14M62 62l-5 12M198 68l-5 12" stroke="rgba(205,232,255,.5)" stroke-width="1.4" stroke-linecap="round"/><path d="M36 136q28-8 56 0t56 0 48-2v22H36z" fill="var(--h-wave2)" opacity=".72"/>';
+  } else if(id==='observatory'){
+    sky=stars+'<circle cx="80" cy="58" r="28" fill="rgba(160,190,255,.18)"/><circle cx="128" cy="42" r="20" fill="rgba(190,160,255,.15)"/><path d="M36 142c30-10 52-12 74-6 22-12 44-12 62 0 14-6 26-6 38 2v18H36z" fill="var(--h-tree2)" opacity=".92"/><circle cx="148" cy="72" r="16" fill="#d9dfec"/><path d="M132 72h32v10h-32z" fill="#8d96ad"/><path d="M140 82l10 34M158 82l-9 34M149 82v34" stroke="#b9c2d8" stroke-width="4" stroke-linecap="round"/><path d="M152 72l34-26" stroke="#dfe6f4" stroke-width="7" stroke-linecap="round"/><circle cx="185" cy="46" r="5" fill="#8fe0ff" opacity=".85"/>';
+  } else if(id==='airport'){
+    sky=stars+'<path d="M36 128h174v28H36z" fill="#1e2638"/><g fill="#ffd27d"><circle cx="58" cy="142" r="2.4"/><circle cx="84" cy="142" r="2.4"/><circle cx="110" cy="142" r="2.4"/><circle cx="136" cy="142" r="2.4"/><circle cx="162" cy="142" r="2.4"/><circle cx="188" cy="142" r="2.4"/></g><path d="M64 104l42-14 38 2 12-16 8 2-4 18 10 6-2 6-16 2-12 14-8-1 2-14-34-1-30 12z" fill="#d9e0ee" opacity=".92"/><path d="M36 122h174" stroke="rgba(255,210,125,.55)" stroke-width="2" stroke-dasharray="10 8"/>';
   } else if(id==='forest'||id==='classic'){
     sky='<circle cx="165" cy="54" r="14" fill="#d9e8bf" opacity=".55"/><path d="M36 142c20-32 34-40 52-22 14-34 32-38 48-8 14-22 34-24 46 4 10-16 22-18 34-2v34H36z" fill="var(--h-tree)"/><path d="M36 152c24-18 40-20 58-4 18-22 38-18 50 4 14-14 28-12 40 4v22H36z" fill="var(--h-tree2)"/>';
   } else {
@@ -14333,7 +14623,7 @@ function studyRoomCover(room){
       '<i class="st-cloud c1"></i><i class="st-cloud c2"></i><i class="st-city"></i>'+
       '<i class="st-wave w1"></i><i class="st-wave w2"></i><i class="st-sail"></i>'+
       '<i class="st-trees t1"></i><i class="st-trees t2"></i><i class="st-snow"></i><i class="st-brick"></i><i class="st-bookcase"></i><i class="st-awning"></i>'+
-      '<i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i><div class="st-rain"></div>'+
+      '<i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i><i class="st-libstack"></i><i class="st-school"></i><i class="st-lighthouse"></i><i class="st-reeds"></i><i class="st-courtyard"></i><i class="st-canopy"></i><i class="st-scope"></i><i class="st-planes"></i><div class="st-rain"></div>'+
     '</div></div>'+
     '<div class="sm-board"><i></i><i></i><i></i></div>'+
     '<div class="sm-lamps"><i></i><i></i><i></i></div>'+
@@ -14391,7 +14681,7 @@ function renderStudyRank(){
     const delta=x.delta?('<i class="sr-delta '+(x.delta>0?'up':'down')+'" title="较上次'+(x.delta>0?'上升':'下降')+' '+Math.abs(x.delta)+' 名">'+(x.delta>0?'▲':'▼')+Math.abs(x.delta)+'</i>'):'';
     const medal=x.me?'<span class="sr-medal me">我</span>':(x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':'<span class="sr-medal">'+x.rank+'</span>');
     const av=x.me?('<span class="sr-av me">'+studyAvatarHTML()+'</span>'):('<span class="sr-av pc-'+(x.color%10)+'">'+esc(x.name.slice(0,1))+'</span>');
-    const stTxt=x.me?((st.running&&isFocus())?'专注中':'今日'):(x.status==='focus'?'专注中':'休息中');
+    const stTxt=x.me?((st.running&&isFocus())?'专注中':'今日'):(x.status==='focus'?'专注中':(x.status==='off'?'暂时离开':'休息中'));
     return '<div class="sr-row'+(x.me?' me':'')+'">'+medal+av+
       '<div class="sr-info"><b>'+esc(x.name)+(x.me?'（你）':'')+delta+'</b><small>'+esc(x.subj)+' · '+stTxt+'</small></div>'+
       '<span class="sr-num"><b>'+(x.count?x.count+' 🍅':'还没开始')+'</b><small>'+(x.mins?studyFmtMins(x.mins):'—')+'</small></span></div>';
@@ -14531,7 +14821,8 @@ function studySceneHTML(room){
         '<i class="st-skyglow"></i><i class="st-sun"></i><i class="st-moon"></i><div class="st-stars"></div>'+
         '<i class="st-cloud c1"></i><i class="st-cloud c2"></i><i class="st-city"></i>'+
         '<i class="st-wave w1"></i><i class="st-wave w2"></i><i class="st-sail"></i>'+
-        '<i class="st-trees t1"></i><i class="st-trees t2"></i><i class="st-snow"></i><i class="st-brick"></i><i class="st-bookcase"></i><i class="st-awning"></i><i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i><div class="st-rain"></div>'+
+        '<i class="st-trees t1"></i><i class="st-trees t2"></i><i class="st-snow"></i><i class="st-brick"></i><i class="st-bookcase"></i><i class="st-awning"></i><i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i>'+
+        '<i class="st-libstack"></i><i class="st-school"></i><i class="st-lighthouse"></i><i class="st-reeds"></i><i class="st-courtyard"></i><i class="st-canopy"></i><i class="st-scope"></i><i class="st-planes"></i><div class="st-rain"></div>'+
       '</div><div class="st-sill"><span class="st-sillpot"></span></div></div>'+
       '<div class="st-board"><div class="st-board-title">'+esc(room.name)+'</div><div class="st-board-quote">“'+esc(room.quote)+'”</div><div class="st-board-stat"><span>今日共专注</span><b id="stBoardStat">—</b></div></div>'+
       '<div class="st-shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
@@ -14560,7 +14851,7 @@ function studyDeskHTML(seat){
     return '<button class="'+cls+'" type="button" data-peer="'+esc(p.key)+'" data-seat="'+seat+'" aria-label="'+esc(p.name)+' · '+esc(p.subj)+'">'+
       '<div class="st-desk"><div class="st-person pc-'+p.color+'"><i class="st-body"></i><i class="st-head"></i><i class="st-hair"></i><i class="st-arm"></i></div>'+
       '<i class="st-laptop"></i><i class="st-mug"></i><i class="st-book"></i></div>'+
-      '<div class="st-meta"><b class="'+(p.name.length>4?'long':'')+'">'+esc(p.name)+'</b><span><i class="st-dot"></i><em class="st-time">'+(inf.status==='off'?'休息中':p._lastTxt)+'</em></span></div>'+
+      '<div class="st-meta"><b class="'+(p.name.length>4?'long':'')+'">'+esc(p.name)+'</b><span><i class="st-dot"></i><em class="st-time">'+(inf.status==='off'?'暂时离开':p._lastTxt)+'</em></span></div>'+
     '</button>';
   }
   return '<button class="st-seat st-empty" type="button" data-seat="'+seat+'" aria-label="空位，点击入座">'+
@@ -15223,7 +15514,7 @@ function studyTick(){
       p._el.classList.toggle('break',p._st==='break');
       p._el.classList.toggle('off',p._st==='off');
     }
-    const txt=p._st==='off'?'休息中':((p._st==='focus'?'专注 ':'休息 ')+studyFmtSec(inf.rem));
+    const txt=p._st==='off'?'暂时离开':((p._st==='focus'?'专注 ':'休息 ')+studyFmtSec(inf.rem));
     if(p._timeEl&&p._lastTxt!==txt){ p._lastTxt=txt; p._timeEl.textContent=txt; }
   });
   // 用户番茄完成检测
@@ -15261,7 +15552,7 @@ function studyAmbientEvent(now){
     const p=studyRandomPeer(false);
     if(p&&p._el) studySpawnReaction(p._st==='break'?'☕':'✏️',p._el);
   } else {
-    const quiet=['教室里很安静，只有笔尖和翻页的声音。','有人轻轻合上笔记本，伸了个懒腰。','窗外的光变了一点点。','这一段时间，大家都在各自的世界里认真。'];
+    const quiet=(STUDY_ROOM_QUIET[room.id]||[]).concat(['教室里很安静，只有笔尖和翻页的声音。','有人轻轻合上笔记本，伸了个懒腰。','窗外的光变了一点点。','这一段时间，大家都在各自的世界里认真。']);
     studyAddSystem(quiet[Math.floor(Math.random()*quiet.length)]);
   }
 }
