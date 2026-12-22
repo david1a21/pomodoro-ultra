@@ -4416,9 +4416,78 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 @media (prefers-reduced-motion:reduce){.st-out>i,.st-planet,.st-neon,.st-blossom,.st-fire{animation:none!important}}
 :root[data-motion="reduced"] .st-out>i,:root[data-motion="reduced"] .st-planet,:root[data-motion="reduced"] .st-neon,:root[data-motion="reduced"] .st-blossom,:root[data-motion="reduced"] .st-fire{animation:none!important}
 
+/* ============================================================
+   v2.4.3 · 选择列表封面：真实教室微缩场景（选中/试听即动）
+   ============================================================ */
+.src-prev .src-mini,.st-rpick-art .src-mini{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;animation:none!important;pointer-events:none;background:var(--floor1)}
+.src-mini .sm-wall{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,var(--wall1),var(--wall2))}
+.src-mini .sm-wall::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,var(--wall-line) 22px 23px);opacity:.8}
+.src-mini .sm-floor{position:absolute;left:0;right:0;top:59%;bottom:0;background:linear-gradient(180deg,var(--floor1),var(--floor2))}
+.src-mini .sm-floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 17px);opacity:.55}
+.src-mini .sm-rug{position:absolute;left:14%;right:14%;bottom:4%;height:30%;border-radius:50%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--floor1) 62%,#fff 14%),transparent 68%);opacity:.55;z-index:1}
+.src-mini .sm-window{position:absolute;left:6%;top:9%;width:39%;height:48%;border-radius:6px;padding:2px;background:var(--frame);box-shadow:0 5px 10px rgba(0,0,0,.22);z-index:2}
+.src-mini .sm-window .st-out{position:absolute;inset:2px;width:auto;height:auto;border-radius:4px;background:linear-gradient(180deg,var(--sky1),var(--sky2))}
+.src-mini .sm-window .st-out::before{width:2px;margin-left:-1px;opacity:.78}
+.src-mini .sm-window .st-out::after{height:2px;margin-top:-1px;opacity:.78}
+.src-mini .sm-board{position:absolute;right:6%;top:10%;width:33%;height:27%;border-radius:4px;background:var(--board);border:2px solid var(--frame);box-shadow:0 4px 8px rgba(0,0,0,.18);padding:4px 5px;display:flex;flex-direction:column;gap:3px;z-index:2}
+.src-mini .sm-board i{display:block;height:2px;border-radius:2px;background:var(--board-ink);opacity:.55}
+.src-mini .sm-board i:nth-child(2){width:76%;opacity:.34}
+.src-mini .sm-board i:nth-child(3){width:48%;opacity:.25}
+.src-mini .sm-lamps{position:absolute;left:50%;right:4%;top:0;height:30%;display:flex;justify-content:space-around;align-items:flex-start;z-index:3;pointer-events:none}
+.src-mini .sm-lamps i{width:1px;height:72%;background:var(--frame);opacity:.55;position:relative}
+.src-mini .sm-lamps i::after{content:"";position:absolute;left:-6px;bottom:-3px;width:13px;height:7px;background:var(--lamp);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:0 3px 8px 2px var(--lamp-glow);opacity:.95}
+.src-mini .sm-desks{position:absolute;left:8%;right:8%;bottom:7%;height:38%;display:flex;justify-content:space-between;align-items:flex-end;z-index:4}
+.src-mini .sm-seat{position:relative;width:29%;height:100%;max-width:62px;display:flex;align-items:flex-end;justify-content:center}
+.src-mini .sm-desk{position:relative;width:100%;height:8px;border-radius:3px;background:linear-gradient(180deg,var(--desk1),var(--desk2));box-shadow:0 3px 0 var(--desk-edge),0 5px 8px rgba(0,0,0,.18);flex:none}
+.src-mini .sm-lap{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);width:21px;height:12px;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#e0e6ef,#bdc7d6);border:1px solid rgba(0,0,0,.16);z-index:2}
+.src-mini .sm-person{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#f2cfb4;z-index:3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.src-mini .sm-person::before{content:"";position:absolute;left:-1px;top:-2px;width:15px;height:7px;border-radius:8px 8px 3px 3px;background:#332a25}
+.src-mini .sm-person::after{content:"";position:absolute;left:-5px;top:11px;width:23px;height:15px;border-radius:10px 10px 3px 3px;background:#e9896d;z-index:-1}
+.src-mini .sm-seat.b .sm-person{background:#ecc7a9;margin-left:-2px}
+.src-mini .sm-seat.b .sm-person::after{background:#7fa0c5}
+.src-mini .sm-seat.b .sm-person::before{background:#2d2e39}
+.src-mini .sm-seat.c .sm-person{background:#e5b894}
+.src-mini .sm-seat.c .sm-person::after{background:#7eae8c}
+.src-mini .sm-seat.c .sm-person::before{background:#3a2c24}
+/* 微缩场景里的窗外元素尺寸 */
+.src-mini .st-out .st-skyglow{opacity:.6}
+.src-mini .st-out .st-sun{width:15px;height:15px;left:14%;top:16%;box-shadow:0 0 12px 4px rgba(255,210,125,.55)}
+.src-mini .st-out .st-moon{width:12px;height:12px;right:16%;top:14%;box-shadow:0 0 10px rgba(255,243,198,.5)}
+.src-mini .st-out .st-moon::after{left:-4px;top:-2px;width:11px;height:11px}
+.src-mini .st-out .st-cloud{width:19px;height:5px;box-shadow:6px -3px 0 -1px rgba(255,255,255,.6),-5px -1px 0 -2px rgba(255,255,255,.5)}
+.src-mini .st-out .st-cloud.c1{left:36%;top:22%}
+.src-mini .st-out .st-cloud.c2{left:62%;top:42%;width:14px;height:4px}
+.src-mini .st-out .st-stars{opacity:.85}
+.src-mini .st-out .st-trees{opacity:.9}
+.src-mini .st-out .st-rain{background-size:15px 24px;animation-duration:.9s}
+.src-mini .st-out .st-snow{background-size:24px 27px,15px 20px}
+.src-mini .st-out .st-wave.w1{height:34%}
+.src-mini .st-out .st-wave.w2{height:22%}
+.src-mini .st-out .st-sail{right:22%;bottom:26%;transform:scale(.42);transform-origin:50% 100%}
+.src-mini .st-out .st-tent{left:16%;bottom:4%;width:28%;height:40%}
+.src-mini .st-out .st-fire{right:20%;bottom:5%;width:9px;height:13px;box-shadow:0 0 10px 4px rgba(255,150,70,.45)}
+.src-mini .st-out .st-planet{left:15%;top:12%;width:38%}
+.src-mini .st-out .st-neon{left:8%;right:8%;bottom:5%;height:38%}
+.src-mini .st-out .st-blossom{bottom:5%;height:40%;background-image:radial-gradient(circle at 12% 62%,#ffb7cb 0 2px,transparent 2.5px),radial-gradient(circle at 32% 38%,#ffd08f 0 2px,transparent 2.5px),radial-gradient(circle at 55% 66%,#f5a8c4 0 2px,transparent 2.5px),radial-gradient(circle at 76% 42%,#ffd8a0 0 2px,transparent 2.5px),radial-gradient(circle at 90% 68%,#ffb7cb 0 2px,transparent 2.5px)}
+.src-mini .st-out .st-pagoda{right:17%;bottom:8%;width:24px;height:34px}
+.src-mini .st-out .st-easel{right:9%;bottom:6%;width:26px;height:34px;transform:scale(.6);transform-origin:100% 100%}
+.src-mini .st-out .st-bookcase{left:7%;right:7%;bottom:5%;height:54%;background-size:auto,20px 100%!important;box-shadow:inset 0 0 0 2px #4a3523!important}
+.src-mini .st-out .st-poles{bottom:3%;height:48%;background:repeating-linear-gradient(90deg,transparent 0 18px,#17243a 18px 19px)}
+.src-mini .st-out .st-awning{height:18%;background:repeating-linear-gradient(90deg,rgba(255,243,225,.85) 0 7px,rgba(214,143,105,.76) 7px 14px)}
+.src-mini .st-out .st-brick{height:8%}
+
+/* 封面仅在当前选中 / 悬停 / 试听时循环播放，避免 16 张卡同时跑动画 */
+.src-mini *{animation-play-state:paused!important}
+.study-room-card.on .src-mini *,.study-room-card:hover .src-mini *,.study-room-card.audition .src-mini *,
+.st-rpick-wrap.on .src-mini *,.st-rpick-wrap:hover .src-mini *,.st-rpick-wrap.audition .src-mini *{animation-play-state:running!important}
+.study-room-card .src-ic,.st-rpick-art>i{z-index:5}
+.study-room-card .src-badge{z-index:5}
+@media (prefers-reduced-motion:reduce){.src-mini,.src-mini *{animation:none!important}}
+:root[data-motion="reduced"] .src-mini,:root[data-motion="reduced"] .src-mini *{animation:none!important}
+
 </style>
 <script>
-window.APP_VERSION='2.4.2';
+window.APP_VERSION='2.4.3';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -14256,6 +14325,25 @@ function studyHeroArt(id){
     '<g transform="translate(292 190)"><rect x="-11" y="8" width="22" height="18" rx="5" fill="var(--h-pot)"/><circle cx="0" cy="-1" r="14" fill="var(--h-plant)"/><circle cx="-12" cy="5" r="10" fill="var(--h-plant)"/><circle cx="12" cy="4" r="10" fill="var(--h-plant)"/></g>'+
     '</svg>';
 }
+function studyRoomCover(room){
+  return '<div class="st-room src-mini" data-room="'+room.id+'" aria-hidden="true">'+
+    '<i class="sm-wall"></i><i class="sm-floor"></i><i class="sm-rug"></i>'+
+    '<div class="sm-window"><div class="st-out">'+
+      '<i class="st-skyglow"></i><i class="st-sun"></i><i class="st-moon"></i><div class="st-stars"></div>'+
+      '<i class="st-cloud c1"></i><i class="st-cloud c2"></i><i class="st-city"></i>'+
+      '<i class="st-wave w1"></i><i class="st-wave w2"></i><i class="st-sail"></i>'+
+      '<i class="st-trees t1"></i><i class="st-trees t2"></i><i class="st-snow"></i><i class="st-brick"></i><i class="st-bookcase"></i><i class="st-awning"></i>'+
+      '<i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i><div class="st-rain"></div>'+
+    '</div></div>'+
+    '<div class="sm-board"><i></i><i></i><i></i></div>'+
+    '<div class="sm-lamps"><i></i><i></i><i></i></div>'+
+    '<div class="sm-desks">'+
+      '<span class="sm-seat a"><i class="sm-desk"></i><i class="sm-lap"></i><i class="sm-person"></i></span>'+
+      '<span class="sm-seat b"><i class="sm-desk"></i><i class="sm-lap"></i><i class="sm-person"></i></span>'+
+      '<span class="sm-seat c"><i class="sm-desk"></i><i class="sm-lap"></i><i class="sm-person"></i></span>'+
+    '</div>'+
+  '</div>';
+}
 function studyFmtMins(m){
   m=Math.max(0,Math.round(+m||0));
   if(m>=60){ const h=Math.floor(m/60), r=m%60; return h+'h'+(r?pad(r)+'m':''); }
@@ -14348,7 +14436,7 @@ function renderStudyLobby(){
       const online=studyRoomOnline(r,r.id===cfg.room?cfg.seat:(studyState.roomId===r.id?studyState.userSeat:cfg.seat));
       return '<div class="study-room-card'+(on?' on':'')+'" data-room="'+r.id+'">'+
         '<button class="src-main" type="button" data-pick="'+r.id+'" aria-pressed="'+(on?'true':'false')+'">'+
-          '<div class="src-prev">'+studyHeroArt(r.id)+'<span class="src-ic">'+r.icon+'</span><em class="src-badge">'+(on?'当前预览':'点选预览')+'</em></div>'+
+          '<div class="src-prev">'+studyRoomCover(r)+'<span class="src-ic">'+r.icon+'</span><em class="src-badge">'+(on?'当前预览':'点选预览')+'</em></div>'+
           '<div class="src-name"><b>'+r.name+'</b><small>'+r.tag+'</small></div>'+
           '<div class="src-desc">'+r.desc+'</div>'+
           '<div class="src-amb">🎧 '+esc(studyRoomAmbNames(r))+'</div>'+
@@ -14826,9 +14914,9 @@ function openStudyRoomSheet(){
   const cur=studyState.roomId, cfg=studyCfg();
   box.innerHTML=STUDY_ROOMS.map(function(r){
     const online=studyRoomOnline(r,r.id===studyState.roomId?studyState.userSeat:cfg.seat);
-    return '<div class="st-rpick-wrap'+(r.id===cur?' on':'')+'">'+
+    return '<div class="st-rpick-wrap'+(r.id===cur?' on':'')+'" data-room="'+r.id+'">'+
       '<button type="button" class="st-rpick-item'+(r.id===cur?' on':'')+'" data-room="'+r.id+'">'+
-        '<span class="st-rpick-art">'+studyHeroArt(r.id)+'<i>'+r.icon+'</i></span>'+
+        '<span class="st-rpick-art">'+studyRoomCover(r)+'<i>'+r.icon+'</i></span>'+
         '<span class="st-rpick-copy"><b>'+r.name+'</b><small>'+r.tag+' · '+online+' 人在线</small><p>'+r.desc+'</p><em class="st-rpick-amb">🎧 '+esc(studyRoomAmbNames(r))+'</em></span>'+
         '<em class="st-rpick-go">'+(r.id===cur?'当前':'去这里 →')+'</em>'+
       '</button>'+
@@ -14944,10 +15032,16 @@ function studyAuditionSound(id,ms){
   return studyAuditionMix([[id,.55]],ms||2400,d.n,'');
 }
 function updateStudyPreviewButton(){
-  const b=$('#studyPreviewAmb'); if(!b) return;
-  const on=!!studyState.auditionTimer&&studyState.previewRoom===studyCfg().room;
-  b.classList.toggle('on',on);
-  b.innerHTML=on?'⏹ 停止试听':'🎧 试听环境音';
+  const b=$('#studyPreviewAmb');
+  const preview=!!studyState.auditionTimer, pid=preview?studyState.previewRoom:'';
+  if(b){
+    const on=preview&&pid===studyCfg().room;
+    b.classList.toggle('on',on);
+    b.innerHTML=on?'⏹ 停止试听':'🎧 试听环境音';
+  }
+  $$('.study-room-card,.st-rpick-wrap').forEach(function(el){
+    el.classList.toggle('audition',preview&&!!pid&&el.getAttribute('data-room')===pid);
+  });
 }
 function studyAmbList(){
   const cfg=studyCfg(),room=studyRoomById(studyState.roomId||cfg.room),v=cfg.ambVol||0.8;
