@@ -3542,10 +3542,23 @@ body.zen .ring-wrap .halo{filter:none!important;-webkit-filter:none!important}
 .icopt small{white-space:nowrap;font-size:9.5px}
 .icopt-img{width:56px;height:56px;border-radius:15px}
 
+/* 手表同步：已包进「我的」页折叠分组，组头已有标题，卡片内不再重复标题行 */
+.fold[data-me="watch"] .card > .sec-head{display:none}
+.fold[data-me="watch"] .fold-body > .card{padding-top:2px}
+
+/* ===== v2.3.55 · 同步结果悬浮小横条 ===== */
+.sync-banner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));z-index:140;display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 11px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.3px;line-height:1.2;color:#fff;background:rgba(30,32,36,.86);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);white-space:nowrap;max-width:78vw;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transform:translate(-50%,-10px) scale(.96);transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.sync-banner::before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.65)}
+.sync-banner[data-kind="ok"]{background:rgba(24,82,58,.86);border-color:rgba(116,235,170,.28)}
+.sync-banner[data-kind="err"]{background:rgba(105,35,32,.88);border-color:rgba(255,150,150,.3)}
+.sync-banner[data-kind="err"]::before{background:#ff7a7a;box-shadow:0 0 8px rgba(255,122,122,.65)}
+.sync-banner.show{opacity:1;transform:translate(-50%,0) scale(1)}
+@media (prefers-reduced-motion:reduce){.sync-banner{transition:opacity .15s linear}}
+
 </style>
 <script>
-window.APP_VERSION='2.3.51';
-window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m5nud5xc7';
+window.APP_VERSION='2.3.55';
+window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
 (function(){
@@ -6239,6 +6252,19 @@ let toastT;
 function toast(msg){
   const el=$('#toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2400);
+}
+/* v2.3.55 · 同步结果小横条（悬浮提示） */
+let syncBannerT=0;
+function syncBanner(kind,text){
+  try{
+    let el=document.getElementById('syncBanner');
+    if(!el){ el=document.createElement('div'); el.id='syncBanner'; el.className='sync-banner'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+    const ok=kind!=='err';
+    el.dataset.kind=ok?'ok':'err';
+    el.textContent=text||(ok?'同步成功':'同步失败');
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    clearTimeout(syncBannerT); syncBannerT=setTimeout(function(){ el.classList.remove('show'); },2400);
+  }catch(e){}
 }
 function celebrate(){
   if(S.motion||own('perk:quiet')) return;
@@ -11240,7 +11266,9 @@ function polishInit(){
     {icon:'💎',title:'订阅套餐',sub:'轻享 · Pro · Ultra 三档，兑换码开通',open:false,me:'sub',
      els:['#subCard'],onOpen:function(){ if(typeof renderSub==='function') renderSub(); }},
     {icon:'🖼️',title:'软件图标',sub:'10 套预置图标 · 支持自定义桌面快捷方式',open:false,me:'icon',
-     els:['#iconCard'],onOpen:function(){ if(window.__iconPaint) window.__iconPaint(); }}
+     els:['#iconCard'],onOpen:function(){ if(window.__iconPaint) window.__iconPaint(); }},
+    {icon:'⌚',title:'手表同步',sub:'Redmi Watch 5 · 番茄记录与设置互通',open:false,me:'watch',
+     els:['#meWatch']}
   ]);
   $$('#v-me .fold').forEach(function(f,i){
     if(!f.dataset.me) f.dataset.me=['ach','time','look','upd','data','widget','sub'][i]||'x';
@@ -11934,7 +11962,7 @@ const UserSync=(function(){
       }catch(e){}
     }
   }
-  async function upload(silent){
+  async function upload(silent,noBanner){
     if(busy) return false;
     if(!S.syncUser||!S.syncPass){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
     busy=true; state('正在上传…');
@@ -11946,14 +11974,17 @@ const UserSync=(function(){
         S.lastSync=Date.now(); S.lastSyncDir='upload'; save();
         state('上次上传：'+new Date().toLocaleString('zh-CN'),'ok');
         if(!silent) toast('☁️ 已上传到坚果云（'+Math.round(body.length/1024)+' KB）');
+        if(!noBanner) syncBanner('ok','同步成功');
         return true;
       }
       state('上传失败 HTTP '+r.status,'err');
       if(!silent) toast('上传失败：HTTP '+r.status);
+      if(!noBanner) syncBanner('err','同步失败');
       return false;
     }catch(e){
       state('上传失败：'+(e&&e.message||e),'err');
       if(!silent) toast('上传失败');
+      if(!noBanner) syncBanner('err','同步失败');
       return false;
     }finally{ busy=false; }
   }
@@ -12098,13 +12129,13 @@ const UserSync=(function(){
     save();
     try{ if(typeof refreshAllUI==='function') refreshAllUI(); }catch(e){}
   }
-  async function pullMerge(silent){
+  async function pullMerge(silent,noBanner){
     if(busy) return false;
     if(!S.syncUser||!S.syncPass){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
     busy=true; state('正在下载并合并…');
     try{
       const remote=await download();
-      if(!remote){ state('云端还没有备份，先上传一次吧'); busy=false; if(!silent) toast('云端暂无备份'); return false; }
+      if(!remote){ state('云端还没有备份，先上传一次吧'); busy=false; if(!silent) toast('云端暂无备份'); if(!noBanner) syncBanner('err','同步失败'); return false; }
       const {db,stat}=merge(DB,remote);
       applyMerged(db,stat);
       const parts=['记录 +'+stat.sessions,'任务 +'+stat.tasks,'已购 +'+stat.owned];
@@ -12114,18 +12145,23 @@ const UserSync=(function(){
       const msg='合并完成 · '+parts.join(' · ');
       state('上次合并：'+new Date().toLocaleString('zh-CN'),'ok');
       if(!silent) toast('☁️ '+msg);
+      if(!noBanner) syncBanner('ok','同步成功');
       return true;
     }catch(e){
       state('下载失败：'+(e&&e.message||e),'err');
       if(!silent) toast('下载失败：'+(e&&e.message||e));
+      if(!noBanner) syncBanner('err','同步失败');
       return false;
     }finally{ busy=false; }
   }
   async function syncNow(silent){
     if(busy) return false;
-    const ok=await pullMerge(silent);
-    if(ok===false&&silent) return false;
-    return await upload(silent);
+    if(!S.syncUser||!S.syncPass){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
+    const ok=await pullMerge(silent,true);
+    if(ok===false && !/云端还没有备份/.test(lastMsg)){ syncBanner('err','同步失败'); return false; }
+    const up=await upload(silent,true);
+    syncBanner(up?'ok':'err', up?'同步成功':'同步失败');
+    return up;
   }
   function schedule(){
     if(timer){ clearInterval(timer); timer=null; }
@@ -12135,9 +12171,7 @@ const UserSync=(function(){
   }
   function boot(){
     schedule();
-    if(S.syncAuto&&S.syncUser&&S.syncPass&&navigator.onLine){
-      setTimeout(function(){ syncNow(true).catch(function(){}); },8000);
-    }
+    /* v2.3.55：进入软件时的即时双向同步统一由 syncOnEnter() 触发 */
   }
     return {test:test,upload:upload,pullMerge:pullMerge,syncNow:syncNow,schedule:schedule,boot:boot,
     merge:merge,applyMerged:applyMerged,payload:payload,
@@ -12311,7 +12345,7 @@ const AcctSync=(function(){
     updateUI();
   }
 
-  async function upload(silent){
+  async function upload(silent,noBanner){
     if(busy) return false;
     if(!S.acctEmail){ if(!silent) toast('请先创建或登录账号'); return false; }
     if(!hasCred()){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
@@ -12325,13 +12359,14 @@ const AcctSync=(function(){
       S.acctRev=(+cur.rev||0)+1; S.lastSync=now; S.lastSyncDir='cloud'; save();
       state('上次上传：'+new Date(now).toLocaleString('zh-CN')+' · 版本 '+S.acctRev,'ok');
       if(!silent) toast('☁️ 已上传（'+Math.round(UserSync.payload().length/1024)+' KB）');
+      if(!noBanner) syncBanner('ok','同步成功');
       return true;
     }catch(e){
-      state('上传失败：'+errOf(e),'err'); if(!silent) toast('上传失败：'+errOf(e)); return false;
+      state('上传失败：'+errOf(e),'err'); if(!silent) toast('上传失败：'+errOf(e)); if(!noBanner) syncBanner('err','同步失败'); return false;
     }finally{ busy=false; updateUI(); }
   }
 
-  async function pullMerge(silent){
+  async function pullMerge(silent,noBanner){
     if(busy) return false;
     if(!S.acctEmail){ if(!silent) toast('请先创建或登录账号'); return false; }
     if(!hasCred()){ if(!silent) toast('先填坚果云账号和应用密码'); return false; }
@@ -12345,9 +12380,10 @@ const AcctSync=(function(){
       S.acctRev=(+cur.rev||0)+1; S.lastSync=now; S.lastSyncDir='cloud'; save();
       state('上次合并：'+new Date(now).toLocaleString('zh-CN')+' · 版本 '+S.acctRev,'ok');
       if(!silent) toast('☁️ 合并完成 · '+summarize(stat));
+      if(!noBanner) syncBanner('ok','同步成功');
       return true;
     }catch(e){
-      state('下载失败：'+errOf(e),'err'); if(!silent) toast('下载失败：'+errOf(e)); return false;
+      state('下载失败：'+errOf(e),'err'); if(!silent) toast('下载失败：'+errOf(e)); if(!noBanner) syncBanner('err','同步失败'); return false;
     }finally{ busy=false; updateUI(); }
   }
 
@@ -12382,31 +12418,37 @@ const AcctSync=(function(){
     schedule();
     if(S.acctEmail) state('已登录 '+(S.acctEmail||'')+(S.lastSync?' · 上次同步：'+new Date(S.lastSync).toLocaleString('zh-CN'):''),'ok');
     else updateUI();
-    if(S.syncAuto&&S.acctEmail&&hasCred()&&navigator.onLine){
-      setTimeout(function(){ syncNow(true).catch(function(){}); },7000);
-    }
+    /* v2.3.55：进入软件后立即双向同步，由 syncOnEnter() 统一触发 */
   }
   function refresh(){ updateUI(); }
   return {register:register,login:login,logout:logout,upload:upload,pullMerge:pullMerge,syncNow:syncNow,
     schedule:schedule,boot:boot,refresh:refresh,state:state,testServer:testServer,isBusy:function(){ return busy; }};
 })();
-/* ========== v2.3.51 · 专注结束即时同步 ========== */
-function triggerFinishSync(){
-  if(typeof navigator!=='undefined' && navigator.onLine===false) return;
+/* ========== v2.3.51/55 · 专注结束与进入软件即时同步 ========== */
+function runConfiguredSync(delay){
   let tries=0;
   const attempt=function(){
     tries++;
     try{
       const hasCred=!!((S.syncUser||'').trim() && (S.syncPass||'').trim());
       if(!hasCred) return;
+      if(typeof navigator!=='undefined' && navigator.onLine===false){ syncBanner('err','同步失败'); return; }
       const useAcct=!!S.acctEmail;
       const busy=useAcct ? AcctSync.isBusy() : UserSync.isBusy();
-      if(busy){ if(tries<8) setTimeout(attempt,700); return; }
+      if(busy){ if(tries<10) setTimeout(attempt,700); return; }
       const p=useAcct ? AcctSync.syncNow(true) : UserSync.syncNow(true);
       Promise.resolve(p).catch(function(){});
-    }catch(e){}
+    }catch(e){ syncBanner('err','同步失败'); }
   };
-  setTimeout(attempt, 300);
+  setTimeout(attempt, delay||0);
+}
+function triggerFinishSync(){ runConfiguredSync(300); }
+let _lastEnterSyncAt=0;
+function syncOnEnter(){
+  const now=Date.now();
+  if(now-_lastEnterSyncAt<5000) return;
+  _lastEnterSyncAt=now;
+  runConfiguredSync(80);
 }
 
 /* ========== 云同步 / 热更新 的界面绑定 ========== */
@@ -12909,9 +12951,9 @@ function setupHuePicker(){
   /* 切后台/回前台、锁屏解锁、系统挂起恢复：立刻对齐一次 */
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){ if(st.running) saveTimer(); }
-    else { syncNow(); if(st.running) requestWake(); }
+    else { syncNow(); if(st.running) requestWake(); try{ syncOnEnter(); }catch(e){} }
   });
-  window.addEventListener('pageshow',function(){ syncNow(); });
+  window.addEventListener('pageshow',function(){ syncNow(); try{ syncOnEnter(); }catch(e){} });
   window.addEventListener('focus',function(){ syncNow(); });
   window.addEventListener('beforeunload',function(){ if(st.running) saveTimer(); });
 
@@ -12921,6 +12963,8 @@ function setupHuePicker(){
   try{ UserSync.boot(); }catch(e){}
   try{ AcctSync.boot(); }catch(e){}
   try{ HotUpdate.boot(); }catch(e){}
+  /* v2.3.55：每次进入软件立即拉取云端最新并双向同步 */
+  try{ syncOnEnter(); }catch(e){}
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
@@ -12928,7 +12972,61 @@ function setupHuePicker(){
   try{ if(window.NativeShell && window.NativeShell.onTrayAction){ window.NativeShell.onTrayAction(function(a){ if(a==='toggle') toggle(); else if(a==='reset') reset(); }); } }catch(e){}
   window.__APP_BOOTED__=true;
 })();
+/* ================= 手表同步桥（Redmi Watch 5 · Vela 快应用，见 watch-app/docs/手机端对接.md） ================= */
+try{
+  window.__pomoultraWatch = {
+    version: 1,
+    /* 把手表上报的番茄会话合并进 DB.sessions（按 id 去重），返回实际新增条数 */
+    ingest: function(items){
+      if(!Array.isArray(items)) return { added:0, total:(DB.sessions||[]).length };
+      var seen={}; (DB.sessions||[]).forEach(function(x){ seen[x.id]=1; });
+      var added=0, nowTs=Date.now();
+      items.forEach(function(it){
+        if(!it||!it.id) return;
+        var id=String(it.id); if(seen[id]) return; seen[id]=1;
+        var ts=+it.ts||nowTs;
+        var d=it.day?String(it.day):dkey(new Date(ts));
+        DB.sessions.push({
+          id:id, day:d, hour:(+it.hour||0), ts:ts, min:Math.max(1,Math.round(+it.min||S.focus||25)),
+          mode:'focus', modeName:String(it.modeName||'专注'), name:String(it.name||''),
+          tag:String(it.tag||''), task:String(it.task||''), intent:String(it.intent||''),
+          review:String(it.review||''), src:'watch'
+        });
+        added++;
+        try{ give(own('perk:yield')?2:1,'手表完成一个番茄'); }catch(e){}
+      });
+      if(added){
+        save();
+        try{ checkAch(); }catch(e){}
+        try{ renderStatic(); }catch(e){}
+        try{ renderStats(); }catch(e){}
+        try{ renderTimeline(metrics()); }catch(e){}
+        try{ renderMe(); }catch(e){}
+        try{ triggerFinishSync(); }catch(e){}
+      }
+      return { added:added, total:(DB.sessions||[]).length };
+    },
+    /* 当前设置里手表关心的那部分 */
+    config: function(){
+      return { focus:+S.focus||25, short:+S.short||5, long:+S.long||15, every:+S.every||4, goal:+S.goal||8, auto:!!S.auto, vibe:S.sfx!==false };
+    }
+  };
+}catch(e){ console.warn('[watch] bridge init failed', e); }
+
 })();
+;(function(){
+  if(window.__watchBeatV2) return;
+  window.__watchBeatV2 = 1;
+  setInterval(function(){
+    try{
+      if(!window.Capacitor) return;
+      var p = (Capacitor.Plugins && Capacitor.Plugins.WatchBridge) || (typeof Capacitor.registerPlugin === 'function' ? Capacitor.registerPlugin('WatchBridge') : null);
+      if(!p) return;
+      Promise.resolve(p.send({data: JSON.stringify({t:'pomodoro/ping', v:1})})).catch(function(){});
+    }catch(e){}
+  }, 8000);
+})();
+
 window.addEventListener('DOMContentLoaded',function(){
   var s=document.getElementById('bootSplash'); if(s) s.remove();
 });
