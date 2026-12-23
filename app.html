@@ -4633,9 +4633,18 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 .g-leaf,.g-blossom,.g-fruit,.gflower,.g-dew{animation:none!important}
 .garden-stage canvas.g-poke-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:block}
 
+/* v2.4.9 · 花园性能二次优化：停用大面积 SVG 群组动画，只保留少量小粒子/鱼/萤火虫微动 */
+.g-tree-sway,.g-hill,.gcloud,.g-pulse,.g-bird,.g-frog,.g-rabbit,.g-mushroom,.g-snail,.g-hedgehog,.g-owl,.g-deer,.g-seed,.g-rainbow,.g-bfly{animation:none!important}
+.garden-stage canvas.g-poke-cv{contain:strict}
+
+/* v2.4.9 · 手机端进一步停用 SVG 元素变换动画，仅保留飘落物与萤火虫 */
+@media (max-width:699px),(hover:none) and (pointer:coarse){
+  .g-koi,.g-wing,.g-ripple,.g-star{animation:none!important}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.4.8';
+window.APP_VERSION='2.4.9';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -9079,25 +9088,25 @@ function gardenSay(txt,ms){
 let _gSparkCv=null,_gSparkCtx=null,_gSparkP=[],_gSparkRaf=0,_gSparkLast=0,_gSparkT=0,_gSparkSize='';
 function _gSparkEnsure(){
  const area=document.querySelector('.garden-stage'); if(!area) return null;
- if(_gSparkCv&&_gSparkCv.parentNode===area) return _gSparkCv;
+ if(_gSparkCv&&_gSparkCv.parentNode===area&&_gSparkCtx) return _gSparkCv;
  _gSparkCv=area.querySelector('canvas.g-poke-cv');
  if(!_gSparkCv){
    _gSparkCv=document.createElement('canvas'); _gSparkCv.className='g-poke-cv'; _gSparkCv.setAttribute('aria-hidden','true');
    _gSparkCv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:block';
    area.appendChild(_gSparkCv);
  }
+ _gSparkCtx=_gSparkCv.getContext('2d')||null;
  return _gSparkCv;
 }
-function _gSparkResize(cv,area){
- const r=area.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,1.5);
+function _gSparkResize(cv,r){
+ const dpr=Math.min(window.devicePixelRatio||1,1.5);
  const w=Math.max(1,Math.round(r.width*dpr)), h=Math.max(1,Math.round(r.height*dpr));
  const key=w+'x'+h;
  if(_gSparkSize!==key||cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; _gSparkSize=key; }
  return dpr;
 }
 function _gSparkTick(ts){
- const cv=_gSparkCv; if(!cv) { _gSparkRaf=0; return; }
- const ctx=cv.getContext('2d'); if(!ctx){ _gSparkRaf=0; return; }
+ const cv=_gSparkCv, ctx=_gSparkCtx; if(!cv||!ctx) { _gSparkRaf=0; return; }
  const dt=Math.min(36,ts-_gSparkLast||16); _gSparkLast=ts;
  const dpr=Math.min(window.devicePixelRatio||1,1.5);
  ctx.clearRect(0,0,cv.width,cv.height);
@@ -9115,10 +9124,9 @@ function _gSparkTick(ts){
  if(_gSparkP.length){ _gSparkRaf=requestAnimationFrame(_gSparkTick); }
  else { ctx.clearRect(0,0,cv.width,cv.height); _gSparkRaf=0; }
 }
-function _gSparkBurst(x,y){
- const area=document.querySelector('.garden-stage'); const cv=_gSparkEnsure(); if(!area||!cv) return;
- const r=area.getBoundingClientRect(); if(!r.width||!r.height) return;
- _gSparkResize(cv,area);
+function _gSparkBurst(x,y,r){
+ const cv=_gSparkEnsure(); if(!cv||!r||!r.width||!r.height) return;
+ _gSparkResize(cv,r);
  const n=6, cols=['#ffd76e','#ff9ab0','#bfe7ff','#fff3b0'];
  for(let i=0;i<n;i++){
    const ang=Math.random()*Math.PI*2, sp=1.5+Math.random()*2.4;
@@ -9132,13 +9140,16 @@ function gardenPoke(kind,ev){
  const now=performance.now();
  if(now-_gSparkT<70) return;
  _gSparkT=now;
- const arr=GARDEN_POKE[kind]||GARDEN_POKE.tree;
- const txt=arr[Math.floor(Math.random()*arr.length)];
- gardenSay(txt,3400);
+ /* 先读位置再做任何 DOM 写入，避免点击时强制同步回流 */
+ let r=null;
+ if(ev&&area.getBoundingClientRect) r=area.getBoundingClientRect();
  let x=0.5,y=0.55;
- if(ev&&area.getBoundingClientRect){ const r=area.getBoundingClientRect(); if(r.width&&r.height){ x=(ev.clientX-r.left)/r.width; y=(ev.clientY-r.top)/r.height; } }
+ if(r&&r.width&&r.height&&ev){ x=(ev.clientX-r.left)/r.width; y=(ev.clientY-r.top)/r.height; }
  x=clamp(x,.14,.86); y=clamp(y,.16,.82);
- _gSparkBurst(x,y);
+ const arr=GARDEN_POKE[kind]||GARDEN_POKE.tree;
+ gardenSay(arr[Math.floor(Math.random()*arr.length)],3400);
+ if(!r) r=area.getBoundingClientRect();
+ _gSparkBurst(x,y,r);
 }
 function renderGardenAlbum(total){
  const grid=$('#gardenAlbum'); if(!grid) return;
@@ -9152,6 +9163,10 @@ function renderGardenAlbum(total){
 }
 function renderGarden(){
   const m=metrics(),total=m.total;
+  const _sig=[total,m.today,m.minutes,gardenSeasonKey(),gardenTod(),S.gardenNight?1:0,gardenWatered()?1:0,(+S.gardenCare||0),(typeof own==='function'&&own('feat:year'))?1:0].join('|');
+  const _svgEl=document.getElementById('treeSvg');
+  if(window._gardenSig===_sig&&_svgEl&&_svgEl.firstChild) return;
+  window._gardenSig=_sig;
   let si=0; STAGES.forEach(function(s,i){ if(total>=s.t) si=i; });
   const stage=STAGES[si],next=STAGES[si+1];
   $('#treeStage').textContent=stage.n+(next?(' · 再完成 '+(next.t-total)+' 个番茄 → '+next.n):' · 已满级 🎉');
@@ -9162,10 +9177,10 @@ function renderGarden(){
   const sk=gardenSeasonKey(), SZ=GARDEN_SEASONS[sk]||GARDEN_SEASONS.spring;
   const tod=gardenTod(), night=tod==='night', dusk=tod==='dusk';
   const watered=gardenWatered();
-  const fruits=clamp(Math.floor(total/4),0,18);
-  const flowers=total<1?0:clamp(Math.floor(total/2)+1,1,28);
+  const fruits=clamp(Math.floor(total/4),0,12);
+  const flowers=total<1?0:clamp(Math.floor(total/2)+1,1,18);
   const butterflies=total<3?0:(total<15?1:(total<35?2:(total<70?3:4)));
-  const blossoms=total>=35?clamp(Math.floor((total-35)/3)+2,2,14):0;
+  const blossoms=total>=35?clamp(Math.floor((total-35)/3)+2,2,8):0;
   const visitorCount=GARDEN_VISITORS.filter(function(v){ return total>=v.at; }).length;
   let seed=(total*2654435+97+sk.length*131+(night?911:0))>>>0;
   const rnd=function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
@@ -9313,7 +9328,7 @@ function renderGarden(){
     svg+='<g class="g-bfly" data-gact="animal" style="--dx:'+(rnd()*30-15).toFixed(0)+'px;animation-duration:'+(7+rnd()*4).toFixed(1)+'s;animation-delay:'+(-rnd()*6).toFixed(1)+'s"><g transform="translate('+bx+' '+by+')"><path class="g-wing wl" d="M0 0 C-10 -10 -16 -2 -8 3 C-4 5 -2 3 0 0Z" fill="'+col+'"/><path class="g-wing wr" d="M0 0 C10 -10 16 -2 8 3 C4 5 2 3 0 0Z" fill="'+col+'"/><path d="M0 -1 L0 6" stroke="#6b5a4a" stroke-width="1.2" stroke-linecap="round"/></g></g>';
   }
   /* 季节氛围粒子 */
-  const petalN=sk==='winter'?10:8;
+  const petalN=sk==='winter'?7:6;
   for(let i=0;i<petalN;i++){
     const px=rnd()*360, py=-10+rnd()*40, dur=(7+rnd()*6).toFixed(1), delay=(-rnd()*10).toFixed(1), drift=(rnd()*50-25).toFixed(0);
     if(sk==='winter'){
@@ -9340,7 +9355,7 @@ function renderGarden(){
   }else if(dusk){
     for(let i=0;i<5;i++){ const sx=rnd()*320+15, sy=rnd()*70+5; svg+='<circle class="g-star" cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" r="'+(0.8+rnd()*.8).toFixed(1)+'" fill="#fff7cf" style="animation-delay:'+(-rnd()*4).toFixed(1)+'s"/>'; }
   }
-  const ffN=(total>=70)?8:((night&&total>=15)?5:0);
+  const ffN=(total>=70)?5:((night&&total>=15)?4:0);
   for(let i=0;i<ffN;i++){
     const fx=rnd()*320+20, fy=130+rnd()*110, dur=(3.6+rnd()*3).toFixed(1), dx=(rnd()*24-12).toFixed(0);
     svg+='<g class="g-firefly" style="--dx:'+dx+'px;--dur:'+dur+'s;animation-delay:'+(-rnd()*5).toFixed(1)+'s"><circle cx="'+fx.toFixed(0)+'" cy="'+fy.toFixed(0)+'" r="5" fill="#fff3a0" opacity=".22"/><circle cx="'+fx.toFixed(0)+'" cy="'+fy.toFixed(0)+'" r="1.6" fill="#ffec8a"/></g>';
