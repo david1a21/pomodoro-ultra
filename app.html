@@ -4642,9 +4642,92 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
   .g-koi,.g-wing,.g-ripple,.g-star{animation:none!important}
 }
 
+/* ============================================================
+   v2.5.0 · 新增 8 间主题自习室（共 32 间）
+   ============================================================ */
+.study-hero[data-room="metro"],.study-room-card[data-room="metro"],.st-rpick-item[data-room="metro"]{--h-wall:#263342;--h-floor:#424750;--h-trim:#8ea2b8;--h-sky:#0c1628;--h-frame:#9fb1c5;--h-board:#1d2b3b;--h-glow:#ffd58a;--h-lamp:#ffd58a;--h-cord:#7c8da2;--h-desk:#5d6f80;--h-desk2:#3c4958;--h-plant:#6fa28e;--h-pot:#8b6a58;--h-laptop:#cfd8e4;--h-screen:#101d30;--h-p1:#7fb0d9;--h-p2:#e39c72;--h-skin:#ecc6a8;--h-skin2:#d6ab8d;--h-hair:#20232e;--h-hair2:#2b2c36;--h-wave:#3d658f;--h-wave2:#2b4a70;--h-tree:#4c7487;--h-tree2:#355362;--hero-ink:#eef4ff;--hero-sub:#b4c3db;--hero-cta:#3d8fc4;--hero-cta2:#66c5e8;--hero-chip:rgba(255,255,255,.14)}
+.study-hero[data-room="bakery"],.study-room-card[data-room="bakery"],.st-rpick-item[data-room="bakery"]{--h-wall:#f4e4ce;--h-floor:#b98552;--h-trim:#9c6a3d;--h-sky:#ffd9a3;--h-frame:#fff7ec;--h-board:#3f3023;--h-glow:#ffc26b;--h-lamp:#ffc26b;--h-cord:#8f6d4f;--h-desk:#c9935d;--h-desk2:#94653b;--h-plant:#86aa6d;--h-pot:#c27657;--h-laptop:#f1e9dc;--h-screen:#3a2e25;--h-p1:#d97f57;--h-p2:#7da88b;--h-skin:#f0c7a6;--h-skin2:#d9ac8a;--h-hair:#33241a;--h-hair2:#2e2b2d;--h-wave:#e3b278;--h-wave2:#c98e52;--h-tree:#8fae74;--h-tree2:#6d8d55;--hero-ink:#4b3322;--hero-sub:#86664d;--hero-cta:#cf6947;--hero-cta2:#eba45e;--hero-chip:rgba(255,255,255,.62)}
+.study-hero[data-room="onsen"],.study-room-card[data-room="onsen"],.st-rpick-item[data-room="onsen"]{--h-wall:#4b362b;--h-floor:#4a3528;--h-trim:#2c1f19;--h-sky:#152342;--h-frame:#8b6a52;--h-board:#26352e;--h-glow:#ffbe6b;--h-lamp:#ffbe6b;--h-cord:#7c5f4c;--h-desk:#6e4f3a;--h-desk2:#493425;--h-plant:#5d8a72;--h-pot:#9b634b;--h-laptop:#d4d2cb;--h-screen:#18222c;--h-p1:#e09b72;--h-p2:#8aa7d4;--h-skin:#edc6a6;--h-skin2:#d2a588;--h-hair:#1d1a22;--h-hair2:#2e2527;--h-wave:#7cc4cf;--h-wave2:#4f99a8;--h-tree:#4e7a63;--h-tree2:#345845;--hero-ink:#fff4e4;--hero-sub:#d6c3ad;--hero-cta:#d98d4f;--hero-cta2:#f2bc74;--hero-chip:rgba(255,255,255,.14)}
+.study-hero[data-room="cathedral"],.study-room-card[data-room="cathedral"],.st-rpick-item[data-room="cathedral"]{--h-wall:#b9b0a6;--h-floor:#766d66;--h-trim:#8c8279;--h-sky:#ead7b0;--h-frame:#d8d0c6;--h-board:#333d36;--h-glow:#ffd58c;--h-lamp:#ffd58c;--h-cord:#7b726b;--h-desk:#8a6a48;--h-desk2:#5d4530;--h-plant:#729072;--h-pot:#9a6c55;--h-laptop:#ddd8d0;--h-screen:#2c3430;--h-p1:#c47a62;--h-p2:#7f92b8;--h-skin:#ecc6a6;--h-skin2:#d3a788;--h-hair:#241d18;--h-hair2:#302b2a;--h-wave:#9c8cc2;--h-wave2:#7769a4;--h-tree:#738c74;--h-tree2:#536b55;--hero-ink:#2d2926;--hero-sub:#645c55;--hero-cta:#7d669e;--hero-cta2:#c48a5b;--hero-chip:rgba(255,255,255,.58)}
+.study-hero[data-room="cruise"],.study-room-card[data-room="cruise"],.st-rpick-item[data-room="cruise"]{--h-wall:#eadbc6;--h-floor:#8f6848;--h-trim:#b79776;--h-sky:#f9c87a;--h-frame:#f7efe2;--h-board:#2c3e4c;--h-glow:#ffd28a;--h-lamp:#ffd28a;--h-cord:#8e775e;--h-desk:#a47850;--h-desk2:#715035;--h-plant:#6e9b84;--h-pot:#b36d53;--h-laptop:#f0ece4;--h-screen:#243848;--h-p1:#d97e62;--h-p2:#5e93b8;--h-skin:#f0c8a8;--h-skin2:#d7aa88;--h-hair:#2b221d;--h-hair2:#2c303a;--h-wave:#4b8ea6;--h-wave2:#2f6a86;--h-tree:#6d987f;--h-tree2:#4c735e;--hero-ink:#3e2e22;--hero-sub:#7b634e;--hero-cta:#d46c52;--hero-cta2:#f0aa67;--hero-chip:rgba(255,255,255,.62)}
+.study-hero[data-room="attic"],.study-room-card[data-room="attic"],.st-rpick-item[data-room="attic"]{--h-wall:#d9c2a3;--h-floor:#7d5a3c;--h-trim:#a58565;--h-sky:#f2d39b;--h-frame:#9c7a58;--h-board:#3b352b;--h-glow:#ffcc80;--h-lamp:#ffcc80;--h-cord:#856848;--h-desk:#9c734c;--h-desk2:#6b4b30;--h-plant:#849b6a;--h-pot:#a76a50;--h-laptop:#e6dccb;--h-screen:#322a22;--h-p1:#c97f5b;--h-p2:#7796a8;--h-skin:#ecc4a2;--h-skin2:#cfa282;--h-hair:#2d231b;--h-hair2:#38302a;--h-wave:#c99f6e;--h-wave2:#a87d4d;--h-tree:#8e9c6e;--h-tree2:#6d7c50;--hero-ink:#3b2a1d;--hero-sub:#775d46;--hero-cta:#b86e47;--hero-cta2:#e2a363;--hero-chip:rgba(255,255,255,.55)}
+.study-hero[data-room="bamboo"],.study-room-card[data-room="bamboo"],.st-rpick-item[data-room="bamboo"]{--h-wall:#dce8d2;--h-floor:#8d6c49;--h-trim:#ad9b78;--h-sky:#d6efe2;--h-frame:#7d6346;--h-board:#294535;--h-glow:#e8d08a;--h-lamp:#e8d08a;--h-cord:#687858;--h-desk:#9b7a4f;--h-desk2:#6c5234;--h-plant:#5b9b64;--h-pot:#9f6a4f;--h-laptop:#e5ece1;--h-screen:#20382b;--h-p1:#6fa87c;--h-p2:#d19a68;--h-skin:#efc7a6;--h-skin2:#d6aa89;--h-hair:#22291e;--h-hair2:#2b342a;--h-wave:#9bd2c2;--h-wave2:#6fb4a1;--h-tree:#6da874;--h-tree2:#4a8156;--hero-ink:#223d2b;--hero-sub:#59745f;--hero-cta:#488f5c;--hero-cta2:#83c47f;--hero-chip:rgba(255,255,255,.58)}
+.study-hero[data-room="aurora"],.study-room-card[data-room="aurora"],.st-rpick-item[data-room="aurora"]{--h-wall:#1d2c3e;--h-floor:#3a4654;--h-trim:#4d6278;--h-sky:#0b1f38;--h-frame:#7890a8;--h-board:#142938;--h-glow:#9cf5cf;--h-lamp:#baf5d8;--h-cord:#61768f;--h-desk:#4d6375;--h-desk2:#324352;--h-plant:#3f7c72;--h-pot:#7d647a;--h-laptop:#cddbe8;--h-screen:#0a1b2c;--h-p1:#62d9b0;--h-p2:#a68cf0;--h-skin:#e8c8b0;--h-skin2:#ccab96;--h-hair:#181c28;--h-hair2:#26233a;--h-wave:#3a7d78;--h-wave2:#255957;--h-tree:#2c5e56;--h-tree2:#1c423e;--hero-ink:#ecfff6;--hero-sub:#a7d5c8;--hero-cta:#3bb68c;--hero-cta2:#78e6be;--hero-chip:rgba(255,255,255,.14)}
+.st-room[data-room="metro"]{--wall1:#2c3949;--wall2:#1a2432;--wall-line:rgba(255,255,255,.05);--floor1:#484e59;--floor2:#2e333d;--floor-edge:#1c2027;--frame:#9fb1c5;--sky1:#0c1628;--sky2:#1f3552;--board:#1d2b3b;--board-ink:#edf4ff;--lamp:#ffd58a;--lamp-glow:rgba(255,210,130,.46);--cord:#7c8da2;--desk1:#637687;--desk2:#3f4d5b;--desk-edge:#222b35;--scene-ink:#eef4ff;--scene-mut:#b5c3da;--me-ring:rgba(102,197,232,.95);--out-water:#3d658f;--out-water2:#2b4a70;--out-tree:#4c7487;--out-tree2:#355362}
+.st-room[data-room="bakery"]{--wall1:#f5e7d2;--wall2:#dfc7a5;--wall-line:rgba(110,70,35,.08);--floor1:#c18e58;--floor2:#94663b;--floor-edge:#684424;--frame:#fff7ec;--sky1:#ffd9a3;--sky2:#f3a46f;--board:#3f3023;--board-ink:#fff4df;--lamp:#ffc26b;--lamp-glow:rgba(255,195,110,.5);--cord:#8f6d4f;--desk1:#cc9760;--desk2:#98683d;--desk-edge:#6d4828;--scene-ink:#4b3322;--scene-mut:#85644b;--me-ring:rgba(207,105,71,.92);--out-water:#e3b278;--out-water2:#c98e52;--out-tree:#8fae74;--out-tree2:#6d8d55}
+.st-room[data-room="onsen"]{--wall1:#50392d;--wall2:#2b1e17;--wall-line:rgba(255,220,180,.05);--floor1:#523a2b;--floor2:#322219;--floor-edge:#1d130d;--frame:#8b6a52;--sky1:#152342;--sky2:#3c5878;--board:#26352e;--board-ink:#f7f2e4;--lamp:#ffbe6b;--lamp-glow:rgba(255,185,100,.48);--cord:#7c5f4c;--desk1:#74553f;--desk2:#4c3727;--desk-edge:#291b12;--scene-ink:#fff4e4;--scene-mut:#d5c2ac;--me-ring:rgba(242,172,98,.95);--out-water:#7cc4cf;--out-water2:#4f99a8;--out-tree:#4e7a63;--out-tree2:#345845}
+.st-room[data-room="cathedral"]{--wall1:#c3bab0;--wall2:#978e85;--wall-line:rgba(50,42,35,.09);--floor1:#7d746d;--floor2:#554e48;--floor-edge:#35302c;--frame:#d8d0c6;--sky1:#f0d5a2;--sky2:#9b8ec4;--board:#333d36;--board-ink:#f6f1e4;--lamp:#ffd58c;--lamp-glow:rgba(255,212,140,.48);--cord:#7b726b;--desk1:#8f6e4c;--desk2:#604833;--desk-edge:#3a2b1e;--scene-ink:#f7f2ea;--scene-mut:#ded3c4;--me-ring:rgba(168,128,214,.95);--out-water:#9c8cc2;--out-water2:#7769a4;--out-tree:#738c74;--out-tree2:#536b55}
+.st-room[data-room="cruise"]{--wall1:#efe2ce;--wall2:#ccb89b;--wall-line:rgba(110,75,45,.07);--floor1:#966d4c;--floor2:#6a4a32;--floor-edge:#432f1f;--frame:#f7efe2;--sky1:#f9c87a;--sky2:#df755e;--board:#2c3e4c;--board-ink:#f6f2e8;--lamp:#ffd28a;--lamp-glow:rgba(255,205,130,.5);--cord:#8e775e;--desk1:#aa7e56;--desk2:#775538;--desk-edge:#4b331f;--scene-ink:#3e2e22;--scene-mut:#755d49;--me-ring:rgba(212,108,82,.92);--out-water:#4b8ea6;--out-water2:#2f6a86;--out-tree:#6d987f;--out-tree2:#4c735e}
+.st-room[data-room="attic"]{--wall1:#dfc9ab;--wall2:#b89c7c;--wall-line:rgba(85,58,30,.08);--floor1:#866143;--floor2:#5b3f2a;--floor-edge:#3a2618;--frame:#9c7a58;--sky1:#f2d39b;--sky2:#c98f64;--board:#3b352b;--board-ink:#f8eedc;--lamp:#ffcc80;--lamp-glow:rgba(255,200,125,.5);--cord:#856848;--desk1:#a17953;--desk2:#704f34;--desk-edge:#47301d;--scene-ink:#3b2a1d;--scene-mut:#735942;--me-ring:rgba(196,118,74,.92);--out-water:#c99f6e;--out-water2:#a87d4d;--out-tree:#8e9c6e;--out-tree2:#6d7c50}
+.st-room[data-room="bamboo"]{--wall1:#e2edda;--wall2:#b7cea3;--wall-line:rgba(40,80,45,.08);--floor1:#957450;--floor2:#654b31;--floor-edge:#3e2d1d;--frame:#7d6346;--sky1:#d6efe2;--sky2:#8ec4ab;--board:#294535;--board-ink:#f2f7ea;--lamp:#e8d08a;--lamp-glow:rgba(232,208,138,.45);--cord:#687858;--desk1:#a28055;--desk2:#6e5537;--desk-edge:#453420;--scene-ink:#223d2b;--scene-mut:#4e6c55;--me-ring:rgba(72,143,92,.92);--out-water:#9bd2c2;--out-water2:#6fb4a1;--out-tree:#6da874;--out-tree2:#4a8156}
+.st-room[data-room="aurora"]{--wall1:#213145;--wall2:#0d1724;--wall-line:rgba(150,255,210,.05);--floor1:#414e5e;--floor2:#262f3b;--floor-edge:#151c25;--frame:#7890a8;--sky1:#0b1f38;--sky2:#175c54;--board:#142938;--board-ink:#ecfff6;--lamp:#baf5d8;--lamp-glow:rgba(130,245,200,.42);--cord:#61768f;--desk1:#536b7e;--desk2:#354654;--desk-edge:#1d2731;--scene-ink:#ecfff6;--scene-mut:#aad8ca;--me-ring:rgba(98,217,176,.95);--out-water:#3a7d78;--out-water2:#255957;--out-tree:#2c5e56;--out-tree2:#1c423e}
+/* 新 8 间完整自习室窗外专属装饰 */
+.st-out>i.st-tunnel,.st-out>i.st-awning2,.st-out>i.st-onsensteam,.st-out>i.st-gothic,.st-out>i.st-ship,.st-out>i.st-chimney,.st-out>i.st-bamboo,.st-out>i.st-aurora{display:none;position:absolute;pointer-events:none;overflow:hidden}
+
+/* 末班地铁车厢 */
+.st-room[data-room="metro"] .st-tunnel{display:block;left:0;right:0;top:0;bottom:0;z-index:1;background:linear-gradient(180deg,#09111f,#162840 52%,#09111f)}
+.st-room[data-room="metro"] .st-tunnel::before{content:"";position:absolute;left:-220px;right:0;top:14%;height:72%;background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(255,203,122,.75) 22px 26px,transparent 26px 46px,rgba(127,216,255,.42) 46px 49px,transparent 49px 78px);will-change:transform;animation:stMetroTunnel 2.4s linear infinite}
+.st-room[data-room="metro"] .st-tunnel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 68px,rgba(22,38,60,.9) 68px 80px);box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.st-room[data-room="metro"] .st-window::after{content:"";position:absolute;left:50%;top:10%;width:76px;height:20px;margin-left:-38px;border-radius:4px;background:linear-gradient(90deg,#16334f 0 30%,#9fe6ff 30% 70%,#16334f 70% 100%);border:1.5px solid #65d4ff;opacity:.9;z-index:4;pointer-events:none}
+
+/* 清晨烘焙坊 */
+.st-room[data-room="bakery"] .st-sun{display:block;width:54px;height:54px;left:64%;top:14%;background:radial-gradient(circle,#fff3c6 0 52%,rgba(255,236,178,.35) 70%,transparent 74%)}
+.st-room[data-room="bakery"] .st-awning2{display:block;left:6%;right:6%;bottom:6%;height:72%;z-index:2}
+.st-room[data-room="bakery"] .st-awning2::before{content:"";position:absolute;left:-2%;right:-2%;top:8%;height:36%;background:repeating-linear-gradient(90deg,#d96b52 0 34px,#fff4e4 34px 68px);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);box-shadow:0 8px 14px rgba(120,65,30,.18)}
+.st-room[data-room="bakery"] .st-awning2::after{content:"";position:absolute;left:4%;right:4%;top:48%;bottom:0;border-radius:4px;background:radial-gradient(ellipse at 24% 88%,#c57e39 0 10%,transparent 11%),radial-gradient(ellipse at 52% 88%,#d08b41 0 12%,transparent 13%),radial-gradient(ellipse at 80% 88%,#c57e39 0 9%,transparent 10%),linear-gradient(180deg,#ffe9ad,#f7c570);box-shadow:0 0 28px rgba(255,209,120,.35)}
+
+/* 雪山温泉汤屋 */
+.st-room[data-room="onsen"] .st-moon,.st-room[data-room="onsen"] .st-stars,.st-room[data-room="onsen"] .st-snow,.st-room[data-room="onsen"] .st-onsensteam{display:block}
+.st-room[data-room="onsen"] .st-onsensteam{left:0;right:0;bottom:0;height:66%;z-index:2;background:linear-gradient(180deg,#f6f9ff 0 26%,#d6e3f4 55%,#b9cde6 100%);clip-path:polygon(0 58%,15% 12%,30% 50%,47% 4%,67% 52%,82% 20%,100% 60%,100% 100%,0 100%)}
+.st-room[data-room="onsen"] .st-onsensteam::before{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(180deg,rgba(154,218,226,.85),rgba(92,172,188,.95))}
+.st-room[data-room="onsen"] .st-onsensteam::after{content:"";position:absolute;left:8%;right:8%;bottom:8%;height:64%;background:radial-gradient(ellipse at 18% 60%,rgba(255,255,255,.55) 0 22%,transparent 46%),radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.6) 0 24%,transparent 48%),radial-gradient(ellipse at 82% 62%,rgba(255,255,255,.5) 0 20%,transparent 44%);animation:stSteamBreathe 4.5s ease-in-out infinite alternate}
+.st-room[data-room="onsen"] .st-snow{opacity:.6}
+
+/* 古堡彩窗石厅 */
+.st-room[data-room="cathedral"] .st-gothic{display:block;left:10%;right:10%;top:5%;bottom:3%;z-index:2;overflow:visible}
+.st-room[data-room="cathedral"] .st-gothic::before{content:"";position:absolute;inset:0;background:conic-gradient(from -25deg at 50% 36%,#e86b5b,#f0c45e,#6db88a,#6e9de0,#a77fd4,#e86b5b 100%);clip-path:polygon(50% 0,100% 32%,100% 100%,0 100%,0 32%);box-shadow:inset 0 0 0 6px #cfc6bb}
+.st-room[data-room="cathedral"] .st-gothic::after{content:"";position:absolute;left:28%;top:12%;width:44%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,#ffe08a 0 11%,#e86b5b 12% 22%,#3b3352 23% 25%,#6d4ea8 26% 38%,#3b3352 39% 43%,#6e9de0 44% 54%,#3b3352 55% 59%,transparent 60%);box-shadow:0 0 0 4px #3b3352,0 0 26px rgba(255,214,130,.45)}
+.st-room[data-room="cathedral"] .st-skyglow{display:block;opacity:.8;background:linear-gradient(155deg,rgba(255,230,170,.5),rgba(180,150,255,.18) 52%,transparent 75%)}
+
+/* 远洋邮轮舱 */
+.st-room[data-room="cruise"] .st-sun,.st-room[data-room="cruise"] .st-wave,.st-room[data-room="cruise"] .st-ship{display:block}
+.st-room[data-room="cruise"] .st-sun{width:72px;height:72px;left:56%;top:26%;background:radial-gradient(circle,#fff1c2 0 56%,#ffc978 74%,transparent 78%);box-shadow:0 0 44px 20px rgba(255,200,115,.4)}
+.st-room[data-room="cruise"] .st-wave.w1{height:36%;background:linear-gradient(180deg,#5599ae,#37748c);opacity:.95;animation:stLakeWave 7s ease-in-out infinite alternate}
+.st-room[data-room="cruise"] .st-wave.w2{height:24%;background:linear-gradient(180deg,#3c7c95,#275c75);opacity:.92}
+.st-room[data-room="cruise"] .st-ship{left:12%;bottom:31%;width:132px;height:52px;z-index:3;animation:stShipBob 5s ease-in-out infinite alternate}
+.st-room[data-room="cruise"] .st-ship::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff4e2 0 24%,#e06650 24% 38%,#f6f1e8 38% 64%,#2b3f52 64% 100%);clip-path:polygon(38% 0,44% 0,44% 12%,74% 12%,82% 26%,90% 26%,94% 56%,86% 92%,80% 100%,8% 100%,0 58%,12% 54%,12% 32%,38% 30%);box-shadow:0 6px 12px rgba(20,40,60,.22)}
+.st-room[data-room="cruise"] .st-ship::after{content:"";position:absolute;left:20%;top:44%;width:56%;height:6px;background:repeating-linear-gradient(90deg,#345a73 0 5px,transparent 5px 11px)}
+
+/* 斜顶旧阁楼 */
+.st-room[data-room="attic"] .st-sun{display:block;width:52px;height:52px;left:60%;top:16%;background:radial-gradient(circle,#fff0c2 0 50%,rgba(255,230,170,.25) 72%,transparent 76%)}
+.st-room[data-room="attic"] .st-chimney{display:block;left:0;right:0;bottom:0;height:60%;z-index:2;background:linear-gradient(180deg,#a96049 0 18%,#8f5543 18% 100%);clip-path:polygon(0 58%,20% 20%,40% 58%,40% 44%,66% 6%,92% 46%,92% 62%,100% 62%,100% 100%,0 100%)}
+.st-room[data-room="attic"] .st-chimney::before{content:"";position:absolute;left:16%;top:4%;width:18px;height:38px;background:linear-gradient(90deg,#7c4d3c,#5f382b);box-shadow:92px -6px 0 -2px #6b4236}
+.st-room[data-room="attic"] .st-chimney::after{content:"";position:absolute;left:24%;top:-4%;width:56px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 20% 60%,rgba(248,240,228,.55) 0 30%,transparent 60%),radial-gradient(ellipse at 62% 30%,rgba(248,240,228,.42) 0 28%,transparent 58%);animation:stSmokeDrift 6s ease-in-out infinite alternate}
+
+/* 瀑布竹亭 */
+.st-room[data-room="bamboo"] .st-bamboo{display:block;left:0;right:0;top:0;bottom:0;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 24px,#4f8c59 24px 30px,transparent 30px 58px,#5b9a63 58px 63px,transparent 63px 92px)}
+.st-room[data-room="bamboo"] .st-bamboo::before{content:"";position:absolute;left:18%;width:36%;top:0;bottom:12%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 6px,rgba(214,245,232,.45) 6px 12px);box-shadow:0 8px 22px rgba(230,255,245,.35);animation:stFallShimmer 2.8s ease-in-out infinite alternate}
+.st-room[data-room="bamboo"] .st-bamboo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#6fb4a1,#3f8272);opacity:.86}
+
+/* 极光玻璃屋 */
+.st-room[data-room="aurora"] .st-moon,.st-room[data-room="aurora"] .st-stars,.st-room[data-room="aurora"] .st-aurora{display:block}
+.st-room[data-room="aurora"] .st-aurora{left:0;right:0;top:0;bottom:0;z-index:1;overflow:visible}
+.st-room[data-room="aurora"] .st-aurora::before{content:"";position:absolute;left:-8%;right:-8%;top:10%;height:56%;background:radial-gradient(ellipse at 30% 30%,rgba(98,255,188,.62) 0 24%,transparent 58%),radial-gradient(ellipse at 72% 22%,rgba(176,132,255,.48) 0 22%,transparent 56%),radial-gradient(ellipse at 52% 56%,rgba(92,230,255,.3) 0 26%,transparent 60%);transform:rotate(-8deg);will-change:opacity,transform;animation:stAuroraGlow 6.5s ease-in-out infinite alternate}
+.st-room[data-room="aurora"] .st-aurora::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#e8f3f6,#c6dde4);clip-path:polygon(0 38%,20% 8%,42% 34%,66% 0,88% 32%,100% 16%,100% 100%,0 100%)}
+.st-room[data-room="aurora"] .st-skyglow{display:block;opacity:.9;background:radial-gradient(ellipse at 35% 28%,rgba(98,255,188,.26),transparent 50%),radial-gradient(ellipse at 70% 36%,rgba(170,130,255,.22),transparent 46%)}
+
+@keyframes stMetroTunnel{0%{transform:translateX(0)}100%{transform:translateX(-78px)}}
+@keyframes stSteamBreathe{0%{opacity:.45;transform:translateY(4px)}100%{opacity:.85;transform:translateY(-8px)}}
+@keyframes stShipBob{0%{transform:translateY(0) rotate(-1deg)}100%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes stSmokeDrift{0%{transform:translate(0,0);opacity:.55}100%{transform:translate(18px,-8px);opacity:.85}}
+@keyframes stFallShimmer{0%{opacity:.68}100%{opacity:.95}}
+@keyframes stAuroraGlow{0%{opacity:.7;transform:rotate(-8deg) translateY(0)}100%{opacity:1;transform:rotate(-4deg) translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.st-room[data-room] .st-tunnel::before,.st-room[data-room] .st-onsensteam::after,.st-room[data-room] .st-ship,.st-room[data-room] .st-chimney::after,.st-room[data-room] .st-bamboo::before,.st-room[data-room] .st-aurora::before{animation:none!important}}
+:root[data-motion="reduced"] .st-tunnel::before,:root[data-motion="reduced"] .st-onsensteam::after,:root[data-motion="reduced"] .st-ship,:root[data-motion="reduced"] .st-chimney::after,:root[data-motion="reduced"] .st-bamboo::before,:root[data-motion="reduced"] .st-aurora::before{animation:none!important}
+
 </style>
 <script>
-window.APP_VERSION='2.4.9';
+window.APP_VERSION='2.5.0';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -14460,6 +14543,135 @@ const STUDY_ROOMS=[
     {n:'沈途',subj:'财务管理',c:7,focus:45,off:1760,done:2},
     {n:'小满',subj:'背单词',c:8,focus:30,off:2620,done:3}
    ]}
+  ,{id:'metro',name:'末班地铁车厢',icon:'🚇',tag:'深夜 · 飞驰',desc:'隧道灯带从窗外掠过，车厢轻轻晃，只有纸页和耳机里的人没睡。',quote:'坐过这一站，就能把这段看完。',
+   greeting:'末班车很空，我把靠窗的小桌让给你。',
+   lines:['隧道灯一闪一闪，看纸上的字反而更清楚。','还有两站，正好把这道题收尾。','车厢晃了一下，字没写歪。','大家都在低头忙自己的，很安静。'],
+   replies:['好，坐稳了继续写。','嗯，这一站下来思路通了。','别坐过站，也别停在这一题。','收到，陪你把这站跑完。'],
+   amb:[['subway',.44],['train',.26]],
+   people:[
+    {n:'周夜白',subj:'考研政治',c:4,focus:45,off:310,done:3},
+    {n:'沈地铁',subj:'代码 review',c:1,focus:50,off:1240,done:2},
+    {n:'林小渡',subj:'雅思写作',c:2,focus:30,off:680,done:4},
+    {n:'顾长安',subj:'CPA 会计',c:7,focus:50,off:1950,done:2},
+    {n:'阿轨',subj:'日语 N1',c:6,focus:45,off:880,done:3},
+    {n:'许末班',subj:'高数错题',c:0,focus:40,off:1520,done:1},
+    {n:'江桥',subj:'法条背诵',c:9,focus:45,off:2240,done:2},
+    {n:'苏离',subj:'论文润色',c:5,focus:50,off:510,done:4},
+    {n:'陈到站',subj:'英语阅读',c:3,focus:30,off:1880,done:2}
+   ]},
+  {id:'bakery',name:'清晨烘焙坊',icon:'🥐',tag:'清晨 · 麦香',desc:'烤箱预热到两百度，街角面包出炉前，先读完这一章。',quote:'热气腾腾的早晨，先完成一件小事。',
+   greeting:'第一炉可颂刚出炉，靠窗的位置给你留着。',
+   lines:['面粉和黄油的香味飘过来了。','早上的光落在木桌上，颜色特别暖。','吃完这半块面包，就把这一节啃完。','街角刚开始有脚步声。'],
+   replies:['嗯，吃饱才有力气刷题。','早安，一起慢慢进入状态。','好香，写完这段我也要去买一个。','好呀，今天趁早把难的事做了。'],
+   amb:[['boil',.3],['cafe',.4]],
+   people:[
+    {n:'麦小兜',subj:'雅思口语',c:0,focus:40,off:260,done:4},
+    {n:'陈麦香',subj:'高三数学',c:2,focus:45,off:930,done:3},
+    {n:'苏可颂',subj:'法语 A2',c:1,focus:30,off:1420,done:2},
+    {n:'林烤箱',subj:'教资笔试',c:3,focus:50,off:510,done:3},
+    {n:'黄暖暖',subj:'读书笔记',c:8,focus:45,off:1740,done:2},
+    {n:'韩面团',subj:'医学考研',c:4,focus:50,off:1100,done:4},
+    {n:'白露霜',subj:'GRE 填空',c:5,focus:45,off:2100,done:1},
+    {n:'唐酥酥',subj:'手绘分镜',c:6,focus:30,off:640,done:5},
+    {n:'郑早班',subj:'行测刷题',c:7,focus:45,off:2380,done:2}
+   ]},
+  {id:'onsen',name:'雪山温泉汤屋',icon:'♨️',tag:'雪夜 · 暖雾',desc:'木窗外是落雪山脊，屋里热汤的水汽把玻璃熏得发雾。',quote:'外面再冷，屋里这一盏灯是暖的。',
+   greeting:'刚下完雪，泡完脚坐下，心一下子就定了。',
+   lines:['窗玻璃上有一层薄薄的白雾。','热茶续了一次，手不冷了。','远处雪山只剩一个安静的轮廓。','泡完汤脑子反而更清醒了。'],
+   replies:['嗯，暖和的地方适合慢慢读。','别急，雾气散了字更清楚。','好，陪你把这页写完再歇。','暖洋洋的，刚好沉下心。'],
+   amb:[['steam',.4],['snow',.32]],
+   people:[
+    {n:'汤原',subj:'物理竞赛',c:8,focus:50,off:410,done:3},
+    {n:'雪见',subj:'日本文学',c:3,focus:45,off:1360,done:2},
+    {n:'白石泉',subj:'解剖学',c:2,focus:45,off:820,done:4},
+    {n:'松野',subj:'日语写作',c:1,focus:50,off:1920,done:2},
+    {n:'温茶',subj:'心理学',c:0,focus:35,off:530,done:3},
+    {n:'冷杉',subj:'算法设计',c:4,focus:50,off:1660,done:2},
+    {n:'木下眠',subj:'钢琴和声',c:7,focus:40,off:980,done:3},
+    {n:'鹤归',subj:'古汉语',c:9,focus:45,off:2420,done:1},
+    {n:'雾岛',subj:'计量经济',c:6,focus:50,off:1180,done:2}
+   ]},
+  {id:'cathedral',name:'古堡彩窗石厅',icon:'⛪',tag:'午后 · 圣咏',desc:'彩色玻璃把光切成琥珀和紫罗兰，石拱下连呼吸都很轻。',quote:'在很高的穹顶下，杂念会变很小。',
+   greeting:'石厅里回音很轻，说话小声一点就好。',
+   lines:['阳光穿过彩窗，在桌面上落了一块蓝紫色。','这里的安静像有厚度。','钟声从很远的地方传过来一次。','翻书声被石墙轻轻收走了。'],
+   replies:['嗯，在这里很难不专注。','慢慢来，时间会拉得很长。','好，继续读。','我也被这片光色静住了。'],
+   amb:[['church',.5],['paper',.2]],
+   people:[
+    {n:'阿方索',subj:'西方哲学史',c:9,focus:50,off:340,done:3},
+    {n:'林彩窗',subj:'建筑史',c:7,focus:45,off:1290,done:2},
+    {n:'石见',subj:'拉丁语',c:5,focus:40,off:760,done:4},
+    {n:'顾穹顶',subj:'宗教学导论',c:1,focus:50,off:1810,done:1},
+    {n:'白鸽',subj:'艺术史',c:3,focus:35,off:560,done:5},
+    {n:'沈玫瑰',subj:'油画修复',c:6,focus:50,off:2080,done:2},
+    {n:'罗钟声',subj:'古典文献',c:2,focus:45,off:1470,done:3},
+    {n:'闻笛',subj:'复调分析',c:8,focus:45,off:920,done:2},
+    {n:'陆拱廊',subj:'美学原理',c:0,focus:40,off:2520,done:1}
+   ]},
+  {id:'cruise',name:'远洋邮轮舱',icon:'🚢',tag:'黄昏 · 海平线',desc:'舷窗外是没有尽头的水线，船底的引擎声稳得像呼吸。',quote:'把自己交给大海，把这一小时交给书。',
+   greeting:'今天海上风浪很小，船开得很稳。',
+   lines:['水线一直在窗外那条位置，几乎不动。','夕阳快碰到海面了，整个舱都是金色的。','远处有一艘小船，慢慢变成白点。','船轻轻摇了一下，像摇篮。'],
+   replies:['好，向着海平线再专注一段。','嗯，这时候写东西特别顺。','收到，海风吹走杂念。','稳住航向，我们继续。'],
+   amb:[['sailboat',.44],['ferry',.32]],
+   people:[
+    {n:'海潮生',subj:'航海英语',c:4,focus:45,off:450,done:3},
+    {n:'江远帆',subj:'轮机工程',c:2,focus:50,off:1380,done:2},
+    {n:'蓝汐',subj:'海洋法',c:12,focus:40,off:890,done:4},
+    {n:'程落日',subj:'水彩写生',c:0,focus:35,off:1750,done:3},
+    {n:'白浪花',subj:'英语精读',c:7,focus:45,off:610,done:3},
+    {n:'方罗盘',subj:'信号处理',c:5,focus:50,off:2210,done:2},
+    {n:'苏海图',subj:'经济学原理',c:3,focus:45,off:1040,done:4},
+    {n:'何泊岸',subj:'钢琴视奏',c:8,focus:40,off:1920,done:1},
+    {n:'温船票',subj:'意大利语',c:1,focus:30,off:2600,done:2}
+   ]},
+  {id:'attic',name:'斜顶旧阁楼',icon:'🕯️',tag:'午后 · 旧信',desc:'斜窗、旧皮箱和成摞的信纸，灰尘在光柱里慢慢打转。',quote:'不着急的东西，反而写得最久。',
+   greeting:'阁楼的木地板踩上去会响，轻一点走。',
+   lines:['阳光从斜窗照进来，能看到细细的光柱。','翻到一封十年前的旧信，字写得很认真。','屋檐下的麻雀跳了两步，飞走了。','旧唱片的底噪像一层薄薄的毯子。'],
+   replies:['这种慢吞吞的下午最舒服。','嗯，把这一段慢慢磨完。','好，我也不看手机了。','旧东西让人沉得住气。'],
+   amb:[['vinyl',.32],['pendulum',.3]],
+   people:[
+    {n:'拾旧',subj:'口述史整理',c:6,focus:45,off:370,done:3},
+    {n:'木梯',subj:'古籍校勘',c:9,focus:50,off:1330,done:2},
+    {n:'唐胶片',subj:'暗房笔记',c:1,focus:40,off:830,done:4},
+    {n:'梁尘',subj:'现当代文学',c:3,focus:45,off:1690,done:2},
+    {n:'苏信纸',subj:'英文散文',c:0,focus:30,off:590,done:5},
+    {n:'陈瓦',subj:'建筑速写',c:7,focus:50,off:2020,done:1},
+    {n:'许怀表',subj:'时间简史',c:4,focus:45,off:1130,done:3},
+    {n:'阿帽',subj:'旧报纸研究',c:2,focus:40,off:2460,done:2},
+    {n:'钟摆',subj:'声学基础',c:5,focus:50,off:1510,done:2}
+   ]},
+  {id:'bamboo',name:'瀑布竹亭',icon:'🎋',tag:'雨后 · 山涧',desc:'竹影斜映在青苔石桌上，瀑布从亭子后头白花花地落。',quote:'水声那么大，心里反而最静。',
+   greeting:'刚下过一场雨，竹叶绿得发亮。',
+   lines:['竹叶上的水滴一滴一滴往下掉。','瀑布声把远处的鸟叫都衬得很轻。','山雾正慢慢往亭子这边漫过来。','石桌凉凉的，手放在上面很清醒。'],
+   replies:['好，借着山里的清气把这段读完。','嗯，水声听得人心里发静。','一起加油，这阵山雾散得慢。','收到，接着写。'],
+   amb:[['waterfall',.48],['forest',.32]],
+   people:[
+    {n:'竹听澜',subj:'古琴减字谱',c:13,focus:45,off:290,done:4},
+    {n:'石苔',subj:'植物分类',c:3,focus:50,off:1260,done:2},
+    {n:'沐青',subj:'中医基础',c:4,focus:45,off:740,done:3},
+    {n:'清晏',subj:'山水画论',c:2,focus:40,off:1860,done:2},
+    {n:'山雾',subj:'生态学',c:1,focus:50,off:1010,done:3},
+    {n:'阿泉',subj:'野外考察报告',c:8,focus:45,off:2290,done:2},
+    {n:'笋芽',subj:'生物学考研',c:0,focus:35,off:640,done:5},
+    {n:'卢青衫',subj:'唐诗格律',c:6,focus:45,off:1580,done:1},
+    {n:'涧声',subj:'环境工程',c:5,focus:50,off:2680,done:2}
+   ]},
+  {id:'aurora',name:'极光玻璃屋',icon:'🌌',tag:'极夜 · 光幕',desc:'整面玻璃外是绿紫色的光幕，壁炉把屋里烘得暖暖的。',quote:'极夜再长，也有一整片天在发光。',
+   greeting:'刚睡着又起来看极光，正好把这章带上。',
+   lines:['那片绿光刚才亮了一下，又在雪坡上散开。','屋里壁炉烧得很旺，玻璃外零下二十度。','紫色的光带慢慢往天顶移。','雪地反着光，不用开大灯都看得清。'],
+   replies:['好幸运，看极光的人也在陪你专注。','嗯，极光慢慢走，我们慢慢写。','太美了，写完这页抬头看一眼。','收下这份来自北方的安静。'],
+   amb:[['fire',.38],['wind',.24]],
+   people:[
+    {n:'北极星',subj:'天体物理',c:6,focus:50,off:380,done:3},
+    {n:'洛希',subj:'量子力学',c:9,focus:50,off:1440,done:2},
+    {n:'雪原舟',subj:'极地考察日志',c:4,focus:45,off:910,done:4},
+    {n:'绿幕',subj:'光学笔记',c:2,focus:40,off:1780,done:1},
+    {n:'苔原',subj:'地质年代学',c:13,focus:45,off:540,done:3},
+    {n:'楚夜',subj:'德语 B2',c:1,focus:45,off:2060,done:2},
+    {n:'霜刃',subj:'数据结构',c:7,focus:50,off:1160,done:4},
+    {n:'暖炉边',subj:'北欧神话',c:0,focus:35,off:2360,done:2},
+    {n:'星尘',subj:'概率论',c:5,focus:40,off:880,done:3}
+   ]}
+
 ];
 const STUDY_ROOM_QUIET={
  dawn:['晨光慢慢铺过桌面，教室里越来越亮。','有人在窗边深呼吸了一下，翻开新的一页。'],
@@ -14485,7 +14697,15 @@ const STUDY_ROOM_QUIET={
  courtyard:['鸽哨从灰瓦上掠过，院里的葡萄叶轻轻晃。','檐下的风铃碰了两下，隔壁传来水壶烧开的声音。'],
  treehouse:['雨水敲着芭蕉叶，树屋下的溪声一直没停。','一只鸟从树冠间掠过去，藤蔓轻轻摇了一下。'],
  observatory:['望远镜对着银河，山风把窗缝吹得轻轻响。','一颗流星划过去，很快就不见了。'],
- airport:['广播响了一次，是另一个登机口。','窗外一架飞机滑过跑道，灯很亮。']
+ airport:['广播响了一次，是另一个登机口。','窗外一架飞机滑过跑道，灯很亮。'],
+ metro:['隧道里的风从门缝钻进来一下，灯带又连成了一条线。','对面座位的人轻轻翻了一页书，报站声含混地响了一次。'],
+ bakery:['后厨计时器叮了一声，有人走过去开门取第一炉面包。','黄油融化在烤盘上的香味漫过来，纸袋被轻轻揉响。'],
+ onsen:['木桶里的热水溢出来一点，木窗框被水汽熏得轻轻响。','雪从屋檐滑下一小块，闷闷地落进院子里。'],
+ cathedral:['远处的钟轻轻敲了一下，石厅里的余音拖得很长。','有人把一本厚重的书合上半寸，木头椅面响了一声。'],
+ cruise:['船底的引擎声稳稳地托着地板，舷窗外掠过一只海鸟。','远处的汽笛低低响了一声，杯子里的水纹轻轻晃。'],
+ attic:['老挂钟咔哒走了一格，屋檐下的麻雀扑棱一下飞走了。','斜窗外一缕炊烟慢慢斜过去，旧木地板轻轻吱呀一声。'],
+ bamboo:['一截老竹被风压弯又弹回，叶子上的水珠成片落下来。','瀑布声忽然大了一点，大概是上游落了雨。'],
+ aurora:['壁炉里一块松木烧裂了，噼啪一声，光在雪地上晃了晃。','玻璃外有一串很轻的雪粒滑过去，极光又亮了一格。']
 };
 const STUDY_MOTES='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';
 let studyState={open:false,roomId:'',room:null,peers:[],feed:[],unread:0,userSeat:5,timer:null,ambActive:false,ambPrev:null,
@@ -14593,8 +14813,8 @@ function ensureStudyDom(){
         '<div class="study-rank" id="studyRank"></div>'+
       '</div>'+
       '<div class="card tight study-note">'+
-        '<div class="sn-top"><span>📖</span><div><b>这里怎么玩</b><small>24 间主题教室，点卡片就能预览画面并试听环境声；同学按真实作息在线，可自定义环境声与自习时长，计时照常记入统计与云同步。</small></div></div>'+
-        '<div class="sn-chips"><span>24 间主题教室</span><span>点选即预览</span><span>环境音试听</span><span>实时自习榜</span><span>自定义时长</span><span>留言互动</span></div>'+
+        '<div class="sn-top"><span>📖</span><div><b>这里怎么玩</b><small>32 间主题教室，点卡片就能预览画面并试听环境声；同学按真实作息在线，可自定义环境声与自习时长，计时照常记入统计与云同步。</small></div></div>'+
+        '<div class="sn-chips"><span>32 间主题教室</span><span>点选即预览</span><span>环境音试听</span><span>实时自习榜</span><span>自定义时长</span><span>留言互动</span></div>'+
         '<div class="sn-foot" id="studyLobbyFoot">来自习室 0 次 · 送出鼓励 0 次</div>'+
       '</div>';
     const anchor=document.getElementById('v-stats');
@@ -14661,6 +14881,46 @@ function studyHeroArt(id){
     sky=stars+'<circle cx="80" cy="58" r="28" fill="rgba(160,190,255,.18)"/><circle cx="128" cy="42" r="20" fill="rgba(190,160,255,.15)"/><path d="M36 142c30-10 52-12 74-6 22-12 44-12 62 0 14-6 26-6 38 2v18H36z" fill="var(--h-tree2)" opacity=".92"/><circle cx="148" cy="72" r="16" fill="#d9dfec"/><path d="M132 72h32v10h-32z" fill="#8d96ad"/><path d="M140 82l10 34M158 82l-9 34M149 82v34" stroke="#b9c2d8" stroke-width="4" stroke-linecap="round"/><path d="M152 72l34-26" stroke="#dfe6f4" stroke-width="7" stroke-linecap="round"/><circle cx="185" cy="46" r="5" fill="#8fe0ff" opacity=".85"/>';
   } else if(id==='airport'){
     sky=stars+'<path d="M36 128h174v28H36z" fill="#1e2638"/><g fill="#ffd27d"><circle cx="58" cy="142" r="2.4"/><circle cx="84" cy="142" r="2.4"/><circle cx="110" cy="142" r="2.4"/><circle cx="136" cy="142" r="2.4"/><circle cx="162" cy="142" r="2.4"/><circle cx="188" cy="142" r="2.4"/></g><path d="M64 104l42-14 38 2 12-16 8 2-4 18 10 6-2 6-16 2-12 14-8-1 2-14-34-1-30 12z" fill="#d9e0ee" opacity=".92"/><path d="M36 122h174" stroke="rgba(255,210,125,.55)" stroke-width="2" stroke-dasharray="10 8"/>';
+  } else if(id==='metro'){
+    sky='<rect x="36" y="26" width="174" height="130" fill="#0b1526"/>'+
+      '<g opacity=".9">'+[36,64,96,126,154].map(function(y,i){ return '<path d="M10 '+y+'h220" stroke="'+(i%2?'#ffcb7a':'#7fd8ff')+'" stroke-width="'+(i===2?4:2.2)+'" opacity="'+(i===2?'.85':'.48')+'"/>'; }).join('')+'</g>'+
+      '<path d="M44 26l-14 130M86 26L72 156M142 26l-14 130M190 26l-14 130" stroke="#1b2d47" stroke-width="6" opacity=".65"/>'+
+      '<rect x="76" y="70" width="58" height="18" rx="3" fill="#16334f" stroke="#65d4ff" stroke-width="1.2"/><rect x="84" y="76" width="38" height="5" rx="2" fill="#9fe6ff"/>';
+  } else if(id==='bakery'){
+    sky='<circle cx="152" cy="60" r="22" fill="#fff0be" opacity=".95"/><path d="M36 136h26v-20h20v10h18v-24h28v26h24v-14h22v22h22v12H36z" fill="#b77b53" opacity=".55"/>'+
+      '<rect x="48" y="96" width="132" height="52" fill="#ffe4a6"/><path d="M44 92h140l-10-24H54z" fill="#d96b52"/><path d="M54 68h16l-8 24H50zM86 68h16l-4 24H82zM118 68h16v24h-16zM150 68h16l6 24h-18z" fill="#fff4e4"/>'+
+      '<g fill="#c7823f"><ellipse cx="74" cy="132" rx="12" ry="6"/><ellipse cx="106" cy="130" rx="13" ry="6"/><circle cx="140" cy="130" r="7"/></g>';
+  } else if(id==='onsen'){
+    sky=stars+'<circle cx="158" cy="52" r="18" fill="#fff3ce"/><path d="M36 132l34-56 28 38 24-50 42 62 24-32 32 44v20H36z" fill="#dbe6f5" opacity=".85"/><path d="M70 76l-12 19 12-5 10 6 6-14zM122 64l-11 18 11-5 12 7 8-10z" fill="#fff"/>'+
+      '<path d="M36 142c30-10 56-10 84 0 22-8 48-8 90 0v18H36z" fill="#7cc4cf" opacity=".78"/>'+
+      '<g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".45"><path d="M74 142c-10-14 10-22 0-36"/><path d="M116 144c-10-16 10-24 0-38"/><path d="M158 142c-10-14 10-22 0-36"/></g>';
+  } else if(id==='cathedral'){
+    sky='<path d="M44 156V66c0-30 32-46 78-52 46 6 78 22 78 52v90z" fill="#3b3352"/>'+
+      '<path d="M54 156V70c0-24 28-38 68-44 40 6 68 20 68 44v86z" fill="#d9a45b"/>'+
+      '<circle cx="122" cy="64" r="26" fill="#6d4ea8"/><path d="M122 38l7 18 18 8-18 8-7 18-7-18-18-8 18-8z" fill="#e86b5b"/><circle cx="122" cy="64" r="8" fill="#ffe08a"/>'+
+      '<g fill="#5b8fd6" opacity=".88"><path d="M66 96l10-14 10 14-10 14z"/><path d="M92 96l10-14 10 14-10 14z"/><path d="M134 96l10-14 10 14-10 14z"/><path d="M158 96l10-14 10 14-10 14z"/></g>'+
+      '<g fill="#e86555" opacity=".9"><rect x="64" y="120" width="22" height="32" rx="4"/><rect x="110" y="120" width="22" height="32" rx="4"/><rect x="156" y="120" width="14" height="32" rx="4"/></g>'+
+      '<path d="M62 34l70 122h34L96 30z" fill="#fff3c4" opacity=".2"/>';
+  } else if(id==='cruise'){
+    sky='<rect x="36" y="90" width="174" height="66" fill="#d96858" opacity=".35"/><circle cx="136" cy="98" r="28" fill="#ffe6a8"/>'+
+      '<path d="M36 112q28-8 56 0t56 0 62-2v48H36z" fill="#4b8ea6" opacity=".85"/><path d="M36 128q26-8 52 0t52 0 70-2v30H36z" fill="#2f6a86" opacity=".9"/>'+
+      '<path d="M46 116l34-3 10-14h40l12 14 18 2-8 12H50z" fill="#f4efe6"/><rect x="86" y="90" width="10" height="9" fill="#e0654f"/><path d="M94 86h22" stroke="#fff3d6" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
+  } else if(id==='attic'){
+    sky='<circle cx="144" cy="54" r="20" fill="#fff1c2" opacity=".85"/>'+
+      '<path d="M36 130l30-34 30 34v26H36z" fill="#b4674c"/><path d="M82 138l38-44 38 44v18H82z" fill="#8f5543"/><path d="M140 132l26-30 28 30v24h-54z" fill="#c47a56"/>'+
+      '<rect x="64" y="78" width="12" height="26" fill="#7c4d3c"/><rect x="112" y="76" width="12" height="26" fill="#6b4236"/>'+
+      '<path d="M70 72c8-12 22-14 30-24" stroke="#efe6d8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".45"/>'+
+      '<path d="M58 42q6-5 12 0 6-5 12 0M150 50q5-4 10 0 5-4 10 0" stroke="#6b5342" stroke-width="2" fill="none"/>';
+  } else if(id==='bamboo'){
+    sky='<path d="M36 126c28-24 50-30 74-12 20-24 44-26 62-8 14-12 28-10 38 4v48H36z" fill="var(--h-tree2)" opacity=".6"/>'+
+      '<path d="M62 26h44v130H62z" fill="#eef8f3" opacity=".65"/><path d="M72 26v130M84 26v130M96 26v130" stroke="#ffffff" stroke-width="5" opacity=".85"/>'+
+      '<g stroke="#4f8c59" stroke-width="6" stroke-linecap="round"><path d="M50 20v142M122 20v142M154 20v142M180 20v142"/></g>'+
+      '<g stroke="#2e613b" stroke-width="2"><path d="M46 58h8M46 98h8M118 66h8M118 108h8M150 50h8M150 94h8M176 64h8M176 110h8"/></g>'+
+      '<g fill="#62a86c"><ellipse cx="40" cy="44" rx="14" ry="4" transform="rotate(-22 40 44)"/><ellipse cx="134" cy="36" rx="15" ry="4" transform="rotate(24 134 36)"/><ellipse cx="164" cy="82" rx="15" ry="4" transform="rotate(-18 164 82)"/><ellipse cx="40" cy="118" rx="14" ry="4" transform="rotate(20 40 118)"/></g>';
+  } else if(id==='aurora'){
+    sky=stars+'<g fill="none" stroke-linecap="round"><path d="M30 66c36-34 64 22 104-12 28-22 56 4 82-16" stroke="#4ef2b0" stroke-width="30" opacity=".2"/><path d="M30 62c36-34 64 22 104-12 28-22 56 4 82-16" stroke="#7fffd0" stroke-width="12" opacity=".55"/><path d="M36 88c40-28 72 20 112-6 24-16 44 2 68-14" stroke="#b48cff" stroke-width="22" opacity=".3"/></g>'+
+      '<path d="M36 144c28-14 54-14 80 0 24-14 52-14 94 0v14H36z" fill="#e6f2f6" opacity=".88"/>'+
+      '<g fill="#1d4b45"><path d="M56 144l12-34 12 34zM86 144l14-40 14 40zM172 144l12-34 12 34z"/></g>';
   } else if(id==='forest'||id==='classic'){
     sky='<circle cx="165" cy="54" r="14" fill="#d9e8bf" opacity=".55"/><path d="M36 142c20-32 34-40 52-22 14-34 32-38 48-8 14-22 34-24 46 4 10-16 22-18 34-2v34H36z" fill="var(--h-tree)"/><path d="M36 152c24-18 40-20 58-4 18-22 38-18 50 4 14-14 28-12 40 4v22H36z" fill="var(--h-tree2)"/>';
   } else {
@@ -14728,12 +14988,20 @@ const STUDY_COVER_PAL={
  courtyard:['#bfae9e','#978678','#9b8064','#7c4d3e','#dcd6d6','#a9a3ad','#3e3530','#f0a878','#b18a63','#eec6a6','#2c2420','#c97e62','#7d91a8','#7c9c6d'],
  treehouse:['#344c39','#1b2b1e','#59402c','#6a4e35','#1c3b2d','#3e6a4c','#213727','#ffd28b','#785a3d','#ebc8a9','#211b16','#e09a6b','#84b88e','#85b57b'],
  observatory:['#29304f','#14182e','#323047','#69729e','#060b21','#172c5c','#14203c','#b3d8ff','#4a4c70','#e8cbb7','#171828','#9d8cf0','#67bce8','#63859c'],
- airport:['#e1e7ee','#b5c0cd','#aeb8c3','#eef3fa','#0c1833','#294066','#223142','#e7f0ff','#8093a8','#ecc7aa','#1d202a','#7f9ed6','#df9b74','#6e9c8e']
+ airport:['#e1e7ee','#b5c0cd','#aeb8c3','#eef3fa','#0c1833','#294066','#223142','#e7f0ff','#8093a8','#ecc7aa','#1d202a','#7f9ed6','#df9b74','#6e9c8e'],
+ metro:['#263342','#182230','#424750','#8ea2b8','#0c1628','#1f3552','#1d2b3b','#ffd58a','#5d6f80','#ecc6a8','#20232e','#7fb0d9','#e39c72','#6fa28e'],
+ bakery:['#f4e4ce','#e3c59e','#b98552','#fff7ec','#ffd9a3','#f3a46f','#3f3023','#ffc26b','#c9935d','#efc6a4','#33241a','#d97f57','#7da88b','#86aa6d'],
+ onsen:['#4b362b','#2c1f19','#4a3528','#7c5d47','#152342','#3c5878','#26352e','#ffbe6b','#6e4f3a','#edc6a6','#1d1a22','#e09b72','#8aa7d4','#5d8a72'],
+ cathedral:['#b9b0a6','#968d84','#766d66','#cfc6bb','#f0d5a2','#9b8ec4','#333d36','#ffd58c','#8a6a48','#ecc6a6','#241d18','#c47a62','#7f92b8','#729072'],
+ cruise:['#eadbc6','#cbb496','#8f6848','#f7efe2','#f9c87a','#df755e','#2c3e4c','#ffd28a','#a47850','#efc6a4','#2b221d','#d97e62','#5e93b8','#6e9b84'],
+ attic:['#d9c2a3','#b39472','#7d5a3c','#8a6848','#f2d39b','#c98f64','#3b352b','#ffcc80','#9c734c','#ecc4a2','#2d231b','#c97f5b','#7796a8','#849b6a'],
+ bamboo:['#dce8d2','#b4cca0','#8d6c49','#6b5238','#d6efe2','#8ec4ab','#294535','#e8d08a','#9b7a4f','#efc7a6','#22291e','#6fa87c','#d19a68','#5b9b64'],
+ aurora:['#1d2c3e','#0e1826','#3a4654','#688099','#0b1f38','#175c54','#142938','#baf5d8','#4d6375','#e8c8b0','#181c28','#62d9b0','#a68cf0','#3f7c72']
 };
 function studyCoverMarkup(room){
   const id=room.id, p=STUDY_COVER_PAL[id]||STUDY_COVER_PAL.dawn;
   const wall=p[0],wall2=p[1],floor=p[2],frame=p[3],sky=p[4],sky2=p[5],board=p[6],lamp=p[7],desk=p[8],skin=p[9],hair=p[10],p1=p[11],p2=p[12],plant=p[13];
-  const night=/^(night|snow|roof|train|camp|space|music|lighthouse|observatory|airport)$/.test(id);
+  const night=/^(night|snow|roof|train|camp|space|music|lighthouse|observatory|airport|metro|onsen|aurora)$/.test(id);
   const stars=night?[[42,30],[68,24],[98,36],[122,26],[54,52],[108,52]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.6" fill="#fff2c8" opacity=".8"/>';}).join(''):'';
   let scene='';
   if(id==='dawn'||id==='sea'||id==='lake'||id==='greenhouse'||id==='artloft'||id==='school'||id==='cafe'){
@@ -14768,6 +15036,49 @@ function studyCoverMarkup(room){
     scene+='<path d="M18 110V84l32-20 32 20v-8l28-18 34 18v34z" fill="#6a6068"/><path d="M18 84l32-20 32 20M110 64l28-18 34 18" stroke="#4d454d" stroke-width="4" fill="none"/><rect x="62" y="78" width="14" height="14" rx="2" fill="#ffdf9f"/><circle cx="92" cy="76" r="6" fill="#e76a4f"/><circle cx="92" cy="76" r="2" fill="#ffe49a"/>';
   } else if(id==='cafe'){
     scene+='<path d="M18 104h30V86h18v10h14V72h24v22h18V80h22v44H18z" fill="#a88b6c" opacity=".45"/><path d="M18 112c18-14 34-16 50-4 14-14 30-14 42 0 10-10 24-8 32 4v8H18z" fill="#86ab76" opacity=".7"/>';
+  } else if(id==='metro'){
+    scene+='<rect x="18" y="16" width="134" height="102" fill="#0b1526"/>'+
+      '<g opacity=".85"><path d="M14 40h150M14 68h150M14 92h150" stroke="#ffcb7a" stroke-width="3" opacity=".7"/><path d="M14 54h150M14 82h150" stroke="#7fd8ff" stroke-width="2" opacity=".6"/></g>'+
+      '<path d="M32 14L20 120M68 14L56 120M112 14L100 120M144 14L132 120" stroke="#1c2e48" stroke-width="6" opacity=".7"/>'+
+      '<rect x="42" y="50" width="46" height="13" rx="3" fill="#16334f" stroke="#65d4ff" stroke-width="1"/><rect x="49" y="54" width="30" height="4" rx="2" fill="#a5ecff"/>';
+  } else if(id==='bakery'){
+    scene+='<circle cx="108" cy="42" r="16" fill="#fff2c4"/>'+
+      '<path d="M24 96h24V78h18v10h16V66h24v22h20V80h18v30H24z" fill="#b77b53" opacity=".5"/>'+
+      '<rect x="32" y="78" width="96" height="38" fill="#ffe6ab"/><path d="M28 76h104l-8-18H36z" fill="#d96b52"/>'+
+      '<path d="M36 58h12l-6 18H32zM62 58h12l-3 18H59zM88 58h12v18H88zM114 58h12l5 18h-17z" fill="#fff4e4"/>'+
+      '<g fill="#c7823f"><ellipse cx="52" cy="104" rx="9" ry="4.5"/><ellipse cx="78" cy="103" rx="10" ry="4.5"/><circle cx="106" cy="103" r="5"/></g>';
+  } else if(id==='onsen'){
+    scene+='<path d="M18 96l26-44 22 30 20-40 34 50 14-18 18 24v22H18z" fill="#e3ecf8"/><path d="M44 52l-9 14 9-4 8 5 5-10zM84 42l-9 14 9-4 10 6 6-9z" fill="#fff"/>'+
+      '<path d="M18 102c24-7 44-7 66 0 18-6 38-6 68 0v16H18z" fill="#7cc4cf" opacity=".85"/>'+
+      '<g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".5"><path d="M56 108c-7-10 8-16 0-26"/><path d="M90 110c-7-11 8-18 0-28"/><path d="M120 108c-7-10 8-16 0-26"/></g>'+
+      '<g fill="#2c5947"><path d="M28 108l9-22 9 22zM136 108l8-20 8 20z"/></g>';
+  } else if(id==='cathedral'){
+    scene+='<path d="M34 120V52c0-22 26-34 52-40 26 6 52 18 52 40v68z" fill="#3b3352"/>'+
+      '<path d="M42 120V56c0-17 21-28 44-33 23 5 44 16 44 33v64z" fill="#e2b064"/>'+
+      '<circle cx="86" cy="54" r="20" fill="#6d4ea8"/><path d="M86 34l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#e86b5b"/><circle cx="86" cy="54" r="6" fill="#ffe08a"/>'+
+      '<g fill="#5b8fd6"><path d="M50 82l8-10 8 10-8 10zM74 82l8-10 8 10-8 10zM98 82l8-10 8 10-8 10z"/></g>'+
+      '<g fill="#e86555"><rect x="50" y="98" width="16" height="20" rx="3"/><rect x="78" y="98" width="16" height="20" rx="3"/><rect x="106" y="98" width="14" height="20" rx="3"/></g>'+
+      '<path d="M48 20l46 100h26L74 18z" fill="#fff4c8" opacity=".24"/>';
+  } else if(id==='cruise'){
+    scene+='<rect x="18" y="16" width="134" height="54" fill="#f7b56c" opacity=".45"/><circle cx="92" cy="62" r="22" fill="#ffe6a8"/>'+
+      '<path d="M18 68q22-6 44 0t44 0 46-1v52H18z" fill="#4b8ea6"/><path d="M18 84q22-6 44 0t44 0 46-1v36H18z" fill="#2f6a86"/>'+
+      '<path d="M32 72l26-3 8-11h30l9 11 14 2-6 9H36z" fill="#f6f1e8"/><rect x="64" y="52" width="8" height="7" fill="#e0654f"/><g fill="#557c92">'+[72,80,88,96].map(function(x){return '<rect x="'+x+'" y="63" width="4" height="3"/>';}).join('')+'</g>';
+  } else if(id==='attic'){
+    scene+='<circle cx="102" cy="38" r="15" fill="#fff1c2" opacity=".9"/>'+
+      '<path d="M18 106l26-28 26 28v14H18z" fill="#b4674c"/><path d="M56 112l30-34 30 34v8H56z" fill="#8f5543"/><path d="M104 106l20-22 24 24v12h-44z" fill="#c47a56"/>'+
+      '<rect x="40" y="68" width="10" height="20" fill="#7c4d3c"/><rect x="80" y="66" width="10" height="20" fill="#6b4236"/>'+
+      '<path d="M45 62c7-9 17-11 24-19" stroke="#efe6d8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>'+
+      '<path d="M44 38q4-4 9 0 5-4 9 0M112 44q4-3 8 0 4-3 8 0" stroke="#6b5342" stroke-width="1.6" fill="none"/>';
+  } else if(id==='bamboo'){
+    scene+='<path d="M18 104c20-16 38-20 58-8 16-18 34-20 50-6 12-10 24-8 26 4v26H18z" fill="#6da57a" opacity=".6"/>'+
+      '<path d="M48 14h34v106H48z" fill="#eef8f3" opacity=".6"/><path d="M56 14v106M66 14v106M76 14v106" stroke="#ffffff" stroke-width="4" opacity=".85"/>'+
+      '<g stroke="#4f8c59" stroke-width="4.5" stroke-linecap="round"><path d="M36 12v110M94 12v110M118 12v110M136 12v110"/></g>'+
+      '<g stroke="#2e613b" stroke-width="1.6"><path d="M33 44h6M33 78h6M91 52h6M91 86h6M115 38h6M115 74h6M133 48h6M133 84h6"/></g>'+
+      '<g fill="#62a86c"><ellipse cx="28" cy="34" rx="11" ry="3.2" transform="rotate(-22 28 34)"/><ellipse cx="104" cy="30" rx="12" ry="3.2" transform="rotate(24 104 30)"/><ellipse cx="126" cy="64" rx="11" ry="3.2" transform="rotate(-18 126 64)"/></g>';
+  } else if(id==='aurora'){
+    scene+='<g fill="none" stroke-linecap="round"><path d="M16 52c28-26 50 18 80-8 22-18 42 4 62-12" stroke="#4ef2b0" stroke-width="24" opacity=".24"/><path d="M16 48c28-26 50 18 80-8 22-18 42 4 62-12" stroke="#7fffd0" stroke-width="9" opacity=".6"/><path d="M20 70c30-20 54 16 86-4 18-12 34 2 50-10" stroke="#b48cff" stroke-width="16" opacity=".32"/></g>'+
+      '<path d="M18 108c22-10 42-10 62 0 18-10 38-10 70 0v12H18z" fill="#e6f2f6"/>'+
+      '<g fill="#1d4b45"><path d="M34 110l10-26 10 26zM60 110l11-30 11 30zM126 110l9-24 9 24z"/></g>';
   }
   // 窗框
   const win='<rect x="16" y="14" width="138" height="106" rx="12" fill="'+sky+'"/><rect x="16" y="14" width="138" height="106" rx="12" fill="'+sky2+'" opacity=".35"/>'+
@@ -14823,7 +15134,7 @@ function studyRoomCover(room){
       '<i class="st-cloud c1"></i><i class="st-cloud c2"></i><i class="st-city"></i>'+
       '<i class="st-wave w1"></i><i class="st-wave w2"></i><i class="st-sail"></i>'+
       '<i class="st-trees t1"></i><i class="st-trees t2"></i><i class="st-snow"></i><i class="st-brick"></i><i class="st-bookcase"></i><i class="st-awning"></i>'+
-      '<i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i><i class="st-libstack"></i><i class="st-school"></i><i class="st-lighthouse"></i><i class="st-reeds"></i><i class="st-courtyard"></i><i class="st-canopy"></i><i class="st-scope"></i><i class="st-planes"></i><div class="st-rain"></div>'+
+      '<i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i><i class="st-libstack"></i><i class="st-school"></i><i class="st-lighthouse"></i><i class="st-reeds"></i><i class="st-courtyard"></i><i class="st-canopy"></i><i class="st-scope"></i><i class="st-planes"></i><i class="st-tunnel"></i><i class="st-awning2"></i><i class="st-onsensteam"></i><i class="st-gothic"></i><i class="st-ship"></i><i class="st-chimney"></i><i class="st-bamboo"></i><i class="st-aurora"></i><div class="st-rain"></div>'+
     '</div></div>'+
     '<div class="sm-board"><i></i><i></i><i></i></div>'+
     '<div class="sm-lamps"><i></i><i></i><i></i></div>'+
@@ -15022,7 +15333,7 @@ function studySceneHTML(room){
         '<i class="st-cloud c1"></i><i class="st-cloud c2"></i><i class="st-city"></i>'+
         '<i class="st-wave w1"></i><i class="st-wave w2"></i><i class="st-sail"></i>'+
         '<i class="st-trees t1"></i><i class="st-trees t2"></i><i class="st-snow"></i><i class="st-brick"></i><i class="st-bookcase"></i><i class="st-awning"></i><i class="st-tent"></i><i class="st-fire"></i><i class="st-planet"></i><i class="st-neon"></i><i class="st-blossom"></i><i class="st-pagoda"></i><i class="st-easel"></i><i class="st-poles"></i>'+
-        '<i class="st-libstack"></i><i class="st-school"></i><i class="st-lighthouse"></i><i class="st-reeds"></i><i class="st-courtyard"></i><i class="st-canopy"></i><i class="st-scope"></i><i class="st-planes"></i><div class="st-rain"></div>'+
+        '<i class="st-libstack"></i><i class="st-school"></i><i class="st-lighthouse"></i><i class="st-reeds"></i><i class="st-courtyard"></i><i class="st-canopy"></i><i class="st-scope"></i><i class="st-planes"></i><i class="st-tunnel"></i><i class="st-awning2"></i><i class="st-onsensteam"></i><i class="st-gothic"></i><i class="st-ship"></i><i class="st-chimney"></i><i class="st-bamboo"></i><i class="st-aurora"></i><div class="st-rain"></div>'+
       '</div><div class="st-sill"><span class="st-sillpot"></span></div></div>'+
       '<div class="st-board"><div class="st-board-title">'+esc(room.name)+'</div><div class="st-board-quote">“'+esc(room.quote)+'”</div><div class="st-board-stat"><span>今日共专注</span><b id="stBoardStat">—</b></div></div>'+
       '<div class="st-shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
