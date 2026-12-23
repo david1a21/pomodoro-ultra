@@ -4726,9 +4726,33 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 @media (prefers-reduced-motion:reduce){.st-room[data-room] .st-tunnel::before,.st-room[data-room] .st-onsensteam::after,.st-room[data-room] .st-ship,.st-room[data-room] .st-chimney::after,.st-room[data-room] .st-bamboo::before,.st-room[data-room] .st-aurora::before{animation:none!important}}
 :root[data-motion="reduced"] .st-tunnel::before,:root[data-motion="reduced"] .st-onsensteam::after,:root[data-motion="reduced"] .st-ship,:root[data-motion="reduced"] .st-chimney::after,:root[data-motion="reduced"] .st-bamboo::before,:root[data-motion="reduced"] .st-aurora::before{animation:none!important}
 
+
+/* ===== v2.5.2 代码与流畅度专项优化 =====
+   1. 去掉花园整棵 SVG 的 drop-shadow 实时滤镜与暗色滤镜（树内已有接地椭圆阴影，暗色改用静态叠色层）
+   2. 收敛 SVG 内部逐个叶片的 fill-box 微动画：保留树身整体摆动、云、蝴蝶飞行、锦鲤、水波、花瓣、萤火 */
+.tree{filter:none!important;-webkit-filter:none!important}
+:root[data-dark="1"] .garden-stage{filter:none!important;-webkit-filter:none!important}
+:root[data-dark="1"] .garden-stage::after{background:rgba(12,20,38,.12)}
+.g-leaf,.g-fruit,.g-blossom,.g-wing{animation:none!important}
+.gflower{animation:none!important}
+.gflower.a1{animation-name:gFlower!important;animation-duration:3.8s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+.garden-stage,.amb-card .aw-stage{contain:layout paint style}
+/* 氛围：去掉热点星星逐帧重绘的 drop-shadow，互动反馈改 transform 而非整图亮度滤镜 */
+.amb-card .aw-hint-star{filter:none!important;-webkit-filter:none!important}
+.amb-card .aw-stage.aw-reacting{filter:none!important;-webkit-filter:none!important;transform:scale(1.012)}
+.aw-p{box-shadow:none!important}
+.aw-p.aw-blur{filter:none!important;-webkit-filter:none!important;background:radial-gradient(circle,rgba(255,255,255,.8) 0%,rgba(255,255,255,.25) 45%,rgba(255,255,255,0) 72%)!important}
+/* 自习室列表：屏幕外卡片跳过布局与绘制；记住实际高度避免滚动条跳动 */
+.study-room-card{contain:layout paint style;content-visibility:auto;contain-intrinsic-size:auto 220px}
+/* 被全屏自习室 / 氛围全屏盖住时，底层动画不空转 */
+body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-scene *,body.aw-fs-open #ambCard *,body.aw-fs-open #treeSvg *,body.aw-fs-open #pet *,body.aw-fs-open #petHomeStage *{animation-play-state:paused!important}
+/* 滚出视口的场景与系统后台标签页：只暂停 CSS 动画，不影响计时、声音和同步 */
+.anim-paused,.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
+:root[data-page-hidden="1"] *{animation-play-state:paused!important}
+
 </style>
 <script>
-window.APP_VERSION='2.5.1';
+window.APP_VERSION='2.5.2';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5101,7 +5125,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.3.28</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.2</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -5239,9 +5263,12 @@ function settingsSig(){
     return JSON.stringify(st);
   }catch(e){ return ''; }
 }
+var _mCacheRev=0, _saveSoonT=null;
+function saveSoon(){ clearTimeout(_saveSoonT); _saveSoonT=setTimeout(function(){ _saveSoonT=null; save(); },320); }
+function flushSaveSoon(){ if(_saveSoonT){ clearTimeout(_saveSoonT); _saveSoonT=null; save(); } }
 function save(){
   try{
-    DB.rev=(DB.rev||0)+1; DB.updatedAt=Date.now();
+    DB.rev=(DB.rev||0)+1; DB.updatedAt=Date.now(); _mCacheRev++;
     try{
       const sig=settingsSig();
       if(DB._sSig===undefined){ DB._sSig=sig; }
@@ -6046,6 +6073,8 @@ function petChatTick(){
   }catch(e){}
 }
 let _lastPetMood='';
+function _setText(el,v){ if(el&&el.textContent!==v) el.textContent=v; }
+function _setHtmlKey(el,key,html){ if(el&&el._htmlKey!==key){ el.innerHTML=html; el._htmlKey=key; } }
 function renderPet(){
   const pet=PETS.find(x=>x.id===S.pet), el=$('#pet'); if(!el) return;
   const tier=subTier(), h=petHome(), stg=petStageIdx(h.xp);
@@ -6055,11 +6084,15 @@ function renderPet(){
     if(prev&&(mood==='focus'||mood==='brk')) showPetBubble(petLines(mood),3600);
   }
   if(!pet||pet.id==='none'||pet.e==='·'){
-    el.style.display='none'; el.innerHTML=''; const b=$('#petBubble'); if(b) b.classList.remove('show');
+    el.style.display='none';
+    if(el._htmlKey!=='none'){ el.innerHTML=''; el._htmlKey='none'; }
+    const b=$('#petBubble'); if(b) b.classList.remove('show');
   }else{
     el.style.display='block';
-    el.innerHTML=petSVG(pet.id,stg)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':'');
-    el.classList.toggle('is-focus',petMood()==='focus');
+    const pk=pet.id+'|'+stg+'|'+tier;
+    _setHtmlKey(el,pk,petSVG(pet.id,stg)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':''));
+    const isF=(mood==='focus');
+    if(el.classList.contains('is-focus')!==isF) el.classList.toggle('is-focus',isF);
     el.dataset.stage=stg; el.title='点我互动 · '+pet.n;
   }
   renderPetHome();
@@ -6082,7 +6115,7 @@ function renderPetHome(){
   const box=$('#petHomeCard'); if(!box) return;
   const pet=PETS.find(x=>x.id===S.pet), hp=$('#petHomeStage'), tier=subTier();
   if(!pet||pet.id==='none'||pet.e==='·'){
-    if(hp){ hp.removeAttribute('data-stage'); hp.innerHTML='<div class="pet-empty">🐾<small>还没有伙伴</small></div>'; }
+    if(hp){ hp.removeAttribute('data-stage'); _setHtmlKey(hp,'none','<div class="pet-empty">🐾<small>还没有伙伴</small></div>'); }
     if($('#petHomeName')) $('#petHomeName').textContent='未选择伙伴';
     if($('#petHomeLvl')) $('#petHomeLvl').textContent='去市场挑一个搭子';
     if($('#petHomeBar')) $('#petHomeBar').style.width='0%';
@@ -6093,12 +6126,14 @@ function renderPetHome(){
     return;
   }
   const h=petHome(), lv=petLevel(h.xp), sg=petStageInfo(h.xp), stg=sg.i;
-  if(hp){ hp.dataset.stage=stg; hp.innerHTML=petSVG(pet.id,stg)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':''); }
-  if($('#petHomeName')) $('#petHomeName').innerHTML=pet.n+' <em>Lv.'+lv+' · '+sg.n+' '+sg.icon+'</em>'+(tier>=3?' <span class="vip-tag ultra">ULTRA</span>':(tier>=2?' <span class="vip-tag pro">PRO</span>':''));
+  const hpKey=pet.id+'|'+stg+'|'+tier;
+  if(hp){ hp.dataset.stage=stg; _setHtmlKey(hp,hpKey,petSVG(pet.id,stg)+(tier>=2?'<span class="pet-crown">👑</span>':'')+(tier>=3?'<i class="pet-aura"></i>':'')); }
+  const nmH=pet.n+' <em>Lv.'+lv+' · '+sg.n+' '+sg.icon+'</em>'+(tier>=3?' <span class="vip-tag ultra">ULTRA</span>':(tier>=2?' <span class="vip-tag pro">PRO</span>':''));
+  _setHtmlKey($('#petHomeName'),nmH,nmH);
   if($('#petHomeLvl')) $('#petHomeLvl').textContent=sg.next?(('阶段：'+sg.n+' · 亲密度 '+h.xp+' / '+sg.next+' · 还差 '+(sg.next-h.xp)+' 点进化「'+sg.nextName+'」')):(('阶段：'+sg.n+' · 亲密度 '+h.xp+' · 已是最终形态'));
   if($('#petHomeBar')) $('#petHomeBar').style.width=sg.pct+'%';
   const tr=$('#petStageTrack');
-  if(tr) tr.innerHTML=PET_STAGES.map(function(x,i){ return '<span class="pst '+(i<stg?'done':(i===stg?'now':''))+'" title="'+x.n+'"><i>'+(i<=stg?x.icon:'·')+'</i><b>'+x.n+'</b></span>'; }).join('');
+  if(tr) _setHtmlKey(tr,'stg:'+stg,PET_STAGES.map(function(x,i){ return '<span class="pst '+(i<stg?'done':(i===stg?'now':''))+'" title="'+x.n+'"><i>'+(i<=stg?x.icon:'·')+'</i><b>'+x.n+'</b></span>'; }).join(''));
   if($('#petHomeMood')) $('#petHomeMood').textContent=(st&&st.running?'它正认真陪着你专注：《'+(DB.now.name||'未命名')+'》':sg.desc+' · '+petLines('idle'));
   const a=h.acts||{tap:0,feed:0,play:0,talk:0};
   if($('#petActionsHint')) $('#petActionsHint').textContent='今日互动：摸摸 '+a.tap+'/12 · 喂食 '+a.feed+'/5 · 玩耍 '+a.play+'/4 · 梳毛 '+(a.groom||0)+'/4 · 击掌 '+(a.highfive||0)+'/5 · 专注时它会悄悄提醒你';
@@ -6281,39 +6316,47 @@ const CHALLENGES=[
 ];
 
 /* ========== 指标 ========== */
+let _mCache=null,_mCacheSig='',_mArrRef=null;
 function metrics(){
+  if(_mArrRef!==DB.sessions){ _mArrRef=DB.sessions; _mCacheRev++; }
+  const todayKey=dkey(new Date());
+  const sig=_mCacheRev+'|'+DB.sessions.length+'|'+todayKey+'|'+S.goal+'|'+DB.owned.length+'|'+DB.tags.length+'|'+DB.tasks.length;
+  if(_mCache&&_mCacheSig===sig) return _mCache;
   const ss=DB.sessions, byDay={}, hour=new Array(24).fill(0), wd=new Array(7).fill(0),
         byTask={}, byName={}, byTag={}, tagHue={};
-  let minutes=0,early=0,late=0,best=0,named=0,reviewed=0,tagged=0;
+  let minutes=0,todayMin=0,early=0,late=0,best=0,named=0,reviewed=0,tagged=0;
   const sounds=DB.owned.filter(k=>k.indexOf('sound:')===0).length;
   DB.tags.forEach(t=>tagHue[t.n]=t.h);
   ss.forEach(function(x){
-    minutes+=x.min;
+    const m=x.min||0;
+    minutes+=m;
+    if(x.day===todayKey) todayMin+=m;
     byDay[x.day]=(byDay[x.day]||0)+1;
-    hour[x.hour]=(hour[x.hour]||0)+x.min;
-    const dt=new Date(x.ts); wd[dt.getDay()]=(wd[dt.getDay()]||0)+x.min;
+    hour[x.hour]=(hour[x.hour]||0)+m;
+    const dt=new Date(x.ts); wd[dt.getDay()]+=m;
     if(x.hour<8) early++; if(x.hour>=22) late++;
-    const tk=x.task||'未绑定任务'; byTask[tk]=(byTask[tk]||0)+x.min;
-    const nm=x.name||'自由专注'; byName[nm]=(byName[nm]||0)+x.min;
-    const tg=x.tag||'未分类'; byTag[tg]=(byTag[tg]||0)+x.min;
+    const tk=x.task||'未绑定任务'; byTask[tk]=(byTask[tk]||0)+m;
+    const nm=x.name||'自由专注'; byName[nm]=(byName[nm]||0)+m;
+    const tg=x.tag||'未分类'; byTag[tg]=(byTag[tg]||0)+m;
     if(x.name) named++; if(x.review) reviewed++; if(x.tag) tagged++;
   });
   Object.keys(byDay).forEach(k=>{ if(byDay[k]>best) best=byDay[k]; });
   let streak=0,maxStreak=0;
-  const d=new Date(); if(!byDay[dkey(d)]) d.setDate(d.getDate()-1);
+  const d=new Date(); if(!byDay[todayKey]) d.setDate(d.getDate()-1);
   for(let i=0;i<730;i++){ if(byDay[dkey(d)]){ streak++; d.setDate(d.getDate()-1); } else break; }
   const days=Object.keys(byDay).sort(); let run=0,prev=null;
   days.forEach(function(k){ const cur=new Date(k+'T00:00:00');
     if(prev&&(cur-prev)===86400000) run++; else run=1;
     if(run>maxStreak) maxStreak=run; prev=cur; });
   if(!days.length) maxStreak=0;
-  const today=byDay[dkey(new Date())]||0;
-  return { total:ss.length, minutes:minutes, byDay:byDay, hour:hour, wd:wd, byTask:byTask, byName:byName,
+  const today=byDay[todayKey]||0;
+  const out={ total:ss.length, minutes:minutes, byDay:byDay, hour:hour, wd:wd, byTask:byTask, byName:byName,
     byTag:byTag, tagHue:tagHue, streak:streak, maxStreak:maxStreak, best:best, early:early, late:late,
     goalHit:today>=S.goal, doneTasks:DB.tasks.filter(t=>t.done).length, owned:DB.owned.length,
     named:named, reviewed:reviewed, tagged:tagged, sounds:sounds, today:today,
-    todayMin:ss.filter(x=>x.day===dkey(new Date())).reduce((a,b)=>a+b.min,0),
-    avg:ss.length?Math.round(minutes/ss.length):0, rate:clamp(Math.round(today/S.goal*100),0,100) };
+    todayMin:todayMin, avg:ss.length?Math.round(minutes/ss.length):0, rate:clamp(Math.round(today/S.goal*100),0,100) };
+  _mCache=out; _mCacheSig=sig;
+  return out;
 }
 function levelOf(min){
   const names=['种子','幼苗','小树','开花','结果','森林','老手','大师','传奇','宗师'];
@@ -6402,32 +6445,42 @@ function audioBlocked(){
   toast('⚠️ 音频被浏览器拦住了，点「🔊 试听」再唤醒一次');
   updateMixInfo();
 }
+let _unCacheKey='',_unCacheN=0;
+function _unlockedSounds(){
+  const k=DB.owned.length+'|'+DB.owned.reduce(function(a,x){return a+(x.indexOf('sound:')===0?1:0);},0);
+  if(k!==_unCacheKey){ _unCacheKey=k; _unCacheN=SOUNDS.filter(function(d){return own('sound:'+d.id);}).length; }
+  return _unCacheN;
+}
 function updateMixInfo(){
   const n=Object.keys(active).length,state=audioState(),info=$('#mixInfo');
   if(info){
     const bad=state==='suspended'||state==='closed';
-    info.classList.toggle('warn',bad);
-    info.textContent=bad
+    if(info.classList.contains('warn')!==bad) info.classList.toggle('warn',bad);
+    _setText(info,bad
       ? (n?'⚠️ 音频已挂起 · 点「🔊 试听」唤醒':'未开启 · 音频待唤醒')
-      : (n?('正在播放 '+n+' / '+maxMix()+' 种 · 🔊 正常'):('未开启 · 最多同时 '+maxMix()+' 种'));
+      : (n?('正在播放 '+n+' / '+maxMix()+' 种 · 🔊 正常'):('未开启 · 最多同时 '+maxMix()+' 种')));
   }
-  const tip=$('#audioTip'); if(tip) tip.hidden=(state!=='suspended'&&state!=='closed');
-  const bar=$('#liveBar'); if(bar) bar.classList.toggle('playing',n>0&&state==='running');
+  const tip=$('#audioTip'); if(tip&&tip.hidden!==(state!=='suspended'&&state!=='closed')) tip.hidden=(state!=='suspended'&&state!=='closed');
+  const bar=$('#liveBar'); if(bar){ const pl=n>0&&state==='running'; if(bar.classList.contains('playing')!==pl) bar.classList.toggle('playing',pl); }
   const sub=$('#mixSub');
   if(sub){
-    const un=SOUNDS.filter(function(d){return own('sound:'+d.id);}).length;
-    sub.innerHTML='已解锁 <b>'+un+'</b> / '+SOUNDS.length+' · 内置环境音效'+
+    const un=_unlockedSounds(), uh='已解锁 <b>'+un+'</b> / '+SOUNDS.length+' · 内置环境音效'+
       (un<SOUNDS.length?' <button class="go-shop" data-goshop>去市场解锁更多 ↗</button>':'');
+    _setHtmlKey(sub,'u'+uh,uh);
   }
-  const q=$('#qMix'); if(q) q.textContent=n;
-  const badge=$('#foldMixBadge'); if(badge){ badge.textContent=n?(n+' 种播放中'):'未播放'; badge.classList.toggle('idle',!n); }
-  const vt=$('#volText'); if(vt) vt.textContent=Math.round(S.volume*100)+'%';
+  _setText($('#qMix'),String(n));
+  const badge=$('#foldMixBadge'); if(badge){ _setText(badge,n?(n+' 种播放中'):'未播放'); if(badge.classList.contains('idle')!==!n) badge.classList.toggle('idle',!n); }
+  _setText($('#volText'),Math.round(S.volume*100)+'%');
   renderMixLive();
 }
+let _wakeBusy=false;
 function wakeAudio(){
-  if(!AC||AC.state==='running') return;
-  try{ const p=AC.resume(); if(p&&p.then) p.then(updateMixInfo).catch(audioBlocked); else setTimeout(updateMixInfo,80); }
-  catch(e){ audioBlocked(); }
+  if(!AC||AC.state==='running'||_wakeBusy) return;
+  _wakeBusy=true;
+  try{ const p=AC.resume();
+    if(p&&p.then) p.then(function(){ _wakeBusy=false; updateMixInfo(); },function(){ _wakeBusy=false; updateMixInfo(); });
+    else { _wakeBusy=false; setTimeout(updateMixInfo,80); }
+  }catch(e){ _wakeBusy=false; updateMixInfo(); }
 }
 function primeAudio(){ if(!AC) ensureAudio(); else wakeAudio(); }
 /* =====================================================================
@@ -6936,9 +6989,22 @@ function getRealBuffer(id){
 function getSoundBuffer(def){ return customBufs[def.id]||renderSound(def); }
 function renderMixLive(){
   const box=$('#mixLive'); if(!box) return;
-  const ids=Object.keys(active);
-  if(!ids.length){ box.innerHTML=''; box.hidden=true; return; }
+  const ids=Object.keys(active).sort(), setKey=ids.join(',');
+  if(!ids.length){ if(box._mlSet){ box._mlSet=''; box.innerHTML=''; } box.hidden=true; return; }
   box.hidden=false;
+  if(box._mlSet===setKey&&box.childElementCount===ids.length+1){
+    /* 正在播放的集合未变：只原位更新数值，绝不重建正在拖动的滑块 DOM */
+    const bs=box.querySelectorAll('.ml-row');
+    ids.forEach(function(id,i){
+      const r=bs[i]; if(!r) return;
+      const inp=r.querySelector('input'), b=r.querySelector('b');
+      const v=S.mixVol[id]==null?1:S.mixVol[id], pv=Math.round(v*100)+'%';
+      if(inp&&document.activeElement!==inp&&Math.abs(+inp.value-Math.round(v*100))>1) inp.value=Math.round(v*100);
+      _setText(b,pv);
+    });
+    return;
+  }
+  box._mlSet=setKey;
   box.innerHTML='<div class="ml-head">正在播放 · 单独调音量</div>'+ids.map(function(id){
     const d=SOUNDS.find(function(x){return x.id===id;})||{n:id,e:'🎵'};
     const v=S.mixVol[id]==null?1:S.mixVol[id];
@@ -6950,7 +7016,7 @@ function renderMixLive(){
     r.oninput=function(e){
       const id=r.dataset.v,v=+e.target.value/100;
       setSoundVol(id,v);
-      const b=r.parentNode.querySelector('b'); if(b) b.textContent=Math.round(v*100)+'%';
+      const b=r.parentNode.querySelector('b'); _setText(b,Math.round(v*100)+'%');
     };
   });
 }
@@ -6967,7 +7033,7 @@ function makeNode(def,realBuf){
 function fallbackMix(def){ const i=S.mix.indexOf(def.id); if(i>=0) S.mix.splice(i,1); save(); renderSndGrid(); }
 function setSoundVol(id,v){
   S.mixVol[id]=v; const a=active[id]; if(a) a.g.gain.value=Math.min(1,(SOUNDS.find(x=>x.id===id).level||.7)*v);
-  save();
+  saveSoon();
 }
 function soundOn(def){
   if(active[def.id]) return;
@@ -7391,8 +7457,8 @@ function renderClock(force){
     $('#head').style.transform='rotate('+(360*p)+'deg)';
     if(S.ring==='rainbow') $('#bar').style.filter='hue-rotate('+Math.round((1-p)*260)+'deg)';
     else $('#bar').style.filter='';
+    try{ pushWidgetState(); }catch(e){}
   }
-  try{ pushWidgetState(); }catch(e){}
 }
 const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
@@ -8664,16 +8730,21 @@ function _awPolishSvg(svg,id){
     const r=h.r||30;
     return '<g class="aw-hot" data-aw-act="'+h.act+'" data-aw-label="'+h.label+'" data-aw-say="'+(h.say||'')+'" data-aw-x="'+h.x+'" data-aw-y="'+h.y+'" role="button" aria-label="'+h.label+'">'+
       '<circle class="aw-hit" cx="'+h.x+'" cy="'+h.y+'" r="'+r+'"/>'+
-      '<g transform="translate('+(h.x+(h.ox||0))+','+(h.y+(h.oy||0))+'"><g class="aw-hint-mark"><circle class="aw-hint-halo" r="8"/><path class="aw-hint-star" d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1Z"/></g></g></g>';
+      '<g transform="translate('+(h.x+(h.ox||0))+','+(h.y+(h.oy||0))+')"><g class="aw-hint-mark"><circle class="aw-hint-halo" r="8"/><path class="aw-hint-star" d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1Z"/></g></g></g>';
   }).join('');
   return svg.replace(/(<svg\b[^>]*>)/,'$1<defs>'+defs+'</defs>').replace(/<\/svg>\s*$/,'<g class="aw-hots">'+hs+'</g></svg>');
 }
 function _awScale(stage){ try{ return stage&&stage.classList.contains('aw-full-stage')?clamp(stage.clientWidth/360,1,1.8):1; }catch(e){ return 1; } }
-function _awBurst(stage,x,y,o){
-  o=o||{}; const k=_awScale(stage);
+function _awFxLayer(stage){
   let fx=stage.querySelector('.aw-fx');
   if(!fx){ fx=document.createElement('div'); fx.className='aw-fx'; stage.appendChild(fx); }
-  const n=o.n||6;
+  while(fx.childElementCount>32){ fx.removeChild(fx.firstElementChild); }
+  return fx;
+}
+function _awBurst(stage,x,y,o){
+  o=o||{}; const k=_awScale(stage);
+  const fx=_awFxLayer(stage);
+  const n=Math.min(o.n||6,10);
   for(let i=0;i<n;i++){
     const el=document.createElement('i');
     el.className='aw-p'+(o.glyph?' aw-glyph':'')+(o.blur?' aw-blur':'');
@@ -8693,22 +8764,19 @@ function _awBurst(stage,x,y,o){
       const sz=((o.size||5)+Math.random()*3)*k;
       el.style.width=sz.toFixed(1)+'px'; el.style.height=sz.toFixed(1)+'px';
       el.style.background=o.color||'#ffd66b';
-      el.style.boxShadow='0 0 '+((o.glow||8)*k)+'px '+(o.color||'#ffd66b');
     }
     fx.appendChild(el); setTimeout(function(){ el.remove(); },1500);
   }
 }
 function _awRing(stage,x,y,color){
-  let fx=stage.querySelector('.aw-fx');
-  if(!fx){ fx=document.createElement('div'); fx.className='aw-fx'; stage.appendChild(fx); }
+  const fx=_awFxLayer(stage);
   const r=document.createElement('i'); r.className='aw-ring'; const k=_awScale(stage);
   r.style.left=(x/360*100)+'%'; r.style.top=(y/200*100)+'%'; r.style.width=(16*k)+'px'; r.style.height=(16*k)+'px'; r.style.borderWidth=(1.5*k)+'px'; r.style.borderColor=color||'rgba(255,255,255,.7)';
   fx.appendChild(r); setTimeout(function(){ r.remove(); },1000);
 }
 function _awSpeak(stage,text,x,y){
   if(!text) return;
-  let fx=stage.querySelector('.aw-fx');
-  if(!fx){ fx=document.createElement('div'); fx.className='aw-fx'; stage.appendChild(fx); }
+  const fx=_awFxLayer(stage);
   const el=document.createElement('span'); el.className='aw-say'; el.textContent=text; const k=_awScale(stage);
   if(k>1.01){ el.style.fontSize=(10*Math.min(k,1.7)).toFixed(1)+'px'; el.style.padding=(5*Math.min(k,1.5)).toFixed(1)+'px '+(10*Math.min(k,1.5)).toFixed(1)+'px'; }
   el.style.left=Math.max(14,Math.min(86,x/360*100))+'%'; el.style.top=Math.max(20,Math.min(82,y/200*100))+'%';
@@ -8928,10 +8996,27 @@ function renderSndCats(){
     b.onclick=function(){ sndCat=b.dataset.c; renderSndGrid(); };
   });
 }
-function renderSndGrid(){
-  renderSndCats(); renderAmbRow();
-  const box=$('#sndGrid'); box.innerHTML='';
-  SOUNDS.filter(function(d){ return sndCat==='all'||d.cat===sndCat; }).forEach(function(d){
+function renderSndGrid(force){
+  const box=$('#sndGrid'); if(!box) return;
+  let cb=''; try{ cb=Object.keys(customBufs||{}).sort().join(','); }catch(e){}
+  const sig=sndCat+'|'+DB.owned.length+'|'+cb+'|'+subTier();
+  const list=SOUNDS.filter(function(d){ return sndCat==='all'||d.cat===sndCat; });
+  if(!force&&box._sndSig===sig&&box.childElementCount===list.length){
+    /* 分类/解锁未变、只是播放集合变了：只切换 .on 类，不重建 125 个按钮 */
+    const bs=box.children;
+    for(let i=0;i<list.length;i++){
+      const b=bs[i], on=S.mix.indexOf(list[i].id)>=0;
+      if(b.classList.contains('on')!==on) b.classList.toggle('on',on);
+    }
+    updateMixInfo();
+    try{ if(typeof updateAmbScene==='function') updateAmbScene(); }catch(e){}
+    return;
+  }
+  box._sndSig=sig;
+  renderAmbRow();
+  renderSndCats();
+  box.innerHTML='';
+  list.forEach(function(d){
     const unlocked=own('sound:'+d.id),b=document.createElement('button');
     b.className='snd'+(S.mix.indexOf(d.id)>=0?' on':'')+(unlocked?'':' locked');
     b.innerHTML='<span class="e">'+d.e+'</span>'+d.n+
@@ -9222,7 +9307,7 @@ function _gSparkBurst(x,y,r){
 function gardenPoke(kind,ev){
  const area=document.querySelector('.garden-stage'); if(!area) return;
  const now=performance.now();
- if(now-_gSparkT<70) return;
+ if(now-_gSparkT<120||document.hidden) return;
  _gSparkT=now;
  /* 先读位置再做任何 DOM 写入，避免点击时强制同步回流 */
  let r=null;
@@ -9329,7 +9414,7 @@ function renderGarden(){
   const flowerCols=SZ.flower;
   for(let i=0;i<flowers;i++){
     const fx=20+rnd()*318, fy=230+rnd()*42, col=flowerCols[i%flowerCols.length], sz=3.2+rnd()*1.6, fh=(12+sz*2);
-    svg+='<g class="gflower" data-gact="flower" style="animation-delay:'+(-rnd()*3).toFixed(2)+'s">'+
+    svg+='<g class="gflower'+(i<6?' a1':'')+'" data-gact="flower" style="animation-delay:'+(-rnd()*3).toFixed(2)+'s">'+
       '<path d="M'+fx.toFixed(1)+' '+fy.toFixed(1)+' q'+(rnd()*3-1.5).toFixed(1)+' -'+(fh*0.55).toFixed(1)+' 0 -'+fh.toFixed(1)+'" stroke="#4fa260" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
       '<circle cx="'+(fx-sz*1.5).toFixed(1)+'" cy="'+(fy-fh+1).toFixed(1)+'" r="'+(sz*0.85).toFixed(1)+'" fill="'+col+'"/>'+
       '<circle cx="'+(fx+sz*1.5).toFixed(1)+'" cy="'+(fy-fh+1).toFixed(1)+'" r="'+(sz*0.85).toFixed(1)+'" fill="'+col+'"/>'+
@@ -9470,6 +9555,8 @@ function renderGarden(){
   }
   renderGardenAlbum(total);
   const gb=$('#gardenBubble'); if(gb&&!gb.textContent) gb.textContent='';
+  const _gv=document.getElementById('v-garden');
+  if(_gv&&!_gv.classList.contains('active')) return;
   const year=new Date().getFullYear(),wrap=$('#yearGrid');
   if(!own('feat:year')){
     wrap.innerHTML=''; $('#yearSum').textContent='未解锁';
@@ -9699,7 +9786,7 @@ function goView(k,opts){
   if(k==='garden') renderGarden();
   if(k==='study'){ try{ ensureStudyDom(); renderStudyLobby(); }catch(e){} }
   if(k==='shop') renderShop();
-  if(k==='me') renderMe();
+  if(k==='me'){ renderMe(); try{ initAppIconSettings(); }catch(e){} }
   try{ if(typeof updateAmbScene==='function') updateAmbScene(); }catch(e){}
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -10784,7 +10871,8 @@ document.addEventListener('click',function(e){ if(e.target&&e.target.id==='zenEx
 $('#nowName').addEventListener('input',function(e){ DB.now.name=e.target.value; $('#ringName').textContent='✏️ '+sessionName(); });
 $('#nowName').addEventListener('change',function(){ save(); renderStatic(); toast('专注名称已记住 ✏️'); });
 $('#nowIntent').addEventListener('change',function(e){ DB.now.intent=e.target.value; save(); });
-$('#masterVol').addEventListener('input',function(e){ S.volume=+e.target.value/100; save(); if(master) master.gain.value=S.volume; updateMixInfo(); });
+$('#masterVol').addEventListener('input',function(e){ S.volume=+e.target.value/100; saveSoon(); if(master) master.gain.value=S.volume; _setText($('#volText'),Math.round(S.volume*100)+'%'); });
+$('#masterVol').addEventListener('change',flushSaveSoon);
 $('#soundTest').onclick=testSound;
 $('#soundImport').onclick=openSoundImport;
 $('#stopAll').onclick=function(){ soundAllOff(); S.mix=[]; save(); renderSndGrid(); updateMixInfo(); try{ updateAmbScene(); }catch(e){} toast('已全部关闭'); };
@@ -10845,13 +10933,18 @@ $('#dailyGift').onclick=function(){
 };
 $('#nickInput').addEventListener('change',function(e){ S.nick=e.target.value.trim(); S.profileAt=Date.now(); save(); applyAppearance(); });
 $('#bioInput').addEventListener('change',function(e){ S.bio=e.target.value.trim(); S.profileAt=Date.now(); save(); applyAppearance(); });
+let _rngT=null;
 RANGES.forEach(function(r){
-  $('#'+r[0]).addEventListener('input',function(e){
-    S[r[2]]=+e.target.value; save(); $('#'+r[1]).textContent=S[r[2]]+r[3];
-    if(st.mode===r[2]&&!st.running){ st.total=S[r[2]]*60; st.remaining=st.total; lastSec=''; renderStatic(); renderClock(true); }
-    if(r[2]==='goal') renderStatic();
-    renderModes();
+  const el=$('#'+r[0]); if(!el) return;
+  el.addEventListener('input',function(e){
+    S[r[2]]=+e.target.value; saveSoon(); _setText($('#'+r[1]),S[r[2]]+r[3]);
+    if(st.mode===r[2]&&!st.running){ st.total=S[r[2]]*60; st.remaining=st.total; lastSec=''; renderClock(true); }
+    clearTimeout(_rngT); _rngT=setTimeout(function(){
+      try{ renderStatic(); renderModes(); }catch(err){}
+      flushSaveSoon();
+    },120);
   });
+  el.addEventListener('change',function(){ clearTimeout(_rngT); try{ renderStatic(); renderModes(); }catch(e){} flushSaveSoon(); });
 });
 $$('#presets button').forEach(function(b){
   b.onclick=function(){
@@ -12747,15 +12840,15 @@ function homeLayout(){
   if(wide){
     if(tasks.parentElement!==side) side.appendChild(tasks);
     const sub=$('#v-focus .fold-head .ft small');
-    if(sub) sub.textContent=SOUNDS.length+' 种环境音效 · 点开混音台';
+    _setText(sub,SOUNDS.length+' 种环境音效 · 点开混音台');
     const fi=$('#v-focus .fold-head .fi');
-    if(fi) fi.textContent='🎧';
+    _setText(fi,'🎧');
   }else{
     if(tasks.parentElement!==body) body.appendChild(tasks);
     const sub=$('#v-focus .fold-head .ft small');
-    if(sub) sub.textContent='白噪音混音台 · 今日任务';
+    _setText(sub,'白噪音混音台 · 今日任务');
     const fi=$('#v-focus .fold-head .fi');
-    if(fi) fi.textContent='🧰';
+    _setText(fi,'🧰');
   }
 }
 
@@ -13930,22 +14023,24 @@ function removeMineSound(id){
 
 /* —— 系统小组件状态：每次界面刷新同步给 Android 桌面小组件 / macOS 菜单栏 —— */
 let __lastWidgetSig='';
-function pushWidgetState(){
+function pushWidgetState(force){
   const wcfg=Object.assign({theme:'auto',quote:true,pet:true,today:true,progress:true,trayCount:true},S.widget||{});
-  let quote=''; try{ const q=document.querySelector('#clText'); quote=q?String(q.textContent||'').trim().slice(0,46):''; }catch(e){}
   let petE='🍅'; try{ const pe=PETS.find(function(x){return x.id===S.pet;}); if(pe&&pe.e&&pe.e!=='·') petE=pe.e; }catch(e){}
   let today=0; try{ today=metrics().today||0; }catch(e){}
   const state={ running:!!st.running, remaining:Math.max(0,Math.round(st.remaining)), total:Math.round(st.total),
     mode:st.mode, label:info(st.mode).n, phase:info(st.mode).phase, focus:isFocus(), endAt:st.running?(Date.now()+st.remaining*1000):0,
     progress:st.total?Math.max(0,Math.min(1,1-st.remaining/st.total)):0, ts:Date.now(),
-    cfg:wcfg, quote:quote, pet:petE, todayToday:today };
-  const sig=state.running+'|'+state.mode+'|'+state.remaining+'|'+Math.round(state.total);
+    cfg:wcfg, quote:'', pet:petE, todayToday:today };
+  const cfgSig=wcfg.theme+'|'+(wcfg.quote?1:0)+(wcfg.pet?1:0)+(wcfg.today?1:0)+(wcfg.progress?1:0)+(wcfg.trayCount?1:0);
+  const sig=state.running+'|'+state.mode+'|'+state.remaining+'|'+state.total+'|'+today+'|'+petE+'|'+cfgSig+'|'+st.pauses;
+  if(!force&&sig===__lastWidgetSig) return;
+  __lastWidgetSig=sig;
+  try{ const q=document.querySelector('#clText'); state.quote=q?String(q.textContent||'').trim().slice(0,46):''; }catch(e){}
   try{
     if(window.AndroidWidget && window.AndroidWidget.update){ window.AndroidWidget.update(JSON.stringify(state)); }
     if(window.NativeShell && window.NativeShell.widgetState){ window.NativeShell.widgetState(state); }
     if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pomoWidget){ window.webkit.messageHandlers.pomoWidget.postMessage(state); }
   }catch(e){}
-  __lastWidgetSig=sig;
 }
 function initWidgetSettings(){
   const me=$('#v-me'); if(!me||$('#widgetCard')) return;
@@ -13978,9 +14073,9 @@ function initWidgetSettings(){
   try{ const _rm=renderMe; window.__widgetPaint=function(){ try{ paint(); }catch(e){} }; }catch(e){}
 }
 function __widgetLoop(){
-  /* 暂停状态也要定时推一次，防止桌面端程序刚启动时没收到 */
-  if(!st.running) pushWidgetState();
-  setTimeout(__widgetLoop, st.running?5000:2000);
+  /* 内容去重后低频兜底即可；正在走秒时 pushWidgetState 会按秒签名变化自动推送 */
+  pushWidgetState(false);
+  setTimeout(__widgetLoop, st.running?15000:30000);
 }
 
 
@@ -15063,7 +15158,15 @@ const STUDY_COVER_PAL={
  bamboo:['#dce8d2','#b4cca0','#8d6c49','#6b5238','#d6efe2','#8ec4ab','#294535','#e8d08a','#9b7a4f','#efc7a6','#22291e','#6fa87c','#d19a68','#5b9b64'],
  aurora:['#1d2c3e','#0e1826','#3a4654','#688099','#0b1f38','#175c54','#142938','#baf5d8','#4d6375','#e8c8b0','#181c28','#62d9b0','#a68cf0','#3f7c72']
 };
+const _studySvgCache={};
 function studyCoverMarkup(room){
+  const id=room&&room.id;
+  if(id&&_studySvgCache[id]) return _studySvgCache[id];
+  const html=_studyCoverMarkupRaw(room);
+  if(id) _studySvgCache[id]=html;
+  return html;
+}
+function _studyCoverMarkupRaw(room){
   const id=room.id, p=STUDY_COVER_PAL[id]||STUDY_COVER_PAL.dawn;
   const wall=p[0],wall2=p[1],floor=p[2],frame=p[3],sky=p[4],sky2=p[5],board=p[6],lamp=p[7],desk=p[8],skin=p[9],hair=p[10],p1=p[11],p2=p[12],plant=p[13];
   const night=/^(night|snow|roof|train|camp|space|music|lighthouse|observatory|airport|metro|onsen|aurora)$/.test(id);
@@ -15252,7 +15355,7 @@ function renderStudyRank(){
   const meRow=list.find(function(x){return x.me;});
   let show=list.slice(0,6);
   if(meRow&&!show.some(function(x){return x.me;})){ show=show.concat([{gap:1},meRow]); }
-  rankBox.innerHTML=show.map(function(x){
+  const rankHtml=show.map(function(x){
     if(x.gap) return '<div class="sr-gap">···</div>';
     const delta=x.delta?('<i class="sr-delta '+(x.delta>0?'up':'down')+'" title="较上次'+(x.delta>0?'上升':'下降')+' '+Math.abs(x.delta)+' 名">'+(x.delta>0?'▲':'▼')+Math.abs(x.delta)+'</i>'):'';
     const medal=x.me?'<span class="sr-medal me">我</span>':(x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':'<span class="sr-medal">'+x.rank+'</span>');
@@ -15262,12 +15365,16 @@ function renderStudyRank(){
       '<div class="sr-info"><b>'+esc(x.name)+(x.me?'（你）':'')+delta+'</b><small>'+esc(x.subj)+' · '+stTxt+'</small></div>'+
       '<span class="sr-num"><b>'+(x.count?x.count+' 🍅':'还没开始')+'</b><small>'+(x.mins?studyFmtMins(x.mins):'—')+'</small></span></div>';
   }).join('');
+  if(rankBox._rankHtml!==rankHtml){
+    rankBox._rankHtml=rankHtml;
+    rankBox.innerHTML=rankHtml;
+    const live=$('#studyRankLive');
+    if(live&&live.animate){ try{ live.animate([{opacity:.6,transform:'translateY(-1px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'}); }catch(e){} }
+  }
   if(rankSub){
     const d=new Date(now);
-    rankSub.textContent=room.name+' · '+pad(d.getHours())+':'+pad(d.getMinutes())+' 更新';
+    _setText(rankSub,room.name+' · '+pad(d.getHours())+':'+pad(d.getMinutes())+' 更新');
   }
-  const live=$('#studyRankLive');
-  if(live){ live.classList.remove('pulse'); void live.offsetWidth; live.classList.add('pulse'); }
 }
 function updateStudyLobbyLive(){
   if(studyState.open) return;
@@ -15276,27 +15383,57 @@ function updateStudyLobbyLive(){
   $$('#studyRooms .study-room-card').forEach(function(card){
     const r=studyRoomById(card.getAttribute('data-room'));
     const live=card.querySelector('.src-live');
-    if(live) live.innerHTML='<i></i>'+studyRoomOnline(r,studyState.roomId===r.id?studyState.userSeat:cfg.seat)+' 人在线';
+    if(live){ const v=String(studyRoomOnline(r,studyState.roomId===r.id?studyState.userSeat:cfg.seat)); if(live._v!==v){ live._v=v; live.innerHTML='<i></i>'+v+' 人在线'; } }
   });
   renderStudyRank();
+}
+function renderStudyLobbyTop(room,cfg){
+  const hero=$('#studyHero');
+  if(hero) hero.dataset.room=room.id;
+  const art=$('#studyHeroArt'); _setHtmlKey(art,'hero:'+room.id,studyHeroArt(room.id));
+  _setText($('#studyLobbySub'),room.desc);
+  _setText($('#studyRoomName'),room.icon+' '+room.name);
+  _setText($('#studyOnline'),String(studyRoomOnline(room,cfg.seat)));
+  const enter=$('#studyEnter');
+  if(enter){
+    const inFocus=st.running&&isFocus(), txt=(inFocus?'回到自习室 · 专注中':'推门进去')+'|'+room.id;
+    if(enter._lk!==txt){ enter._lk=txt; enter.innerHTML=(inFocus?'回到自习室 · 专注中':'推门进去')+' <span>→</span>'; }
+  }
+}
+function selectStudyLobbyRoom(id,audition){
+  const cfg=studyCfg(), changed=(cfg.room!==id);
+  if(changed){ cfg.room=id; save(); }
+  const roomsBox=$('#studyRooms');
+  if(roomsBox){
+    const cards=roomsBox.children;
+    for(let i=0;i<cards.length;i++){
+      const card=cards[i], on=card.getAttribute('data-room')===id;
+      if(card._onState===on) continue;
+      card._onState=on;
+      card.classList.toggle('on',on);
+      const mb=card._mainBtn||(card._mainBtn=card.querySelector('.src-main')); if(mb) mb.setAttribute('aria-pressed',on?'true':'false');
+      const badge=card._badge||(card._badge=card.querySelector('.src-cover em')); _setText(badge,on?'当前预览':'点选预览');
+    }
+    studyState._lobbySig=id+'|'+(cfg.seat||5)+'|'+(S.nick||'');
+  }
+  renderStudyLobbyTop(studyRoomById(id),cfg);
+  renderStudyRank();
+  updateStudyPreviewButton();
+  if(audition) studyAuditionRoom(id,4000);
 }
 function renderStudyLobby(){
   ensureStudyDom();
   const cfg=studyCfg(),room=studyRoomById(cfg.room),host=$('#v-study');
   if(!host) return;
-  const hero=$('#studyHero');
-  if(hero){ hero.dataset.room=room.id; }
-  const art=$('#studyHeroArt'); if(art) art.innerHTML=studyHeroArt(room.id);
-  const sub=$('#studyLobbySub'); if(sub) sub.textContent=room.desc;
-  const nm=$('#studyRoomName'); if(nm) nm.textContent=room.icon+' '+room.name;
-  const on=$('#studyOnline'); if(on) on.textContent=String(studyRoomOnline(room,cfg.seat));
-  const enter=$('#studyEnter');
-  if(enter){
-    const inFocus=st.running&&isFocus();
-    enter.innerHTML=(inFocus?'回到自习室 · 专注中':'推门进去')+' <span>→</span>';
-  }
+  renderStudyLobbyTop(room,cfg);
   const roomsBox=$('#studyRooms');
+  const lsig=cfg.room+'|'+(cfg.seat||5)+'|'+(S.nick||'');
   if(roomsBox){
+    if(studyState._lobbySig===lsig&&roomsBox.childElementCount===STUDY_ROOMS.length){
+      updateStudyLobbyLive();
+      return;
+    }
+    studyState._lobbySig=lsig;
     roomsBox.innerHTML=STUDY_ROOMS.map(function(r){
       const on=r.id===cfg.room;
       const online=studyRoomOnline(r,r.id===cfg.room?cfg.seat:(studyState.roomId===r.id?studyState.userSeat:cfg.seat));
@@ -15311,19 +15448,16 @@ function renderStudyLobby(){
         '<div class="src-foot"><button class="src-aud" type="button" data-aud="'+r.id+'">🎧 试听</button><button class="src-go" type="button" data-enter="'+r.id+'">进入 →</button></div>'+
       '</div>';
     }).join('');
-    const choose=function(id,audition){
-      if(id!==studyCfg().room){ studyCfg().room=id; save(); renderStudyLobby(); }
-      if(audition) studyAuditionRoom(id,4000);
-    };
-    $$('#studyRooms [data-pick]').forEach(function(b){
-      b.onclick=function(){ choose(b.getAttribute('data-pick'),true); };
-    });
-    $$('#studyRooms [data-aud]').forEach(function(b){
-      b.onclick=function(){ choose(b.getAttribute('data-aud'),true); };
-    });
-    $$('#studyRooms [data-enter]').forEach(function(b){
-      b.onclick=function(){ enterStudyRoom(b.getAttribute('data-enter')); };
-    });
+    if(!roomsBox._boundLobby){
+      roomsBox._boundLobby=true;
+      roomsBox.addEventListener('click',function(e){
+        const t=e.target;
+        if(!t||!t.closest) return;
+        const en=t.closest('[data-enter]'); if(en&&roomsBox.contains(en)){ studyAuditionStop(true); enterStudyRoom(en.getAttribute('data-enter')); return; }
+        const au=t.closest('[data-aud]'); if(au&&roomsBox.contains(au)){ selectStudyLobbyRoom(au.getAttribute('data-aud'),true); return; }
+        const pk=t.closest('[data-pick]'); if(pk&&roomsBox.contains(pk)){ selectStudyLobbyRoom(pk.getAttribute('data-pick'),true); }
+      });
+    }
   }
   const previewBtn=$('#studyPreviewAmb');
   if(previewBtn) previewBtn.onclick=function(){
@@ -15902,13 +16036,18 @@ function updateStudyPreviewButton(){
   const b=$('#studyPreviewAmb');
   const preview=!!studyState.auditionTimer, pid=preview?studyState.previewRoom:'';
   if(b){
-    const on=preview&&pid===studyCfg().room;
-    b.classList.toggle('on',on);
-    b.innerHTML=on?'⏹ 停止试听':'🎧 试听环境音';
+    const on=preview&&pid===studyCfg().room, bh=on?'⏹ 停止试听':'🎧 试听环境音';
+    if(b.classList.contains('on')!==on) b.classList.toggle('on',on);
+    if(b._pvH!==bh){ b._pvH=bh; b.innerHTML=bh; }
   }
-  $$('.study-room-card,.st-rpick-wrap').forEach(function(el){
-    el.classList.toggle('audition',preview&&!!pid&&el.getAttribute('data-room')===pid);
-  });
+  const pvKey=preview?(pid||'1'):'0';
+  if(studyState._pvCardKey!==pvKey){
+    studyState._pvCardKey=pvKey;
+    $$('.study-room-card,.st-rpick-wrap').forEach(function(el){
+      const want=preview&&!!pid&&el.getAttribute('data-room')===pid;
+      if(el.classList.contains('audition')!==want) el.classList.toggle('audition',want);
+    });
+  }
 }
 function studyAmbList(){
   const cfg=studyCfg(),room=studyRoomById(studyState.roomId||cfg.room),v=cfg.ambVol||0.8;
@@ -16029,8 +16168,8 @@ function renderStudySettings(){
   const vol=$('#stAmbVol'),volVal=$('#stAmbVolVal');
   if(vol) vol.oninput=function(){
     const v=clamp(+vol.value/100,0.15,1);
-    const cur=studyCfg(); cur.ambVol=v; save();
-    if(volVal) volVal.textContent=Math.round(v*100)+'%';
+    const cur=studyCfg(); cur.ambVol=v; saveSoon();
+    _setText(volVal,Math.round(v*100)+'%');
     if(studyState.ambActive){
       studyAmbList().forEach(function(q){ try{ setSoundVol(q[0],q[1]); S.mixVol[q[0]]=q[1]; }catch(e){} });
     }
@@ -16290,7 +16429,7 @@ function refreshStudyUI(){
   $('#fullBtn').innerHTML=FULL;
   /* 只做首屏：其余页面在 goView 时各自渲染（renderMe 也会回填设置与成就） */
   syncCoin(); renderNow(); applyAppearance(); renderModes(); renderSndGrid(); renderTasks();
-  try{ ensureStudyDom(); renderStudyLobby(); studyBindBack(); }catch(e){}
+  try{ ensureStudyDom(); studyBindBack(); }catch(e){}
   const _savedTimer=DB.timer;
   setMode('focus',true);
   /* 恢复上次没走完的那一段（setMode 会写一次 timer，这里先还原） */
@@ -16301,18 +16440,21 @@ function refreshStudyUI(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   bootQuiet=true; var _bootAch=checkAch(true); bootQuiet=false;
   if(_bootAch&&_bootAch.coins>0){ setTimeout(function(){ toast('🎁 补发成就/挑战奖励 +'+_bootAch.coins+' 🍅（已计入余额）'); },700); }
-  try{ initWidgetSettings(); setupHuePicker(); initAppIconSettings(); deskStatsLayout(); }catch(e){}
+  try{ setupHuePicker(); deskStatsLayout(); }catch(e){}
   polishInit();
   patchInit();
   calmInit();
   meInit();
   homeLayout();
-  window.addEventListener('resize',homeLayout);
+  window.addEventListener('resize',function(){
+    if(window.__homeRzRaf) cancelAnimationFrame(window.__homeRzRaf);
+    window.__homeRzRaf=requestAnimationFrame(function(){ window.__homeRzRaf=0; homeLayout(); });
+  },{passive:true});
 
   /* 计时主循环：只负责画，剩余时间永远由 endAt 反推 */
   setInterval(tick,TICK_MS);
-  /* 每 5 秒把进度落盘，崩溃/被杀也能接着走 */
-  setInterval(function(){ if(st.running) saveTimer(); },5000);
+  /* 每 15 秒兜底落盘（endAt 按墙钟反推，剩余时间不因少写而漂移；暂停/切后台/退出仍即时写） */
+  setInterval(function(){ if(st.running) saveTimer(); },15000);
   /* 自习室大厅：榜单与在线人数低频实时刷新（只在大厅可见时） */
   setInterval(function(){
     try{
@@ -16328,7 +16470,7 @@ function refreshStudyUI(){
   });
   window.addEventListener('pageshow',function(){ syncNow(); try{ syncOnEnter(); }catch(e){} });
   window.addEventListener('focus',function(){ syncNow(); });
-  window.addEventListener('beforeunload',function(){ if(st.running) saveTimer(); });
+  window.addEventListener('beforeunload',function(){ flushSaveSoon(); if(st.running) saveTimer(); });
 
   /* 预热常用录音；开启自动同步/自动更新 */
   try{ prefetchAudio(['white','pink','rain']); }catch(e){}
@@ -16341,9 +16483,31 @@ function refreshStudyUI(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
-  try{ replaceSoundImport(); renderIntrStats(); if(!document.querySelector('#widgetCard')) initWidgetSettings(); pushWidgetState(); __widgetLoop(); }catch(e){}
+  try{ pushWidgetState(true); }catch(e){}
   try{ if(window.NativeShell && window.NativeShell.onTrayAction){ window.NativeShell.onTrayAction(function(a){ if(a==='toggle') toggle(); else if(a==='reset') reset(); }); } }catch(e){}
   window.__APP_BOOTED__=true;
+  /* 首屏就绪后再预热隐藏页面的重组件：不阻塞首屏交互，切过去时又是现成的 */
+  setTimeout(function(){
+    try{
+      initWidgetSettings(); initAppIconSettings();
+      replaceSoundImport(); renderIntrStats();
+      const sv=document.getElementById('v-study');
+      if(sv&&!sv.classList.contains('active')&&!studyState.open) renderStudyLobby();
+    }catch(e){}
+  },120);
+  try{ __widgetLoop(); }catch(e){}
+  /* 视口外与后台动画自动暂停；系统切后台时暂停所有 CSS 动画（音频与计时不受影响） */
+  try{
+    document.documentElement.setAttribute('data-page-hidden',document.hidden?'1':'0');
+    document.addEventListener('visibilitychange',function(){ document.documentElement.setAttribute('data-page-hidden',document.hidden?'1':'0'); });
+    if('IntersectionObserver' in window){
+      const _io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ en.target.classList.toggle('anim-paused',!en.isIntersecting); });
+      },{rootMargin:'80px 0px',threshold:0.01});
+      ['treeSvg','ambStage','petHomeStage'].forEach(function(id){ const el=document.getElementById(id); if(el) _io.observe(el); });
+      window.__perfObserve=function(el){ if(el) try{_io.observe(el);}catch(e){} };
+    }
+  }catch(e){}
 })();
 /* ================= 手表同步桥（Redmi Watch 5 · Vela 快应用，见 watch-app/docs/手机端对接.md） ================= */
 try{
