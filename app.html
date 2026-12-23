@@ -341,10 +341,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .cl-dl{flex:0 0 28px;font-size:10px;font-weight:800;color:var(--cinnabar);padding-top:8px}
 .cl-drawer-row .cl-seg{flex:1;margin:0}
 .cl-drawer-row .cl-cats{flex:1;min-width:0}
-.cl-drawer-acts{display:flex;gap:6px;margin-top:2px}
+.cl-drawer-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;scroll-margin-bottom:108px}
 .cl-drawer-btn{
-  flex:1;padding:8px 6px;border-radius:var(--r-xs);background:var(--cl-btn);
+  flex:1 1 auto;min-width:96px;min-height:38px;padding:9px 8px;border-radius:var(--r-xs);background:var(--cl-btn);
   border:1px solid rgba(var(--cl-edge),.2);font-size:10.5px;font-weight:700;color:var(--ink);transition:all .22s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1;
 }
 .cl-drawer-btn:hover{color:var(--cinnabar);border-color:rgba(var(--seal),.35)}
 .cl-drawer-note{font-size:9.5px;color:var(--ink2);opacity:.8;margin-top:8px;line-height:1.6}
@@ -4727,7 +4728,7 @@ html.study-lock,html.study-lock body{overflow:hidden;height:100%}
 
 </style>
 <script>
-window.APP_VERSION='2.5.0';
+window.APP_VERSION='2.5.1';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -9717,11 +9718,53 @@ function exportCsv(){
 }
 function exportJson(){ download('专注一下备份.json',JSON.stringify(DB,null,2),'application/json'); toast('备份已保存 💾'); }
 function copyText(t){
-  const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;top:-999px;opacity:0';
-  document.body.appendChild(ta); ta.select(); let ok=false;
-  try{ ok=document.execCommand('copy'); }catch(e){}
-  ta.remove(); if(!ok&&navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
-  toast(ok?'已复制 📋':'内容已生成');
+  t=String(t==null?'':t);
+  const done=function(){ toast('已复制 📋'); };
+  const legacy=function(){
+    let ok=false;
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=t; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0,t.length);
+      ok=document.execCommand('copy');
+      ta.remove();
+    }catch(e){ ok=false; }
+    return ok;
+  };
+  /* 安全上下文优先 Clipboard API；失败再走 execCommand；都不行给手动复制弹层，绝不静默 */
+  if(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(function(){
+      if(legacy()) done(); else copyTextManual(t);
+    });
+    return;
+  }
+  if(legacy()){ done(); return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(function(){ copyTextManual(t); });
+    return;
+  }
+  copyTextManual(t);
+}
+function copyTextManual(t){
+  try{
+    openSheet('📋 手动复制',
+      '<div class="tiny muted" style="line-height:1.8;margin-bottom:10px">自动复制没有成功，点下面文本框全选后，长按选择「复制」：</div>'+
+      '<textarea id="copyManualArea" readonly style="width:100%;height:150px;padding:12px;border-radius:12px;background:var(--track);border:1px solid var(--line);font-size:13px;line-height:1.7;resize:none">'+esc(t)+'</textarea>'+
+      '<button class="btn-main" id="copyManualRetry" style="margin-top:12px">再试一次复制</button>');
+    setTimeout(function(){ const a=$('#copyManualArea'); if(a){ try{a.focus();a.select();}catch(e){} } },340);
+    const rb=$('#copyManualRetry');
+    if(rb) rb.onclick=function(){
+      let ok=false;
+      try{ const a=$('#copyManualArea'); if(a){ a.focus(); a.select(); ok=document.execCommand('copy'); } }catch(e){}
+      if(ok){ closeSheet(); toast('已复制 📋'); }
+      else if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ closeSheet(); toast('已复制 📋'); })
+          .catch(function(){ toast('仍未成功，请长按文本手动复制'); });
+      } else toast('请长按文本框手动复制');
+    };
+  }catch(e){ toast('复制失败，请长按句子手动选择复制'); }
 }
 function copyWeek(){
   const m=metrics(),d=new Date(); d.setHours(0,0,0,0);
@@ -12269,10 +12312,21 @@ function toggleFav(){
   save(); renderClassic();
 }
 function copyClassic(){
-  const cur=clsCurrent();
-  const txt=cur.pair
-    ? ('「'+cur.a.t+'」\n「'+cur.b.t+'」\n— 集句：'+cur.a.f+' × '+cur.b.f+'\n'+cur.a.n+cur.b.n)
-    : ('「'+cur.a.t+'」\n— '+cur.a.f+'\n'+cur.a.n);
+  let txt='';
+  try{
+    const cur=clsCurrent();
+    if(cur&&cur.a&&cur.a.t){
+      txt=cur.pair
+        ? ('「'+cur.a.t+'」\n「'+cur.b.t+'」\n— 集句：'+cur.a.f+' × '+cur.b.f+'\n'+(cur.a.n||'')+(cur.b.n||''))
+        : ('「'+cur.a.t+'」\n— '+cur.a.f+'\n'+(cur.a.n||''));
+    }
+  }catch(e){ txt=''; }
+  /* 句库数据异常时，直接回退复制卡片上正在显示的文字，保证按钮永远有响应 */
+  if(!txt){
+    const t=$('#clText');
+    txt=t?String(t.innerText||t.textContent||'').trim():'';
+  }
+  if(!txt) txt='每日一句';
   copyText(txt+'\n—— 专注一下 Ultra');
 }
 function setClsMode(m){
@@ -12657,6 +12711,17 @@ function calmInit(){
       more.classList.toggle('on',open);
       more.textContent=open?'✕':'⋯';
       card.classList.toggle('drawer-open',open);
+      /* 展开后把操作按钮滚到浮动底栏上方，避免按钮被 tabbar 盖住点不到 */
+      if(open){
+        requestAnimationFrame(function(){
+          setTimeout(function(){
+            try{
+              const acts=drawer.querySelector('.cl-drawer-acts');
+              (acts||drawer).scrollIntoView({behavior:'smooth',block:'nearest'});
+            }catch(e){}
+          },60);
+        });
+      }
     };
   }
 
