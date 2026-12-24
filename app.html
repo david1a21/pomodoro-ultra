@@ -58,12 +58,19 @@ html{background:var(--bg)}
 :root[data-theme="sand"]{--bg:#faf5ea;--bgA:#f0e2c2;--bgB:#f5e8d0;--bgC:#efe0c0;--card:rgba(255,255,255,.88);--card2:#fff;--text:#4b3d29;--muted:#a8967a;--line:rgba(100,80,40,.08);--track:rgba(100,80,40,.05);--accent:#c79a52;--accent2:#e6c98f;--glow:rgba(199,154,82,.28)}
 :root[data-theme="neonmint"]{--bg:#0b1a1c;--bgA:#104a45;--bgB:#123a4c;--bgC:#18463c;--card:rgba(20,44,46,.88);--card2:#173639;--text:#e2fff7;--muted:#8fbdb3;--line:rgba(90,240,210,.11);--track:rgba(90,240,210,.07);--accent:#38d9b0;--accent2:#7fe8ff;--glow:rgba(56,217,176,.32)}
 :root[data-theme="paper"]{--bg:#f7f1e4;--bgA:#ecdcc0;--bgB:#eadfc8;--bgC:#f0e6d0;--card:rgba(255,252,244,.9);--card2:#fffdf6;--text:#463a2a;--muted:#9c8a70;--line:rgba(110,85,50,.08);--track:rgba(110,85,50,.05);--accent:#a9763f;--accent2:#d8ae74;--glow:rgba(169,118,63,.26)}
+:root[data-theme="melon"]{--bg:#f4fcf0;--bgA:#d3f3c8;--bgB:#e4f8dc;--bgC:#ecfbe7;--card:rgba(255,255,255,.88);--card2:#fff;--text:#273a20;--muted:#7e9673;--line:rgba(50,90,40,.08);--track:rgba(50,90,40,.055);--accent:#5fae5a;--accent2:#a8dd8a;--glow:rgba(95,174,90,.28)}
+:root[data-theme="citrus"]{--bg:#fffbea;--bgA:#ffe3ad;--bgB:#fff0c9;--bgC:#fff6d8;--card:rgba(255,255,255,.88);--card2:#fff;--text:#4a3d1c;--muted:#a89868;--line:rgba(110,85,20,.08);--track:rgba(110,85,20,.05);--accent:#e0a52f;--accent2:#ffd071;--glow:rgba(224,165,47,.28)}
+:root[data-theme="wisteria"]{--bg:#f6f1ff;--bgA:#d9c8ff;--bgB:#e7dcff;--bgC:#f0e8ff;--card:rgba(255,255,255,.88);--card2:#fff;--text:#382f52;--muted:#9a8fb8;--line:rgba(70,45,120,.08);--track:rgba(70,45,120,.05);--accent:#7c5ce0;--accent2:#c3a5ff;--glow:rgba(124,92,224,.28)}
+:root[data-theme="cocoa"]{--bg:#f7efe6;--bgA:#e3cbb4;--bgB:#efe0d0;--bgC:#f2e2d2;--card:rgba(255,255,255,.88);--card2:#fff;--text:#43301f;--muted:#a08872;--line:rgba(90,60,30,.08);--track:rgba(90,60,30,.05);--accent:#9a6b43;--accent2:#d2a878;--glow:rgba(154,107,67,.26)}
+:root[data-theme="bluehour"]{--bg:#0d1526;--bgA:#243a5e;--bgB:#1a2c4a;--bgC:#2c2f55;--card:rgba(24,36,60,.88);--card2:#1a2842;--text:#eaf1ff;--muted:#93a4c4;--line:rgba(150,180,230,.1);--track:rgba(150,180,230,.07);--accent:#7aa2ff;--accent2:#c79bff;--glow:rgba(122,162,255,.32)}
+:root[data-theme="noir"]{--bg:#0d0f12;--bgA:#262b33;--bgB:#1a1e24;--bgC:#2e2820;--card:rgba(26,28,33,.9);--card2:#1a1d22;--text:#f2f0ec;--muted:#9a978f;--line:rgba(255,255,255,.08);--track:rgba(255,255,255,.06);--accent:#e8a05a;--accent2:#f2c188;--glow:rgba(232,160,90,.3)}
 :root[data-theme="custom"]{--bg:var(--cbg,#f7f4ef);--bgA:var(--cba,#ffe3d2);--bgB:var(--cbb,#dfe8ff);--bgC:var(--cbc,#f0e2ff);--card:var(--ccard,rgba(255,255,255,.86));--card2:var(--ccard2,#fff);--text:var(--ctext,#2b2723);--muted:var(--cmuted,#8d857b);--accent:var(--ca,#ff7a59);--accent2:var(--ca2,#ffab6d);--glow:var(--cglow,rgba(255,122,89,.32));--on:#fff}
 
 /* 深色主题：阴影更沉，不要发光 */
 :root[data-theme="night"],:root[data-theme="cyber"],:root[data-theme="starry"],
 :root[data-theme="aurora"],:root[data-theme="moss"],:root[data-theme="ember"],
-:root[data-theme="plum"],:root[data-theme="neonmint"]{
+:root[data-theme="plum"],:root[data-theme="neonmint"],
+:root[data-theme="bluehour"],:root[data-theme="noir"]{
   --sh:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.34);
   --sh-lg:0 24px 60px rgba(0,0,0,.5);
 }
@@ -5470,7 +5477,7 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
 
 </style>
 <script>
-window.APP_VERSION='2.7.0';
+window.APP_VERSION='2.7.1';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5868,7 +5875,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.7.0</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.7.1</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -12120,15 +12127,31 @@ function polishFold(viewId, groups){
 }
 
 /* ========== 市场筛选 ========== */
-let onlyLocked=false;
+let shopFilter='all'; /* all | locked | owned */
 function applyShopFilter(){
   const bar=$('#shopbar'); if(!bar) return;
-  const all=$$('#goods .good'),shown=all.filter(function(c){ return !onlyLocked||!own(c.dataset.key); });
-  all.forEach(function(c){ c.style.display=(onlyLocked&&own(c.dataset.key))?'none':''; });
+  const all=$$('#goods .good');
+  const isOwned=function(c){ return own(c.dataset.key); };
+  const shown=all.filter(function(c){
+    if(shopFilter==='locked') return !isOwned(c);
+    if(shopFilter==='owned') return isOwned(c);
+    return true;
+  });
+  all.forEach(function(c){
+    const hide=(shopFilter==='locked'&&isOwned(c))||(shopFilter==='owned'&&!isOwned(c));
+    c.style.display=hide?'none':'';
+  });
+  const feat=$('#shopFeat');
+  if(feat) feat.style.display=(shopFilter==='all')?'':'none';
+  $$('#shopbar .seg2 button').forEach(function(b){ b.classList.toggle('on',b.dataset.f===shopFilter); });
   const total=CATS.reduce(function(a,c){ return a+c.list.length; },0);
-  const ownedHere=all.filter(function(c){return own(c.dataset.key);}).length;
+  const ownedHere=all.filter(isOwned).length;
   const cnt=bar.querySelector('.cnt');
-  if(cnt) cnt.textContent=onlyLocked?('待解锁 '+shown.length+' 件'):('共 '+all.length+' 件 · 已解锁 '+ownedHere);
+  if(cnt){
+    if(shopFilter==='locked') cnt.textContent='待解锁 '+shown.length+' 件';
+    else if(shopFilter==='owned') cnt.textContent='已购 '+shown.length+' 件';
+    else cnt.textContent='共 '+all.length+' 件 · 已解锁 '+ownedHere;
+  }
   let ownedTotal=0;
   CATS.forEach(function(cfg){ cfg.list.forEach(function(g){ if(own(cfg.pre+':'+g.id)) ownedTotal++; }); });
   const wo=$('#walletOwn'),wb=$('#walletBar');
@@ -12177,7 +12200,7 @@ function relockAll(){
   DB.owned=DEV_FREE.slice(); DB.devUnlocked=false;
   DB.coins=12; DB.earned=12; DB.spent=0;
   S.theme='cream'; S.ring='classic'; S.pet='none'; S.chime='soft'; S.review=false;
-  onlyLocked=false;
+  shopFilter='all';
   const b=$('#shopbar [data-f="all"]'); if(b){ $$('#shopbar .seg2 button').forEach(function(x){x.classList.toggle('on',x===b);}); }
   save(); refreshAllViews(); toast('已恢复锁定状态 🔒');
 }
@@ -13740,13 +13763,12 @@ function polishInit(){
   const cats=$('#cats');
   if(cats&&!$('#shopbar')){
     const bar=document.createElement('div'); bar.className='shopbar'; bar.id='shopbar';
-    bar.innerHTML='<span class="cnt"></span><div class="seg2"><button data-f="all" class="on">全部</button><button data-f="locked">未解锁</button></div>';
+    bar.innerHTML='<span class="cnt"></span><div class="seg2"><button data-f="all" class="on">全部</button><button data-f="locked">未解锁</button><button data-f="owned">已购</button></div>';
     cats.parentNode.insertBefore(bar,cats.nextSibling);
     $$('#shopbar .seg2 button').forEach(function(b){
       b.onclick=function(){
-        onlyLocked=(b.dataset.f==='locked');
-        $$('#shopbar .seg2 button').forEach(function(x){ x.classList.toggle('on',x===b); });
-        renderShop();
+        shopFilter=(b.dataset.f==='locked'||b.dataset.f==='owned')?b.dataset.f:'all';
+        applyShopFilter();
       };
     });
   }
