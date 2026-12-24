@@ -10550,8 +10550,8 @@ function shopState(cfg,g){
               (cfg.pre==='pet'&&S.pet===g.id)||(cfg.pre==='chime'&&S.chime===g.id);
   let act,bc='act',price;
   if(!has){ act=g.p?'兑换':'领取'; bc+=' buy'; price=g.p?g.p+' 🍅':'免费'; }
-  else if(equip){ act='使用中'; bc+=' eq'; price=freeDefault?'默认解锁':'已拥有'; }
-  else if(['theme','ring','pet','chime'].indexOf(cfg.pre)>=0){ act='装备'; bc+=' own'; price=freeDefault?'默认解锁':'已拥有'; }
+  else if(equip){ act='使用中'; bc+=' eq'; price=freeDefault?'':'已拥有'; }
+  else if(['theme','ring','pet','chime'].indexOf(cfg.pre)>=0){ act='装备'; bc+=' own'; price=freeDefault?'':'已拥有'; }
   else if(cfg.pre==='preset'){ act='一键套用'; bc+=' own'; price='已拥有'; }
   else { act='已拥有'; bc+=' own'; price=''; }
   return {key:key,has:has,act:act,bc:bc,price:price};
