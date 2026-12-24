@@ -4976,9 +4976,265 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   #v-stats .stats-hero .sh-ring-in b{font-size:28px}
 }
 
+
+/* ============================================================
+   v2.5.8 · 首页（专注页）视觉重设计
+   仅作用于「原版 · 轻盈」皮肤（hybrid / skeuo 保留各自拟物外观）
+   计时卡 → 柔光主视觉；模式条 / 输入卡 / 数据条 / 工具入口统一为
+   「软卡 + 胶囊 + 渐变强调」的语言，与分析页 v2.5.7 一致。
+   ============================================================ */
+
+/* —— 1) 模式条：分段胶囊 —— */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.modes{
+  gap:2px;padding:3px 24px 3px 3px;border-radius:20px;align-items:center;
+  background:color-mix(in srgb,var(--track) 85%,transparent);
+  border:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .mode{
+  padding:7px 9px;border-radius:15px;font-size:11.5px;font-weight:650;
+  color:var(--muted);background:transparent;box-shadow:none;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .mode:hover{color:var(--text);background:color-mix(in srgb,var(--card2) 60%,transparent);transform:none}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .mode.active{
+  color:var(--on);font-weight:750;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 6px 16px -6px var(--glow);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .mode-add{border-radius:15px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .mode-add:hover{background:color-mix(in srgb,var(--card2) 60%,transparent)}
+
+/* —— 2) 本次专注：软胶囊输入卡 —— */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card.now:not(#timerCard){
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px 6px 15px;border-radius:22px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--card2) 66%,transparent),color-mix(in srgb,var(--card2) 42%,transparent));
+  border:1px solid var(--line);box-shadow:var(--sh);
+  transition:border-color .25s,box-shadow .25s;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card.now:not(#timerCard):focus-within{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent),var(--sh);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now #nowName{padding:9px 0;background:transparent;border:0;border-radius:0;font-size:13px;font-weight:650}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now #nowName:focus{background:transparent;border:0;box-shadow:none;outline:none}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now .sub-toggle{
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--track) 70%,transparent);color:var(--muted);
+  font-size:10.5px;font-weight:650;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now .sub-toggle:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now #tagRow,
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now #nowIntent{margin-top:2px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now #nowIntent{background:var(--track);border:1px solid transparent}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .now #nowIntent:focus{background:var(--card2);border-color:var(--accent)}
+
+/* —— 3) 计时主卡：柔光英雄卡 —— */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard{
+  padding:26px 18px 22px;border-radius:30px;
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));
+  background:
+    radial-gradient(130% 70% at 50% -10%, color-mix(in srgb,var(--accent) 22%,transparent) 0%, transparent 62%),
+    radial-gradient(90% 55% at 50% 114%, color-mix(in srgb,var(--accent2) 12%,transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb,var(--card) 88%,var(--accent) 12%), var(--card) 48%);
+  box-shadow:var(--sh-lg), inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard::before{
+  content:"";position:absolute;left:16%;right:16%;top:0;height:2px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
+  opacity:.9;pointer-events:none;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .ring-wrap{width:min(270px,72vw);margin-bottom:12px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .halo{
+  width:64%;opacity:.34;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 62%,transparent) 0%,transparent 68%);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .ring .trk{stroke:color-mix(in srgb,var(--accent) 13%,var(--track))}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .ring .bar{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 42%,transparent))}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .ring .ticks{opacity:.28}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .phase{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 13px;border-radius:999px;margin-bottom:7px;
+  font-size:9.5px;font-weight:800;letter-spacing:2px;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .time{
+  font-size:clamp(52px,16.4vw,68px);font-weight:800;letter-spacing:-3px;line-height:1.04;
+  text-shadow:0 8px 28px color-mix(in srgb,var(--accent) 26%,transparent);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .sub{font-size:11px;margin-top:5px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .now-name{
+  margin-top:8px;padding:3px 11px;border-radius:999px;max-width:220px;font-size:11px;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .now-name:empty{display:none}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .goalbar{
+  width:172px;height:6px;margin-top:12px;border-radius:99px;opacity:1;
+  background:color-mix(in srgb,var(--accent) 15%,var(--track));
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.1);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .goalbar i{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 10px var(--glow);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .controls{gap:18px;margin-top:2px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .side{
+  width:52px;height:52px;border-radius:18px;
+  background:color-mix(in srgb,var(--card2) 74%,transparent);
+  border:1px solid var(--line);color:var(--text);
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.3);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .side:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .side svg{width:19px;height:19px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .play{
+  min-width:158px;padding:15px 26px;border-radius:999px;font-size:15.5px;font-weight:800;
+  box-shadow:0 16px 32px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.32);
+}
+/* 数据条：四格软面板 + 分隔线 */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats{
+  display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:stretch;gap:0;width:100%;
+  margin-top:16px;padding:12px 6px;border-top:0;
+  border:1px solid var(--line);border-radius:20px;
+  background:color-mix(in srgb,var(--card2) 52%,transparent);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats .mini.calm-hide{display:none}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats .mini{
+  display:flex;flex:initial;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:0 4px;position:relative;min-width:0;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats .mini+.mini::before,
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-snd::before{
+  content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:var(--line);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats .mini .n{
+  font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.2;color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats .mini .l{font-size:10px;color:var(--muted);margin:0;line-height:1.3}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-snd{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;margin:0;padding:0 6px 0 14px;border-radius:0;background:none;
+  font-size:14px;line-height:1.2;color:var(--muted);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-snd b{font-size:17px;font-weight:800;color:var(--text);line-height:1.1}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-snd:hover b{color:var(--accent)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .dur-chip{
+  margin-top:12px;padding:7px 14px;border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  color:var(--text);font-size:11px;font-weight:600;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .dur-chip:hover{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .dur-chip .arw{opacity:.55;font-size:10px}
+
+/* —— 4) 每日一言：纸感保留，字号与圆角提一档 —— */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard{border-radius:26px;padding:17px 18px 15px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard .cl-text{font-size:18px;line-height:1.85;letter-spacing:.8px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard .cl-text.is-pair{font-size:16px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard .cl-lab{font-size:11px;letter-spacing:1px;font-weight:700}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard .cl-acts button{border-radius:999px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard .cl-acts button.hot{padding:5px 12px;box-shadow:0 6px 14px -6px rgba(var(--seal),.55)}
+
+/* —— 5) 更多工具：恢复成一张软卡入口 —— */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold{gap:12px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:22px;
+  background:color-mix(in srgb,var(--card2) 56%,transparent);
+  border:1px solid var(--line);box-shadow:var(--sh);
+  transition:background .25s,border-color .25s;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head:hover{background:color-mix(in srgb,var(--card2) 76%,transparent);border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head .fi{
+  display:flex;align-items:center;justify-content:center;flex:none;
+  width:38px;height:38px;border-radius:13px;font-size:17px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,var(--card2)),color-mix(in srgb,var(--accent2) 20%,var(--card2)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head .ft b{font-size:14px;font-weight:750;color:var(--text)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head .ft small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head .fb{display:none}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.fold .fold-head .fc{
+  display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--track);color:var(--muted);font-size:12px;
+}
+
+/* —— 6) 工具区：混音台 & 任务卡 —— */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .fold-body>.card:not(#timerCard){
+  padding:18px 16px 16px;border-radius:26px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--sh);
+}
+/* 混音台 */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .mix-head h2{font-size:14px;font-weight:750}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .mix-sub{font-size:11px;color:var(--muted)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd-cats{gap:6px;margin-bottom:10px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd-cats button{padding:6px 12px;font-size:10.5px;font-weight:700;border:1px solid transparent}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd-cats button.on{
+  color:var(--on);background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 4px 12px -4px var(--glow);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd{
+  border-radius:16px;background:color-mix(in srgb,var(--track) 80%,transparent);box-shadow:inset 0 0 0 1px var(--line);
+  transition:background .22s,box-shadow .22s,transform .22s,color .22s;
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd:hover{background:color-mix(in srgb,var(--accent) 10%,var(--track));transform:translateY(-1px)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd.on{
+  color:var(--accent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 24%,var(--card2)),color-mix(in srgb,var(--accent2) 10%,var(--card2)));
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 85%,transparent),0 8px 18px -10px var(--glow);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .snd.on::after{background:var(--accent);box-shadow:0 0 8px var(--glow)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .mix-live{border-radius:16px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .mixer .mix-btns .pill{padding:6px 11px;font-size:10.5px}
+/* 任务卡 */
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .sec-head h2{font-size:14px;font-weight:750;color:var(--text)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .add-row{margin-bottom:11px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .add-row input{border-radius:16px;padding:12px 14px;font-size:12.5px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .add-btn{width:44px;height:44px;border-radius:16px;box-shadow:0 8px 18px -8px var(--glow)}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .tlist{gap:7px}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .titem{
+  padding:11px 12px;border-radius:16px;font-size:13px;
+  background:color-mix(in srgb,var(--track) 70%,transparent);
+  box-shadow:inset 0 0 0 1px var(--line);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .titem.current{
+  background:color-mix(in srgb,var(--accent) 10%,var(--card2));
+  box-shadow:inset 0 0 0 1.5px var(--accent),0 6px 16px -10px var(--glow);
+}
+:root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks .titem .tmeta{
+  padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--card2) 70%,transparent);
+  font-size:10.5px;font-weight:700;color:var(--muted);
+}
+
+/* —— 7) 桌面端：模式条贴合内容，计时主卡放大 —— */
+@media (min-width:700px){
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus>.modes{justify-self:start;max-width:100%;padding-right:3px;-webkit-mask-image:none;mask-image:none}
+}
+@media (min-width:900px){
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard{padding:30px 24px 26px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .ring-wrap{width:304px;margin-bottom:14px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .time{font-size:78px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats{padding:14px 10px}
+}
+
+/* —— 8) 手机端收紧 —— */
+@media (max-width:699px){
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard{padding:22px 16px 18px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .ring-wrap{width:min(258px,70vw);margin-bottom:10px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .calm-stats{margin-top:14px;padding:10px 4px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus #timerCard .dur-chip{margin-top:10px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard{padding:15px 16px 13px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .card#classicCard .cl-text{font-size:17px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .fold-body>.card:not(#timerCard){padding:16px 14px 14px}
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks>.divider,
+  :root:not([data-skin="hybrid"],[data-skin="skeuo"]) #v-focus .fold .tasks>.row.tiny{display:none}
+}
 </style>
 <script>
-window.APP_VERSION='2.5.7';
+window.APP_VERSION='2.5.8';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5366,7 +5622,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.7</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.8</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
