@@ -4811,7 +4811,7 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
 
 </style>
 <script>
-window.APP_VERSION='2.5.5';
+window.APP_VERSION='2.5.6';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5187,7 +5187,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.5</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.6</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -13465,13 +13465,28 @@ const HotUpdate=(function(){
         else { await idbDel(KEY_BUNDLE); await idbDel('bundle_trial'); setTimeout(function(){ location.reload(); },800); }
       }catch(e){}
     })();
+    let _lastAuto=0;
+    function autoCheck(delay){
+      if(!(S.updAuto&&base()&&navigator.onLine&&Net.hasNative())) return;
+      const t=Date.now();
+      if(t-_lastAuto<60000) return;   /* 60 秒内不重复检查 */
+      _lastAuto=t;
+      setTimeout(async function(){
+        try{ await check(true); }catch(e){}
+      },delay||0);
+    }
     if(S.updAuto&&base()&&navigator.onLine&&Net.hasNative()){
       /* v2.3.21：有新版只弹顶部小横栏询问是否更新，用户点「立即更新」才安装，点「✕」则忽略该版本 */
+      /* v2.5.6：App 常驻后台时，回到前台/重新聚焦也检查一次（60 秒内不重复），
+         不用杀进程重开才能发现新版本 */
+      _lastAuto=Date.now();
       setTimeout(async function(){
         try{
           await check(true);
         }catch(e){}
       },3500);
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden) autoCheck(1200); });
+      window.addEventListener('focus',function(){ autoCheck(1200); });
     }
   }
   return {boot:boot,check:check,apply:apply,rollback:rollback,current:current,version:current()};
