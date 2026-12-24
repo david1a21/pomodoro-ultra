@@ -5208,121 +5208,188 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   #v-focus .fold .tasks>.row.tiny{display:none}
 }
 /* ============================================================
-   v2.6.0 · 市场（商店）页视觉重做 · 全皮肤同步
-   1) 钱包主卡：余额大数字 + 每日奖励白色胶囊键 + 图鉴进度条
-   2) 分类条：轻量胶囊分段，选中走主题渐变
-   3) 商品卡：大预览块 + 玻璃质感稀有度角标 + 渐变/柔色操作键
-   4) 「怎么赚番茄」：图标行式清单 + 右侧奖励胶囊
-   只作用于 #v-shop，不改逻辑；颜色全部走主题变量，classic / hybrid / skeuo 通用。
+   v2.7.0 · 市场（商店）页 2.0 —— 彻底换一套「商店」骨架
+   1) 番茄币主卡：深色渐变 + 玻璃番茄币徽章 + 玻璃图鉴进度面板
+   2) 分类：图标磁贴选择器（圆角方块图标 + 名称）
+   3) 今日精选：每个分类每日轮换一件的大横幅推荐卡
+   4) 商品：从 2 列贴纸格改为纵向列表行（预览图 + 名称/稀有度/描述/价格 + 操作键）
+   5) 「怎么赚番茄」：图标行式清单 + 奖励胶囊
+   本段不限定皮肤，classic / hybrid / skeuo 一并生效（颜色全走主题变量）。
    ============================================================ */
 
-/* —— 1) 钱包主卡 —— */
+/* —— 1) 番茄币主卡 —— */
 #v-shop .wallet{
-  position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0;
-  padding:18px 18px 16px;border-radius:28px;color:var(--on);
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  padding:16px 16px 14px;border-radius:30px;color:var(--on);
   background:
-    radial-gradient(120% 95% at 100% 0%, rgba(255,255,255,.26) 0%, transparent 56%),
-    linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
-  box-shadow:0 20px 40px -22px var(--glow), inset 0 1px 0 rgba(255,255,255,.3);
+    radial-gradient(95% 120% at 92% -12%, rgba(255,255,255,.34) 0%, transparent 56%),
+    radial-gradient(70% 90% at -8% 112%, rgba(255,255,255,.16) 0%, transparent 58%),
+    linear-gradient(140deg, color-mix(in srgb,var(--accent) 90%, #000 10%) 0%, var(--accent) 46%, var(--accent2) 100%);
+  box-shadow:0 26px 48px -24px var(--glow), inset 0 1px 0 rgba(255,255,255,.36);
 }
 :root[data-skin="skeuo"] #v-shop .wallet{border-radius:26px}
 #v-shop .wallet::before{
-  content:"";position:absolute;right:-36px;top:-52px;width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,255,255,.2) 0%, transparent 68%);
-  pointer-events:none;
+  content:"";position:absolute;left:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.14) 0%, transparent 68%);pointer-events:none;
 }
-#v-shop .wallet::after{
-  content:"🍅";position:absolute;right:-14px;top:50%;transform:translateY(-52%) rotate(-14deg);
-  font-size:122px;line-height:1;opacity:.15;pointer-events:none;
-}
+#v-shop .wallet::after{content:none}
 #v-shop .wallet .w-left,
 #v-shop .wallet .w-right{position:relative;z-index:1}
-#v-shop .wallet .l{font-size:11px;font-weight:700;letter-spacing:2px;opacity:.86}
-#v-shop .wallet .w-main{display:flex;align-items:baseline;gap:6px;margin-top:3px}
-#v-shop .wallet .n{font-size:46px;font-weight:850;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 6px 18px rgba(0,0,0,.16)}
-#v-shop .wallet .w-unit{font-size:18px;line-height:1;opacity:.9;transform:translateY(-2px)}
+#v-shop .wallet .l{font-size:11px;font-weight:700;letter-spacing:2.2px;opacity:.85}
+#v-shop .wallet .w-main{display:flex;align-items:baseline;margin-top:3px}
+#v-shop .wallet .n{font-size:50px;font-weight:850;letter-spacing:-2.4px;line-height:1.02;font-variant-numeric:tabular-nums;text-shadow:0 8px 22px rgba(0,0,0,.2)}
+/* 🍅 玻璃番茄币徽章（直接挂在 .wallet 下，绝对定位） */
+#v-shop .wallet .w-unit{
+  position:absolute;z-index:1;right:18px;top:52px;width:84px;height:84px;border-radius:50%;
+  display:grid;place-items:center;font-size:40px;line-height:1;
+  background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.46) 0%, rgba(255,255,255,.14) 56%, rgba(255,255,255,.06) 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 -10px 20px rgba(0,0,0,.16), 0 16px 28px -12px rgba(0,0,0,.38);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
 #v-shop .wallet .s{font-size:10.5px;opacity:.85;margin-top:3px;letter-spacing:.2px}
 #v-shop .wallet .earn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;align-self:flex-start;
   position:static;right:auto;top:auto;transform:none;
   margin:13px 0 0;padding:9px 15px;border-radius:999px;flex:none;
-  background:rgba(255,255,255,.95)!important;color:var(--accent)!important;
+  background:rgba(255,255,255,.96)!important;color:var(--accent)!important;
   border:0!important;font-size:11.5px;font-weight:800;letter-spacing:.2px;
-  box-shadow:0 8px 18px -8px rgba(0,0,0,.32)!important;
+  box-shadow:0 10px 20px -8px rgba(0,0,0,.36)!important;
   transition:transform .2s ease,filter .2s ease;
 }
 #v-shop .wallet .earn:hover{filter:brightness(1.04)}
 #v-shop .wallet .earn:active{transform:scale(.96)}
 #v-shop .wallet .earn.done{
   background:rgba(255,255,255,.18)!important;color:#fff!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.46)!important;
 }
-#v-shop .wallet .w-prog{margin-top:14px}
-#v-shop .wallet .w-prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:10px;font-weight:650;letter-spacing:.4px;opacity:.9}
-#v-shop .wallet .w-prog-top b{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px}
-#v-shop .wallet .w-prog-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden}
-#v-shop .wallet .w-prog-bar i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.96);box-shadow:0 0 10px rgba(255,255,255,.55);transition:width .6s cubic-bezier(.22,.9,.3,1)}
+/* 玻璃图鉴进度面板 */
+#v-shop .wallet .w-prog{
+  margin-top:14px;padding:10px 12px 11px;border-radius:18px;
+  background:rgba(255,255,255,.13);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), inset 0 1px 0 rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+#v-shop .wallet .w-prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:10.5px;font-weight:650;letter-spacing:.4px;opacity:.94}
+#v-shop .wallet .w-prog-top b{font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+#v-shop .wallet .w-prog-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden}
+#v-shop .wallet .w-prog-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg, rgba(255,255,255,.86), #fff);box-shadow:0 0 10px rgba(255,255,255,.65);transition:width .6s cubic-bezier(.22,.9,.3,1)}
 
-/* —— 2) 分类条 —— */
-#v-shop .cats{gap:7px;padding:2px;margin:0 -2px}
+/* —— 2) 分类：图标磁贴选择器 —— */
+#v-shop .cats{
+  display:flex;gap:5px;overflow-x:auto;padding:4px 6px 6px;margin:0 -6px;
+  scrollbar-width:none;
+}
+#v-shop .cats::-webkit-scrollbar{display:none}
 #v-shop .cats .cat{
-  padding:8px 13px;border-radius:999px;font-size:12px;font-weight:650;letter-spacing:.1px;
-  background:color-mix(in srgb,var(--track) 74%,transparent);border:1px solid transparent;
-  color:var(--muted);transition:background .22s,color .22s,box-shadow .22s,transform .18s;
+  flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:0;border:0;border-radius:0;background:none;color:var(--muted);
+  font-size:10.5px;font-weight:650;transform:none!important;
 }
-#v-shop .cats .cat:hover{color:var(--text);background:var(--track)}
-#v-shop .cats .cat.on{
-  color:var(--on);font-weight:750;border-color:transparent;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  box-shadow:0 8px 16px -8px var(--glow);
+#v-shop .cats .cat .ci{
+  width:50px;height:50px;border-radius:17px;display:grid;place-items:center;
+  font-size:22px;line-height:1;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 6px 14px -10px rgba(20,14,8,.35), inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .26s cubic-bezier(.22,.9,.3,1),background .26s,box-shadow .26s,border-color .26s;
 }
-#v-shop .cats .cat:active{transform:scale(.96)}
+#v-shop .cats .cat .ct{font-size:10.5px;font-weight:650;letter-spacing:.1px;line-height:1.2;color:var(--muted);transition:color .2s}
+#v-shop .cats .cat:hover .ci{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+#v-shop .cats .cat.on .ci{
+  background:linear-gradient(140deg,var(--accent),var(--accent2));border-color:transparent;
+  box-shadow:0 12px 22px -10px var(--glow), inset 0 1px 0 rgba(255,255,255,.38);
+  transform:translateY(-2px) scale(1.03);
+}
+#v-shop .cats .cat.on .ct{color:var(--accent);font-weight:800}
+#v-shop .cats .cat:active .ci{transform:scale(.93)}
 
 /* —— 3) 筛选条 —— */
-#v-shop .shopbar{padding:0 3px;margin-top:1px}
-#v-shop .shopbar .cnt{font-size:10.5px;font-weight:600;letter-spacing:.2px;color:var(--muted);opacity:.9}
-#v-shop .shopbar .seg2{padding:3px;gap:2px;border-radius:999px;background:color-mix(in srgb,var(--track) 78%,transparent)}
+#v-shop .shopbar{padding:0 3px;margin-top:0}
+#v-shop .shopbar .cnt{font-size:10.5px;font-weight:600;letter-spacing:.2px;color:var(--muted);opacity:.92}
+#v-shop .shopbar .seg2{padding:3px;gap:2px;border-radius:999px;background:color-mix(in srgb,var(--track) 80%,transparent)}
 #v-shop .shopbar .seg2 button{padding:5px 13px;border-radius:999px;font-size:10.5px;font-weight:650;color:var(--muted);transition:all .22s}
 #v-shop .shopbar .seg2 button.on{background:var(--card2);color:var(--accent);font-weight:750;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 
-/* —— 4) 商品卡 —— */
-#v-shop .goods{gap:12px}
-#v-shop .good{
-  display:flex;flex-direction:column;padding:9px 9px 11px;border-radius:24px;
-  background:var(--card);border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(40,30,20,.03),0 10px 22px -16px rgba(20,14,8,.4);
+/* —— 4) 今日精选横幅 —— */
+#v-shop #shopFeat{display:block}
+#v-shop .feat{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;
+  padding:12px;border-radius:28px;text-align:left;cursor:pointer;
+  background:
+    radial-gradient(90% 130% at 100% 0%, color-mix(in srgb,var(--accent) 26%,transparent) 0%, transparent 62%),
+    linear-gradient(135deg, color-mix(in srgb,var(--accent) 14%,var(--card)) 0%, var(--card) 60%);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+  box-shadow:0 20px 36px -24px var(--glow), inset 0 1px 0 rgba(255,255,255,.16);
   transition:transform .25s cubic-bezier(.22,.9,.3,1),border-color .25s,box-shadow .25s;
 }
-#v-shop .good:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 34%,var(--line));box-shadow:0 18px 30px -18px var(--glow)}
-#v-shop .good:active{transform:scale(.985)}
+#v-shop .feat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 46%,var(--line))}
+#v-shop .feat::after{
+  content:"";position:absolute;right:-44px;bottom:-64px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 34%,transparent) 0%,transparent 70%);pointer-events:none;
+}
+#v-shop .feat .prev{
+  width:104px;height:104px;flex:none;border-radius:24px;display:grid;place-items:center;
+  font-size:46px;line-height:1;position:relative;overflow:hidden;
+  box-shadow:0 14px 26px -14px rgba(20,14,8,.5), inset 0 0 0 1px rgba(255,255,255,.22);
+}
+#v-shop .feat .prev.pet-prev svg{width:78px;height:78px}
+#v-shop .feat .g-mid{flex:1;min-width:0;position:relative;z-index:1}
+#v-shop .feat .feat-k{
+  display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;
+  letter-spacing:1.6px;color:var(--accent);margin-bottom:3px;
+}
+#v-shop .feat .nm{font-size:18px;font-weight:850;letter-spacing:-.2px;line-height:1.25;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-shop .feat .ds{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#v-shop .feat .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+#v-shop .feat .ft .price{font-size:13px;font-weight:850;color:var(--accent);letter-spacing:.2px;white-space:nowrap}
+#v-shop .feat .ft .price.owned{font-size:10.5px;font-weight:650;color:var(--muted);opacity:.9}
+#v-shop .feat .act{padding:9px 16px;font-size:12px}
+
+/* —— 5) 商品列表行 —— */
+#v-shop .goods{display:flex;flex-direction:column;gap:9px}
+#v-shop .good{
+  display:flex;align-items:center;gap:12px;padding:9px 11px 9px 9px;border-radius:22px;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(40,30,20,.03),0 12px 22px -18px rgba(20,14,8,.42);
+  transition:transform .22s cubic-bezier(.22,.9,.3,1),border-color .22s,box-shadow .22s;
+}
+#v-shop .good:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 32%,var(--line));box-shadow:0 16px 28px -18px var(--glow)}
+#v-shop .good:active{transform:scale(.992)}
 #v-shop .good .prev{
-  height:94px;border-radius:18px;margin-bottom:10px;font-size:40px;line-height:1;
+  width:64px;height:64px;flex:none;border-radius:18px;margin:0;display:grid;place-items:center;
+  font-size:30px;line-height:1;position:relative;overflow:hidden;
   background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,var(--card2)),color-mix(in srgb,var(--accent) 5%,var(--card2)));
-  box-shadow:inset 0 0 0 1px rgba(40,32,24,.05),inset 0 1px 0 rgba(255,255,255,.22);
-  filter:saturate(1.02);
+  box-shadow:inset 0 0 0 1px rgba(40,32,24,.05),inset 0 1px 0 rgba(255,255,255,.2);
 }
-#v-shop .good .prev.pet-prev svg{width:62px;height:62px}
-#v-shop .good .prev .pv-none{font-size:23px;font-weight:800;letter-spacing:1px;color:rgba(70,62,80,.42)}
+#v-shop .good .prev.pet-prev svg{width:46px;height:46px}
+#v-shop .good .prev .pv-none{font-size:19px;font-weight:800;letter-spacing:1px;color:rgba(70,62,80,.42)}
+#v-shop .good .g-mid{flex:1;min-width:0}
+#v-shop .good .g-top{display:flex;align-items:center;gap:6px;min-width:0}
+#v-shop .good .nm{
+  font-size:14.5px;font-weight:800;letter-spacing:-.1px;line-height:1.3;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:0;
+}
 #v-shop .good .rare{
-  top:15px;right:15px;padding:3px 8px 3px 9px;border-radius:999px;
-  font-size:9px;font-weight:750;letter-spacing:.6px;line-height:1.45;
-  background:rgba(20,16,28,.52);color:#fff;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 0 0 .5px rgba(255,255,255,.22);
+  position:static;top:auto;right:auto;z-index:auto;flex:none;display:inline-block;
+  padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:750;letter-spacing:.5px;line-height:1.5;
+  background:var(--track);color:var(--muted);
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
 }
-#v-shop .good .rare[data-r="常见"]{color:#c9f3dd}
-#v-shop .good .rare[data-r="罕见"]{color:#c6e2ff}
-#v-shop .good .rare[data-r="稀有"]{color:#e6c8ff}
-#v-shop .good .rare[data-r="传说"]{color:#ffe08a}
-#v-shop .good .nm{font-size:14px;font-weight:800;letter-spacing:-.1px;line-height:1.35;padding:0 3px}
+#v-shop .good .rare[data-r="罕见"]{background:rgba(59,143,224,.14);color:#3d8ae0}
+#v-shop .good .rare[data-r="稀有"]{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+#v-shop .good .rare[data-r="传说"]{background:rgba(240,170,40,.16);color:#cf8d0c}
+:root[data-theme="night"] #v-shop .good .rare[data-r="罕见"]{color:#7dbcf8}
+:root[data-theme="night"] #v-shop .good .rare[data-r="传说"]{color:#f6c14d}
 #v-shop .good .ds{
-  font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px;padding:0 3px;min-height:0;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:2px;padding:0;min-height:0;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  -webkit-line-clamp:unset;-webkit-box-orient:initial;
 }
-#v-shop .good .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:10px 1px 0;gap:6px;min-height:31px}
-#v-shop .good .ft .price{font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.2px;padding-left:4px;white-space:nowrap}
+#v-shop .good .g-pt{margin-top:4px;display:flex;align-items:center;gap:6px;font-size:11.5px;line-height:1.2}
+#v-shop .good .g-pt .price{font-weight:850;color:var(--accent);letter-spacing:.2px}
+#v-shop .good .g-pt .own-tag{font-size:10px;font-weight:650;color:var(--muted);opacity:.86;letter-spacing:.1px}
+#v-shop .good .ft{flex:none;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-end;min-height:0}
+
 #v-shop .act{
-  padding:7px 13px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:.2px;line-height:1.25;
+  padding:8px 14px;border-radius:999px;font-size:11.5px;font-weight:750;letter-spacing:.2px;line-height:1.25;
   background:var(--track);color:var(--muted);white-space:nowrap;
   transition:transform .18s ease,filter .2s ease,background .22s,color .22s,box-shadow .22s;
 }
@@ -5337,10 +5404,10 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,transparent);
 }
 #v-shop .act.eq::before{content:"✓ ";font-weight:800}
-#v-shop .act.own{background:color-mix(in srgb,var(--track) 85%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+#v-shop .act.own{background:color-mix(in srgb,var(--track) 86%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
 #v-shop .act.own:hover{color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 
-/* —— 5) 怎么赚番茄：图标行式清单 —— */
+/* —— 6) 怎么赚番茄：图标行式清单 —— */
 #v-shop .card.earn-card{padding:16px 16px 8px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
 #v-shop .earn-card .sec-head{margin-bottom:6px;padding:0 2px}
 #v-shop .earn-card .sec-head h2{font-size:14px;font-weight:800;letter-spacing:.1px}
@@ -5362,21 +5429,34 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   padding:4px 10px;border-radius:999px;white-space:nowrap;
 }
 
-/* —— 6) 桌面端：钱包左右分栏，卡片更舒展 —— */
+/* —— 7) 桌面端 —— */
+@media (min-width:700px){
+  #v-shop .cats{gap:10px}
+  #v-shop .cats .cat{width:70px}
+  #v-shop .cats .cat .ci{width:54px;height:54px;border-radius:18px;font-size:24px}
+}
 @media (min-width:900px){
-  #v-shop .wallet{flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px;border-radius:30px}
+  #v-shop .wallet{flex-direction:row;align-items:center;justify-content:space-between;gap:26px;padding:24px 26px 22px}
+  #v-shop .wallet .n{font-size:58px}
+  #v-shop .wallet .w-unit{right:356px;top:50%;transform:translateY(-50%);width:98px;height:98px;font-size:47px}
   #v-shop .wallet .w-left{flex:1;min-width:0}
-  #v-shop .wallet .n{font-size:54px}
-  #v-shop .wallet .w-unit{font-size:21px}
-  #v-shop .wallet .w-right{flex:none;width:300px;display:flex;flex-direction:column;align-items:stretch}
-  #v-shop .wallet .earn{align-self:flex-end;margin:0 0 14px;padding:10px 18px;font-size:12px}
-  #v-shop .wallet .w-prog{margin-top:0}
-  #v-shop .wallet::after{right:372px;top:50%;font-size:114px}
-  #v-shop .goods{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  #v-shop .good .prev{height:104px;font-size:44px}
+  #v-shop .wallet .w-right{flex:none;width:300px}
+  #v-shop .wallet .earn{margin:15px 0 0;padding:10px 18px;font-size:12px}
+  #v-shop .wallet .w-prog{margin-top:12px}
+  #v-shop .feat{padding:16px;gap:18px;border-radius:30px}
+  #v-shop .feat .prev{width:124px;height:124px;font-size:54px;border-radius:28px}
+  #v-shop .feat .prev.pet-prev svg{width:92px;height:92px}
+  #v-shop .feat .nm{font-size:21px}
+  #v-shop .feat .ds{font-size:12px}
+  #v-shop .feat .g-mid{max-width:560px}
+  #v-shop .feat .ft{justify-content:flex-start;gap:14px}
+  #v-shop .feat .ft .price{font-size:15px}
+  #v-shop .goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  #v-shop .good{padding:10px 12px 10px 10px;gap:13px}
+  #v-shop .good .prev{width:70px;height:70px;font-size:33px;border-radius:20px}
+  #v-shop .good .prev.pet-prev svg{width:52px;height:52px}
   #v-shop .good .nm{font-size:15px}
-  #v-shop .good .ds{font-size:11.5px}
-  #v-shop .good .prev.pet-prev svg{width:70px;height:70px}
+  #v-shop .good .ds{font-size:12px}
   #v-shop .card.earn-card{padding:20px 22px 12px}
   #v-shop .earn-card .sec-head h2{font-size:15.5px}
   #v-shop .earn-row{padding:12px 2px}
@@ -5384,18 +5464,13 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   #v-shop .earn-row .er-tx b{font-size:13px}
   #v-shop .earn-row .er-tx span{font-size:11px}
 }
-@media (min-width:1180px){
-  #v-shop .goods{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #v-shop .good .prev{height:112px;font-size:46px}
-}
 @media (min-width:1500px){
-  #v-shop .goods{grid-template-columns:repeat(5,minmax(0,1fr))}
-  #v-shop .good .prev{height:118px;font-size:48px}
+  #v-shop .goods{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 </style>
 <script>
-window.APP_VERSION='2.6.0';
+window.APP_VERSION='2.7.0';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5657,7 +5732,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     <div class="card wallet w260">
       <div class="w-left">
         <div class="l">我的番茄币</div>
-        <div class="w-main"><div class="n" id="walletNum">0</div><span class="w-unit">🍅</span></div>
+        <div class="w-main"><div class="n" id="walletNum">0</div></div>
         <div class="s" id="walletSub">累计获得 0 · 已消费 0</div>
       </div>
       <div class="w-right">
@@ -5667,6 +5742,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
           <div class="w-prog-bar"><i id="walletBar" style="width:0%"></i></div>
         </div>
       </div>
+      <span class="w-unit">🍅</span>
     </div>
     <div class="cats" id="cats"></div>
     <div class="goods" id="goods"></div>
@@ -5792,7 +5868,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.6.0</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.7.0</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -10462,29 +10538,58 @@ function renderTimeline(m){
 
 /* ========== 市场 ========== */
 let curCat='theme';
+const CAT_IC={theme:'🎨',sound:'🎧',ring:'⭕',pet:'🐾',chime:'🔔',perk:'⚡',feat:'🔓',tag:'🏷️',preset:'🎛️'};
+function shopPrevHtml(cfg,g){
+  const inner=cfg.pre==='pet'?(petSVG(g.id,S.pet===g.id?petStageIdx(petHome().xp):0)||(g.id==='none'?'<span class="pv-none">无</span>':g.e)):g.e;
+  return '<div class="prev'+(cfg.pre==='pet'?' pet-prev':'')+'" style="background:'+g.g+'">'+inner+'</div>';
+}
+function shopState(cfg,g){
+  const key=cfg.pre+':'+g.id,has=own(key);
+  const freeDefault=(!g.p)||(cfg.pre==='sound'&&FREE_SOUNDS.indexOf(g.id)>=0)||(cfg.pre==='feat'&&g.id==='share');
+  const equip=(cfg.pre==='theme'&&S.theme===g.id)||(cfg.pre==='ring'&&S.ring===g.id)||
+              (cfg.pre==='pet'&&S.pet===g.id)||(cfg.pre==='chime'&&S.chime===g.id);
+  let act,bc='act',price;
+  if(!has){ act=g.p?'兑换':'领取'; bc+=' buy'; price=g.p?g.p+' 🍅':'免费'; }
+  else if(equip){ act='使用中'; bc+=' eq'; price=freeDefault?'默认解锁':'已拥有'; }
+  else if(['theme','ring','pet','chime'].indexOf(cfg.pre)>=0){ act='装备'; bc+=' own'; price=freeDefault?'默认解锁':'已拥有'; }
+  else if(cfg.pre==='preset'){ act='一键套用'; bc+=' own'; price='已拥有'; }
+  else { act='已拥有'; bc+=' own'; price=''; }
+  return {key:key,has:has,act:act,bc:bc,price:price};
+}
+function shopGoodHtml(cfg,g){
+  const st=shopState(cfg,g);
+  return '<div class="good" data-key="'+st.key+'" data-pre="'+cfg.pre+'" data-id="'+g.id+'" data-p="'+g.p+'">'+
+    shopPrevHtml(cfg,g)+
+    '<div class="g-mid"><div class="g-top"><span class="nm">'+g.n+'</span>'+(g.r?'<span class="rare" data-r="'+g.r+'">'+g.r+'</span>':'')+'</div>'+
+    '<div class="ds">'+g.d+'</div>'+
+    '<div class="g-pt">'+(st.has?(st.price?'<span class="own-tag">'+st.price+'</span>':''):'<span class="price">'+st.price+'</span>')+'</div></div>'+
+    '<div class="ft"><button class="'+st.bc+'">'+st.act+'</button></div></div>';
+}
+function renderShopFeat(cfg){
+  let host=$('#shopFeat');
+  if(!host){ const gd=$('#goods'); if(!gd) return; host=document.createElement('div'); host.id='shopFeat'; gd.parentNode.insertBefore(host,gd); }
+  const list=cfg.list||[]; if(!list.length){ host.innerHTML=''; return; }
+  const day=Math.floor(Date.now()/864e5);
+  const un=list.filter(function(g){ return !own(cfg.pre+':'+g.id); });
+  const pool=un.length?un:list, g=pool[day % pool.length];
+  const st=shopState(cfg,g);
+  host.innerHTML='<div class="feat" data-key="'+st.key+'" data-pre="'+cfg.pre+'" data-id="'+g.id+'" data-p="'+g.p+'">'+
+    shopPrevHtml(cfg,g)+
+    '<div class="g-mid"><div class="feat-k">✨ 今日精选'+(g.r?' · '+g.r:'')+'</div>'+
+    '<div class="nm">'+g.n+'</div><div class="ds">'+g.d+'</div>'+
+    '<div class="ft"><span class="price'+(st.has?' owned':'')+'">'+st.price+'</span><button class="'+st.bc+'">'+st.act+'</button></div></div></div>';
+}
 function renderShop(cat){
   curCat=cat||curCat;
-  $('#cats').innerHTML=CATS.map(c=>'<button class="cat'+(c.k===curCat?' on':'')+'" data-k="'+c.k+'">'+c.n+'</button>').join('');
+  $('#cats').innerHTML=CATS.map(function(c){
+    const sp=c.n.indexOf(' '); const ic=sp>0?c.n.slice(0,sp):(CAT_IC[c.k]||'🛍️'), tx=sp>0?c.n.slice(sp+1):c.n;
+    return '<button class="cat'+(c.k===curCat?' on':'')+'" data-k="'+c.k+'"><span class="ci">'+ic+'</span><span class="ct">'+tx+'</span></button>';
+  }).join('');
   $$('#cats .cat').forEach(b=>b.onclick=()=>renderShop(b.dataset.k));
   const cfg=CATS.find(c=>c.k===curCat)||CATS[0]; curCat=cfg.k;
-  $('#goods').innerHTML=cfg.list.map(function(g){
-    const key=cfg.pre+':'+g.id,has=own(key);
-    const freeDefault=(cfg.pre==='sound'&&FREE_SOUNDS.indexOf(g.id)>=0)||(cfg.pre==='feat'&&g.id==='share');
-    const equip=(cfg.pre==='theme'&&S.theme===g.id)||(cfg.pre==='ring'&&S.ring===g.id)||
-                (cfg.pre==='pet'&&S.pet===g.id)||(cfg.pre==='chime'&&S.chime===g.id);
-    let act,cls='act';
-    if(!has){ act=g.p?g.p+'🍅 兑换':'初始'; cls+=' buy'; }
-    else if(equip){ act='使用中'; cls+=' eq'; }
-    else if(['theme','ring','pet','chime'].indexOf(cfg.pre)>=0){ act='装备'; cls+=' own'; }
-    else if(cfg.pre==='preset'){ act='一键套用'; cls+=' own'; }
-    else { act='已拥有'; cls+=' own'; }
-    return '<div class="good" data-key="'+key+'" data-pre="'+cfg.pre+'" data-id="'+g.id+'" data-p="'+g.p+'">'+
-      (g.r?'<span class="rare" data-r="'+g.r+'">'+g.r+'</span>':'')+
-      '<div class="prev'+(cfg.pre==='pet'?' pet-prev':'')+'" style="background:'+g.g+'">'+(cfg.pre==='pet'? (petSVG(g.id,S.pet===g.id?petStageIdx(petHome().xp):0)||(g.id==='none'?'<span class="pv-none">无</span>':g.e)) : g.e)+'</div>'+
-      '<div class="nm">'+g.n+'</div><div class="ds">'+g.d+'</div>'+
-      '<div class="ft"><span class="price">'+(freeDefault?'默认解锁':(g.p?g.p+' 🍅':'免费'))+'</span><button class="'+cls+'">'+act+'</button></div></div>';
-  }).join('');
-  $$('#goods .good').forEach(function(card){
+  $('#goods').innerHTML=cfg.list.map(function(g){ return shopGoodHtml(cfg,g); }).join('');
+  renderShopFeat(cfg);
+  $$('#goods .good, #shopFeat .feat').forEach(function(card){
     const btn=card.querySelector('.act');
     btn.onclick=function(ev){
       ev.stopPropagation();
@@ -11646,15 +11751,14 @@ function ensureV260Dom(){
       const left=document.createElement('div'); left.className='w-left';
       const main=document.createElement('div'); main.className='w-main';
       main.appendChild(n);
-      const unit=document.createElement('span'); unit.className='w-unit'; unit.textContent='🍅';
-      main.appendChild(unit);
       left.appendChild(l); left.appendChild(main); left.appendChild(s);
+      const unit=document.createElement('span'); unit.className='w-unit'; unit.textContent='🍅';
       const right=document.createElement('div'); right.className='w-right';
       right.appendChild(earn);
       const prog=document.createElement('div'); prog.className='w-prog';
       prog.innerHTML='<div class="w-prog-top"><span>图鉴进度</span><b id="walletOwn">0 / 0</b></div><div class="w-prog-bar"><i id="walletBar" style="width:0%"></i></div>';
       right.appendChild(prog);
-      w.appendChild(left); w.appendChild(right);
+      w.appendChild(unit); w.appendChild(left); w.appendChild(right);
     }
   }
   const ec=$('#v-shop>.card.tight:not(.earn-card)');
