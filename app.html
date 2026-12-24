@@ -5475,9 +5475,207 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   #v-shop .goods{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+/* ============================================================
+   v2.8.0 自习室大厅 + 我的/设置 视觉重做
+   只改观感与信息层级，所有 ID / 交互保持不变
+   ============================================================ */
+
+/* ---------- 自习室：沉浸式主卡 ---------- */
+#v-study .study-hero{
+  min-height:252px;padding:0;border:0;border-radius:26px;
+  box-shadow:0 20px 46px rgba(18,14,32,.30);
+}
+#v-study .study-hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background:
+    linear-gradient(100deg,rgba(11,13,21,.80) 0%,rgba(11,13,21,.52) 38%,rgba(11,13,21,.10) 66%,rgba(11,13,21,0) 92%),
+    linear-gradient(0deg,rgba(11,13,21,.58) 0%,rgba(11,13,21,0) 48%);
+}
+#v-study .sh-art{
+  inset:0;width:100%;right:0;top:0;bottom:0;
+  -webkit-mask-image:none;mask-image:none;
+}
+#v-study .sh-art .sh-svg{width:100%;height:100%}
+#v-study .sh-copy{
+  position:absolute;left:20px;right:20px;bottom:18px;width:auto;max-width:72%;z-index:2;
+}
+#v-study .sh-kicker{color:rgba(255,255,255,.60);opacity:1;letter-spacing:2.2px;margin-bottom:7px}
+#v-study .sh-copy h2{
+  color:#fff;font-size:25px;line-height:1.14;margin-bottom:6px;
+  text-shadow:0 2px 16px rgba(0,0,0,.38);
+}
+#v-study .sh-copy p{
+  color:rgba(255,255,255,.84);font-size:11.5px;line-height:1.6;margin-bottom:11px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+#v-study .sh-meta{gap:7px;margin-bottom:14px}
+#v-study .sh-live{
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.24);
+  padding:5px 11px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#v-study .sh-live i{background:#54e08a;box-shadow:0 0 8px rgba(84,224,138,.9)}
+#v-study .sh-now{
+  opacity:1;color:rgba(255,255,255,.88);font-size:10px;font-weight:650;
+  padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#v-study .sh-actions{display:flex;flex-wrap:wrap;gap:9px}
+#v-study .sh-enter{padding:11px 20px;font-size:12.5px;box-shadow:0 12px 28px color-mix(in srgb,var(--hero-cta,#ff8a5c) 42%,rgba(0,0,0,.4))}
+#v-study .sh-preview{
+  padding:11px 17px;font-size:11.5px;color:#fff;border-color:rgba(255,255,255,.26);
+  background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#v-study .sh-preview:hover{background:rgba(255,255,255,.22)}
+#v-study .sh-preview.on{background:var(--hero-cta,#ff8a5c);border-color:transparent}
+
+/* ---------- 自习室：房间卡片 ---------- */
+#v-study .study-rooms{gap:12px}
+#v-study .study-room-card{
+  padding:10px;border-radius:22px;gap:8px;
+  background:color-mix(in srgb,var(--card) 95%,transparent);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease;
+}
+#v-study .study-room-card:hover{transform:translateY(-2px)}
+#v-study .study-room-card.on{
+  border-color:color-mix(in srgb,var(--accent) 58%,transparent);
+  box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 18%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+#v-study .study-room-card .src-cover{
+  height:98px!important;min-height:98px!important;border-radius:16px!important;
+}
+#v-study .src-live{
+  position:absolute;left:8px;top:8px;z-index:6;margin:0;
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  background:rgba(14,16,24,.52);border:1px solid rgba(255,255,255,.14);
+  color:#fff;font-size:8.5px;font-weight:700;line-height:1.5;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#v-study .src-live i{width:5px;height:5px;background:#54e08a;box-shadow:0 0 6px rgba(84,224,138,.9)}
+#v-study .src-name b{font-size:13.5px;letter-spacing:-.2px}
+#v-study .src-name small{font-size:9px}
+#v-study .src-desc{font-size:10px;line-height:1.55;min-height:30px}
+#v-study .src-amb{
+  font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:var(--muted);opacity:.92;
+}
+#v-study .src-foot{
+  margin-top:2px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+}
+#v-study .src-aud{padding:6px 12px;font-size:10px;border-radius:999px}
+#v-study .src-go{padding:6px 14px;font-size:10px;border-radius:999px}
+#v-study .study-rank-card,#v-study .study-note{border-radius:22px}
+
+@media (min-width:700px){
+  #v-study .study-hero{min-height:280px}
+  #v-study .sh-copy{left:30px;bottom:26px;max-width:480px}
+  #v-study .sh-copy h2{font-size:32px}
+  #v-study .sh-copy p{font-size:12.5px;max-width:420px}
+  #v-study .study-room-card .src-cover{height:128px!important;min-height:128px!important}
+}
+@media (min-width:1100px){
+  #v-study .study-hero{min-height:320px}
+}
+
+/* ---------- 我的 / 设置：资料卡 ---------- */
+#v-me .profile{
+  position:relative;overflow:hidden;border-radius:26px;
+}
+#v-me .profile::before{
+  content:"";position:absolute;right:-70px;top:-80px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 20%,transparent),transparent 68%);
+  pointer-events:none;
+}
+#v-me .profile>*{position:relative;z-index:1}
+#v-me .profile .avatar{
+  box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 36%,transparent);
+  outline:3px solid color-mix(in srgb,var(--accent) 26%,transparent);outline-offset:2px;
+}
+#v-me .lvl .badge{
+  border-radius:999px;padding:4px 11px;font-weight:800;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);
+  color:var(--accent);
+}
+#v-me .lvl .tr{height:7px;border-radius:999px;background:var(--track);overflow:hidden}
+#v-me .lvl .tr i{border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease}
+#v-me .pf-acct-btn{border-radius:999px;padding:6px 13px}
+
+/* 快捷入口 */
+#v-me .me-quick{gap:9px}
+#v-me .me-quick button{
+  border-radius:18px;padding:13px 4px;font-size:11px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s;
+}
+#v-me .me-quick button:hover{transform:translateY(-2px)}
+#v-me .me-quick button:active{transform:scale(.96)}
+
+/* 开关行分隔线（手机端分组内） */
+@media (max-width:899px){
+  #v-me .sw-grid .set-row{
+    padding:12px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 62%,transparent);
+  }
+  #v-me .sw-grid .set-row:last-child{border-bottom:0}
+}
+
+/* 折叠分组：iOS 设置式整组卡（仅默认皮肤；拟物/扁平皮肤保留各自材质） */
+@media (max-width:699px){
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me>.fold{
+    gap:0;padding:4px 6px;border-radius:22px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-head{
+    padding:13px 12px;border-radius:17px;
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold.open .fold-head{
+    border-radius:17px 17px 8px 8px;
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-head .fi{
+    width:38px;height:38px;border-radius:13px;font-size:17px;
+    color:var(--fi,var(--accent));
+    background:color-mix(in srgb,var(--fi,var(--accent)) 14%,var(--card2));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-head .ft b{font-size:14px}
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-head .ft small{font-size:10.5px}
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-head .fc{
+    width:24px;height:24px;display:grid;place-items:center;border-radius:999px;
+    background:var(--track);font-size:10px;
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-body{
+    padding:2px 12px 13px;gap:0;
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-body>.card,
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-body>.me-two>.card{
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    border-radius:0;padding:15px 2px!important;
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-body>.card+.card,
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-body>.me-two>.card+.card{
+    border-top:1px solid var(--line)!important;
+  }
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .fold-body .sec-head{margin-bottom:6px}
+  :root:not([data-skin="skeuo"]):not([data-skin="hybrid"]) #v-me .me-two{gap:0}
+}
+/* 分组图标按功能着色 */
+#v-me .fold[data-me="ach"] .fi{--fi:#e2a13c}
+#v-me .fold[data-me="time"] .fi{--fi:#5b93e8}
+#v-me .fold[data-me="look"] .fi{--fi:#a678e0}
+#v-me .fold[data-me="upd"] .fi{--fi:#34b37e}
+#v-me .fold[data-me="data"] .fi{--fi:#7c8798}
+#v-me .fold[data-me="widget"] .fi{--fi:#38b6c9}
+#v-me .fold[data-me="sub"] .fi{--fi:#e579a8}
+#v-me .fold[data-me="icon"] .fi{--fi:#ef8a4d}
+#v-me .fold[data-me="watch"] .fi{--fi:#4fb6a4}
+
+/* 未折叠的独立设置卡（云同步等）与整体节奏对齐 */
+#v-me #meCloud,#v-me #meUpdate,#v-me #meData,#v-me #meWatch{border-radius:22px}
+#v-me .btn-main{border-radius:15px}
+#v-me .btn-ghost{border-radius:14px}
+
+
 </style>
 <script>
-window.APP_VERSION='2.7.1';
+window.APP_VERSION='2.8.0';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5875,7 +6073,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.7.1</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.8.0</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -16551,11 +16749,12 @@ function renderStudyLobby(){
       const online=studyRoomOnline(r,r.id===cfg.room?cfg.seat:(studyState.roomId===r.id?studyState.userSeat:cfg.seat));
       return '<div class="study-room-card'+(on?' on':'')+'" data-room="'+r.id+'">'+
         '<button class="src-main" type="button" data-pick="'+r.id+'" aria-pressed="'+(on?'true':'false')+'">'+
-          '<div class="src-cover" style="'+studyCoverBoxStyle(r,false)+'">'+studyCoverInner(r,on,false)+'</div>'+
+          '<div class="src-cover" style="'+studyCoverBoxStyle(r,false)+'">'+studyCoverInner(r,on,false)+
+            '<span class="src-live"><i></i>'+online+' 人在线</span>'+
+          '</div>'+
           '<div class="src-name"><b>'+r.name+'</b><small>'+r.tag+'</small></div>'+
           '<div class="src-desc">'+r.desc+'</div>'+
           '<div class="src-amb">🎧 '+esc(studyRoomAmbNames(r))+'</div>'+
-          '<div class="src-live"><i></i>'+online+' 人在线</div>'+
         '</button>'+
         '<div class="src-foot"><button class="src-aud" type="button" data-aud="'+r.id+'">🎧 试听</button><button class="src-go" type="button" data-enter="'+r.id+'">进入 →</button></div>'+
       '</div>';
