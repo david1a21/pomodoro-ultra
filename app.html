@@ -4750,9 +4750,47 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
 .anim-paused,.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
 :root[data-page-hidden="1"] *{animation-play-state:paused!important}
 
+/* ===== v2.5.4 分析页：信息层次与可视化优化 ===== */
+/* KPI：累计番茄 / 累计时长作为主指标，其余为次指标；底部一行本周趋势 */
+.kpi .box.hi{position:relative;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 16%,var(--track)),var(--track) 72%)}
+.kpi .box.hi::after{content:"";position:absolute;right:-18px;top:-24px;width:76px;height:76px;border-radius:50%;background:color-mix(in srgb,var(--accent) 13%,transparent);pointer-events:none}
+.kpi .box.hi .n{font-size:27px}
+.kpi .box.hi .n em{color:var(--accent);opacity:.85}
+.kpi .box .n{font-size:20px}
+.kpi .box .l{opacity:.9}
+.kpi-trend{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;font-size:11px;color:var(--muted);background:var(--track);border-radius:12px;padding:8px 11px;line-height:1.5}
+.kpi-trend b{color:var(--text);font-weight:750;font-variant-numeric:tabular-nums}
+.kpi-trend .up{color:#1f9d68;font-weight:700}
+.kpi-trend .dn{color:#dd5347;font-weight:700}
+.kpi-trend .flat{color:var(--muted);font-weight:600}
+/* 时段分布：最高时段高亮、可点击任意小时；下方四段时段汇总 */
+.hours i{cursor:pointer;opacity:.55}
+.hours i.on{opacity:1;background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.hours i:hover{opacity:.9}
+#bestHour.picked{color:var(--accent);font-weight:650}
+.hseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.hs{background:var(--track);border-radius:12px;padding:8px 10px 7px}
+.hs-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--muted)}
+.hs-top b{color:var(--text);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.hs-top b em{font-style:normal;font-size:9px;color:var(--muted);font-weight:600;margin-left:1px}
+.hs-bar{height:5px;border-radius:99px;background:color-mix(in srgb,var(--muted) 16%,transparent);overflow:hidden;margin:6px 0 4px}
+.hs-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+.hs-p{font-size:9px;color:var(--muted);opacity:.75}
+@media (min-width:900px){.hseg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 标签分布：图例加分钟数 */
+.donut .keys .kn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.donut .keys .km{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 日历：月份摘要 + 选中日期高亮 */
+.cal-head{display:flex;align-items:baseline;gap:8px;min-width:0}
+.cal-head small{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell[data-day]{cursor:pointer}
+.cell.sel{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--accent);z-index:1}
+/* 导出按钮行 */
+#v-stats .exp-grid .btn-ghost{font-size:11.5px;padding:9px 6px}
+
 </style>
 <script>
-window.APP_VERSION='2.5.3';
+window.APP_VERSION='2.5.4';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -4900,12 +4938,13 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
   <!-- ========== 分析 ========== -->
   <section class="view" id="v-stats">
     <div class="card kpi">
-      <div class="box"><div class="n" id="kTotal">0</div><div class="l">累计番茄 🍅</div></div>
-      <div class="box"><div class="n" id="kHours">0<em>小时</em></div><div class="l">累计专注时长</div></div>
+      <div class="box hi"><div class="n" id="kTotal">0</div><div class="l">累计番茄 🍅</div></div>
+      <div class="box hi"><div class="n" id="kHours">0<em>小时</em></div><div class="l">累计专注时长</div></div>
       <div class="box"><div class="n" id="kBest">0</div><div class="l">单日最高</div></div>
       <div class="box"><div class="n" id="kStreak">0<em>天</em></div><div class="l">最长连续</div></div>
       <div class="box"><div class="n" id="kAvg">0<em>分</em></div><div class="l">平均单次</div></div>
       <div class="box"><div class="n" id="kRate">0<em>%</em></div><div class="l">今日目标完成</div></div>
+      <div class="kpi-trend" id="kpiTrend"></div>
     </div>
 
     <div class="card share-entry">
@@ -4920,6 +4959,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
       <div class="sec-head" style="margin-bottom:2px"><h2>🕒 时段分布</h2><span id="bestHour">黄金时段 —</span></div>
       <div class="hours" id="hourBars"></div>
       <div class="h-axis"><span>0点</span><span>6点</span><span>12点</span><span>18点</span><span>24点</span></div>
+      <div class="hseg" id="hourSeg"></div>
     </div>
 
     <div class="card chart">
@@ -4933,7 +4973,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card cal">
-      <div class="cal-top"><b id="calTitle">2026年11月</b><div class="cal-nav"><button id="calPrev">‹</button><button id="calNext">›</button></div></div>
+      <div class="cal-top"><div class="cal-head"><b id="calTitle">2026年11月</b><small id="calSum">本月 0 天 · 0 分钟</small></div><div class="cal-nav"><button id="calPrev">‹</button><button id="calNext">›</button></div></div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="legend">少 <i></i><i></i><i></i><i></i> 多</div>
       <div class="day-detail" id="dayDetail">点一个日期，看看那天的专注记录 ✨</div>
@@ -4952,11 +4992,11 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     <div class="card chart">
       <div class="sec-head"><h2>📝 最近记录</h2><span id="logCount">0 条 · 点名称可编辑复盘</span></div>
       <div class="logs" id="logList"></div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:11px">
-        <button class="btn-ghost" id="copyWeek">复制周报</button>
-        <button class="btn-ghost" id="shareCard">分享我的成绩单 🖼️</button>
-        <button class="btn-ghost" id="exportCsv">导出 CSV</button>
-        <button class="btn-ghost" id="exportJson">备份 JSON</button>
+      <div class="exp-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:11px">
+        <button class="btn-ghost" id="copyWeek">📋 复制周报</button>
+        <button class="btn-ghost" id="shareCard">🖼️ 分享成绩单</button>
+        <button class="btn-ghost" id="exportCsv">📊 导出 CSV</button>
+        <button class="btn-ghost" id="exportJson">💾 备份 JSON</button>
       </div>
     </div>
   </section>
@@ -5125,7 +5165,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.3</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.4</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -6346,7 +6386,7 @@ function metrics(){
   const todayKey=dkey(new Date());
   const sig=_mCacheRev+'|'+DB.sessions.length+'|'+todayKey+'|'+S.goal+'|'+DB.owned.length+'|'+DB.tags.length+'|'+DB.tasks.length;
   if(_mCache&&_mCacheSig===sig) return _mCache;
-  const ss=DB.sessions, byDay={}, hour=new Array(24).fill(0), wd=new Array(7).fill(0),
+  const ss=DB.sessions, byDay={}, byDayMin={}, hour=new Array(24).fill(0), wd=new Array(7).fill(0),
         byTask={}, byName={}, byTag={}, tagHue={};
   let minutes=0,todayMin=0,early=0,late=0,best=0,named=0,reviewed=0,tagged=0;
   const sounds=DB.owned.filter(k=>k.indexOf('sound:')===0).length;
@@ -6357,6 +6397,7 @@ function metrics(){
     if(dk){
       if(dk===todayKey) todayMin+=m;
       byDay[dk]=(byDay[dk]||0)+1;
+      byDayMin[dk]=(byDayMin[dk]||0)+m;
     }
     const hr=hourOf(x); hour[hr]=(hour[hr]||0)+m;
     const ts=+x.ts;
@@ -6377,7 +6418,7 @@ function metrics(){
     if(run>maxStreak) maxStreak=run; prev=cur; });
   if(!days.length) maxStreak=0;
   const today=byDay[todayKey]||0;
-  const out={ total:ss.length, minutes:minutes, byDay:byDay, hour:hour, wd:wd, byTask:byTask, byName:byName,
+  const out={ total:ss.length, minutes:minutes, byDay:byDay, byDayMin:byDayMin, hour:hour, wd:wd, byTask:byTask, byName:byName,
     byTag:byTag, tagHue:tagHue, streak:streak, maxStreak:maxStreak, best:best, early:early, late:late,
     goalHit:today>=S.goal, doneTasks:DB.tasks.filter(t=>t.done).length, owned:DB.owned.length,
     named:named, reviewed:reviewed, tagged:tagged, sounds:sounds, today:today,
@@ -9158,7 +9199,15 @@ function renderTagLib(){
 }
 
 /* ========== 分析页 ========== */
-let calY,calM;
+let calY,calM,calSel='';
+function setHourHead(i){
+  const el=$('#bestHour'); if(!el) return;
+  if(i==null||i<0){ el.textContent='黄金时段 —'; el.classList.remove('picked'); return; }
+  const m=metrics(), v=m.hour[i]||0, hmax=Math.max.apply(null,m.hour);
+  const peak=m.total>0&&v===hmax;
+  el.textContent=(peak?'黄金时段 ':'')+pad(i)+':00 · '+v+' 分';
+  el.classList.toggle('picked',!peak);
+}
 function renderStats(){
   const m=metrics();
   $('#kTotal').textContent=m.total;
@@ -9170,34 +9219,86 @@ function renderStats(){
   const labels=['日','一','二','三','四','五','六'], days=[];
   let d=new Date(); d.setHours(0,0,0,0);
   for(let i=6;i>=0;i--){ const x=new Date(d); x.setDate(x.getDate()-i); days.push(x); }
-  const vals=days.map(x=>DB.sessions.filter(s=>s.day===dkey(x)).reduce((a,b)=>a+b.min,0));
+  const bdm=m.byDayMin||{};
+  const vals=days.map(x=>bdm[dkey(x)]||0);
+  let prevSum=0;
+  for(let i=0;i<7;i++){ const x=new Date(days[i]); x.setDate(x.getDate()-7); prevSum+=bdm[dkey(x)]||0; }
   const mx=Math.max(1,...vals),sum=vals.reduce((a,b)=>a+b,0);
-  $('#weekSum').textContent='共 '+sum+' 分钟'; $('#weekBars').classList.toggle('empty',sum===0);
-  $('#weekBars').innerHTML=days.map(function(x,i){
+  $('#weekSum').textContent=sum?('共 '+sum+' 分钟 · 日均 '+Math.round(sum/7)+' 分钟'):'共 0 分钟';
+  $('#weekBars').classList.toggle('empty',sum===0);
+  const wHtml=days.map(function(x,i){
     return '<div class="barcol'+(i===6?' today':'')+'"><span class="v">'+(vals[i]||'')+'</span><div class="b" style="height:'+Math.max(3,vals[i]/mx*88)+'%"></div><span class="d">'+(i===6?'今天':labels[x.getDay()])+'</span></div>';
   }).join('');
-  const hmx=Math.max(1,...m.hour);
-  $('#hourBars').innerHTML=m.hour.map(v=>'<i style="height:'+Math.max(2,v/hmx*100)+'%"></i>').join('');
-  const bi=m.hour.indexOf(Math.max(...m.hour));
-  $('#bestHour').textContent=m.total?('黄金时段 '+pad(bi)+':00'):'黄金时段 —';
+  _setHtmlKey($('#weekBars'),'w|'+sum+'|'+vals.join(','),wHtml);
+
+  /* KPI 趋势条：近 7 天 vs 再前 7 天 */
+  const trend=$('#kpiTrend');
+  if(trend){
+    let t;
+    if(!m.total) t='🌱 完成第一个番茄后，这里会出现你的专注趋势';
+    else if(!sum) t='💤 近 7 天还没有新记录，今天开始一个番茄吧';
+    else if(!prevSum) t='🔥 近 7 天已专注 <b>'+sum+'</b> 分钟，这是你的第一段专注旅程';
+    else {
+      const chg=Math.round((sum-prevSum)/prevSum*100);
+      const badge=chg>0?'<span class="up">▲ '+chg+'%</span>':(chg<0?'<span class="dn">▼ '+Math.abs(chg)+'%</span>':'<span class="flat">与上周持平</span>');
+      t='📈 近 7 天 <b>'+sum+'</b> 分钟 · 上周 '+prevSum+' 分钟 '+badge;
+    }
+    if(trend._last!==t){ trend.innerHTML=t; trend._last=t; }
+  }
+
+  /* 时段分布：最高时段高亮 + 点击查看任意小时 */
+  const hmx=Math.max(1,...m.hour), hpeak=Math.max(...m.hour);
+  const hHtml=m.hour.map((v,i)=>'<i'+(hpeak>0&&v===hpeak?' class="on"':'')+' data-h="'+i+'" style="height:'+Math.max(2,v/hmx*100)+'%" title="'+pad(i)+':00–'+pad((i+1)%24)+':00 · '+v+' 分钟"></i>').join('');
+  _setHtmlKey($('#hourBars'),'h|'+hpeak+'|'+m.hour.join(','),hHtml);
+  setHourHead(m.total?m.hour.indexOf(hpeak):-1);
+  const hb=$('#hourBars');
+  if(hb&&!hb._pickBound){ hb._pickBound=1; hb.addEventListener('click',function(e){ const t=e.target&&e.target.closest?e.target.closest('i[data-h]'):null; if(t) setHourHead(+t.dataset.h); }); }
+  const hourSeg=$('#hourSeg');
+  if(hourSeg){
+    if(!m.total){ hourSeg.style.display='none'; hourSeg.innerHTML=''; hourSeg._htmlKey=''; }
+    else {
+      hourSeg.style.display='';
+      const defs=[['🌅','清晨','0–6 时'],['☀️','上午','6–12 时'],['🌇','下午','12–18 时'],['🌙','晚上','18–24 时']];
+      const segs=defs.map(function(x,i){ let s=0; for(let k=i*6;k<i*6+6;k++) s+=m.hour[k]; return {e:x[0],n:x[1],a:x[2],s:s}; });
+      const segTot=segs.reduce((a,b)=>a+b.s,0)||1;
+      const segHtml=segs.map(function(g){ const p=Math.round(g.s/segTot*100);
+        return '<div class="hs"><div class="hs-top"><span>'+g.e+' '+g.n+'</span><b>'+g.s+'<em>分</em></b></div><div class="hs-bar"><i style="width:'+(g.s?Math.max(4,p):0)+'%"></i></div><div class="hs-p">'+g.a+' · '+p+'%</div></div>';
+      }).join('');
+      _setHtmlKey(hourSeg,'s|'+segs.map(g=>g.s).join(','),segHtml);
+    }
+  }
+
+  /* 星期节奏 */
   const wmx=Math.max(1,...m.wd), wi=m.wd.indexOf(Math.max(...m.wd));
-  $('#bestWeekday').textContent=m.total?('最高效 周'+labels[wi]):'最爱 —';
+  const wsum=m.wd.reduce((a,b)=>a+b,0);
+  $('#bestWeekday').textContent=m.total?('最高效 周'+labels[wi]+(wsum?' · 占 '+Math.round(m.wd[wi]/wsum*100)+'%':'')):'最爱 —';
   $('#weekdayBars').classList.toggle('empty',!m.total);
-  $('#weekdayBars').innerHTML=m.wd.map(function(v,i){
+  const wdHtml=m.wd.map(function(v,i){
     return '<div class="barcol'+(i===new Date().getDay()?' today':'')+'"><span class="v">'+(v||'')+'</span><div class="b" style="height:'+Math.max(3,v/wmx*80)+'%"></div><span class="d">'+labels[i]+'</span></div>';
   }).join('');
+  _setHtmlKey($('#weekdayBars'),'d|'+wsum+'|'+m.wd.join(','),wdHtml);
+
   renderDonut(m); renderCal(m);
-  $('#nameRank').innerHTML=rankHTML(m.byName,'还没有自定义名称，去专注页起一个 ✏️');
-  $('#rankList').innerHTML=rankHTML(m.byTask,'完成几个番茄后，这里会显示任务投入 ✨');
+  const nameHtml=rankHTML(m.byName,'还没有自定义名称，去专注页起一个 ✏️');
+  _setHtmlKey($('#nameRank'),'n|'+nameHtml,nameHtml);
+  const taskHtml=rankHTML(m.byTask,'完成几个番茄后，这里会显示任务投入 ✨');
+  _setHtmlKey($('#rankList'),'t|'+taskHtml,taskHtml);
+
   const recent=DB.sessions.slice(-14).reverse();
-  $('#logCount').textContent=DB.sessions.length+' 条 · 点名称可编辑复盘';
-  $('#logList').innerHTML=recent.length?recent.map(function(s){
-    const dt=new Date(s.ts);
-    return '<div class="log"><span class="t">'+pad(dt.getMonth()+1)+'/'+pad(dt.getDate())+' '+pad(dt.getHours())+':'+pad(dt.getMinutes())+'</span>'+
+  const tk=dkey(new Date()), yk=dkey(new Date(Date.now()-86400000));
+  $('#logCount').textContent=DB.sessions.length+' 条 · 点 ✏️ 编辑复盘';
+  const logHtml=recent.length?recent.map(function(s){
+    const dt=new Date(s.ts), dk2=dkey(dt);
+    const dl=dk2===tk?'今天':(dk2===yk?'昨天':pad(dt.getMonth()+1)+'/'+pad(dt.getDate()));
+    return '<div class="log"><span class="t">'+dl+' '+pad(dt.getHours())+':'+pad(dt.getMinutes())+'</span>'+
       '<span class="x" data-id="'+s.id+'">'+esc(s.name||'自由专注')+(s.tag?'<span class="lb">'+esc(s.tag)+'</span>':'')+(s.review?' <span style="color:var(--accent)">📝</span>':'')+'</span>'+
       '<span class="m">+'+s.min+'分</span><button class="ed" data-edit="'+s.id+'">✏️</button></div>';
   }).join(''):'<div class="empty">还没有记录，去完成第一个番茄吧 🍅</div>';
-  $$('#logList [data-edit]').forEach(b=>b.onclick=()=>openLogEditor(b.dataset.edit));
+  const _ll=$('#logList');
+  if(_ll){
+    _setHtmlKey(_ll,'l|'+logHtml,logHtml);
+    if(_ll._edBound!==logHtml){ _ll._edBound=logHtml; $$('#logList [data-edit]').forEach(b=>b.onclick=()=>openLogEditor(b.dataset.edit)); }
+  }
 }
 function rankHTML(obj,empty){
   const arr=Object.keys(obj).map(k=>({k:k,v:obj[k]})).sort((a,b)=>b.v-a.v).slice(0,5);
@@ -9205,31 +9306,48 @@ function rankHTML(obj,empty){
   const mx=Math.max(1,...arr.map(x=>x.v));
   return arr.map(x=>'<div class="r"><span class="nm" title="'+esc(x.k)+'">'+esc(x.k)+'</span><div class="tr"><i style="width:'+(x.v/mx*100)+'%"></i></div><span class="vv">'+x.v+'</span></div>').join('');
 }
+const DONUT_PAL=[206,24,152,272,330,48];
 function renderDonut(m){
-  const arr=Object.keys(m.byTag).map(k=>({k:k,v:m.byTag[k],h:m.tagHue[k]!=null?m.tagHue[k]:30})).sort((a,b)=>b.v-a.v).slice(0,6);
+  const arr=Object.keys(m.byTag).map(k=>({k:k,v:m.byTag[k]})).sort((a,b)=>b.v-a.v).slice(0,6);
   const total=arr.reduce((a,b)=>a+b.v,0);
-  if(!total){ $('#donut').style.background='var(--track)'; $('#donutLabel').innerHTML='暂无<br>数据'; $('#donutKeys').innerHTML='<div>完成专注后显示标签占比</div>'; return; }
-  let acc=0,parts=[];
-  arr.forEach(function(x){ const p=x.v/total*100;
-    parts.push('hsl('+x.h+' 68% 58%) '+acc.toFixed(1)+'% '+(acc+p).toFixed(1)+'%'); acc+=p; });
-  $('#donut').style.background='conic-gradient('+parts.join(',')+')';
-  $('#donutLabel').innerHTML='共<br>'+total+' 分';
-  $('#donutKeys').innerHTML=arr.map(x=>'<div><i style="background:hsl('+x.h+' 68% 58%)"></i>'+esc(x.k)+'<b>'+Math.round(x.v/total*100)+'%</b></div>').join('');
+  if(!total){
+    $('#donut').style.background='var(--track)'; $('#donut')._bg='';
+    $('#donutLabel').innerHTML='暂无<br>数据';
+    _setHtmlKey($('#donutKeys'),'k|e','<div class="empty">完成专注后显示标签占比</div>');
+    return;
+  }
+  let acc=0; const parts=[];
+  arr.forEach(function(x,i){
+    const p=x.v/total*100, hh=DONUT_PAL[i%DONUT_PAL.length];
+    x.col='hsl('+hh+' 68% 58%)';
+    parts.push(x.col+' '+acc.toFixed(1)+'% '+(acc+p).toFixed(1)+'%'); acc+=p;
+  });
+  const bg='conic-gradient('+parts.join(',')+')', dc=$('#donut');
+  if(dc._bg!==bg){ dc.style.background=bg; dc._bg=bg; }
+  _setHtmlKey($('#donutLabel'),'d|'+total,'共<br>'+total+' 分');
+  const keysHtml=arr.map(x=>'<div><i style="background:'+x.col+'"></i><span class="kn">'+esc(x.k)+'</span><span class="km">'+x.v+' 分</span><b>'+Math.round(x.v/total*100)+'%</b></div>').join('');
+  _setHtmlKey($('#donutKeys'),'k|'+keysHtml,keysHtml);
 }
 function renderCal(m){
   $('#calTitle').textContent=calY+'年'+(calM+1)+'月';
   const first=new Date(calY,calM,1).getDay(),dim=new Date(calY,calM+1,0).getDate();
+  const prefix=calY+'-'+pad(calM+1), bdm=m.byDayMin||{};
+  let cmDays=0,cmMins=0;
+  for(let d=1;d<=dim;d++){ const v=bdm[prefix+'-'+pad(d)]||0; if(v){ cmDays++; cmMins+=v; } }
+  const cs=$('#calSum'); if(cs){ const t='本月 '+cmDays+' 天 · '+cmMins+' 分钟'; if(cs.textContent!==t) cs.textContent=t; }
   let html=['日','一','二','三','四','五','六'].map(x=>'<div class="wd">'+x+'</div>').join('');
   for(let i=0;i<first;i++) html+='<div class="cell blank"></div>';
   const tk=dkey(new Date());
   for(let d=1;d<=dim;d++){
-    const k=calY+'-'+pad(calM+1)+'-'+pad(d),n=m.byDay[k]||0;
+    const k=prefix+'-'+pad(d),n=m.byDay[k]||0,mn=bdm[k]||0;
     const lv=n===0?0:(n<=1?1:(n<=3?2:(n<=6?3:4)));
-    html+='<div class="cell '+(lv?'l'+lv:'')+(k===tk?' today':'')+'" data-day="'+k+'">'+d+'</div>';
+    html+='<div class="cell '+(lv?'l'+lv:'')+(k===tk?' today':'')+(k===calSel?' sel':'')+'" data-day="'+k+'" title="'+d+'日 · '+(mn?mn+' 分钟 · ':'')+n+' 个番茄">'+d+'</div>';
   }
-  $('#calGrid').innerHTML=html;
+  _setHtmlKey($('#calGrid'),'g|'+html,html);
   $$('#calGrid .cell[data-day]').forEach(function(c){
     c.onclick=function(){
+      calSel=c.dataset.day;
+      $$('#calGrid .cell[data-day]').forEach(x=>x.classList.toggle('sel',x===c));
       const k=c.dataset.day,ss=DB.sessions.filter(x=>x.day===k),mins=ss.reduce((a,b)=>a+b.min,0);
       $('#dayDetail').innerHTML=ss.length
         ? '<b>'+k+'</b> · '+ss.length+' 个番茄 / '+mins+' 分钟<br>'+ss.slice(0,5).map(x=>'· '+pad(new Date(x.ts).getHours())+':'+pad(new Date(x.ts).getMinutes())+' '+esc(x.name||'自由专注')+(x.tag?' ['+esc(x.tag)+']':'')+' ('+x.min+'分)').join('<br>')
@@ -9366,7 +9484,8 @@ function renderGarden(){
   renderGardenAlbum(total);
   const _sig=[total,m.today,m.minutes,gardenSeasonKey(),gardenTod(),S.gardenNight?1:0,gardenWatered()?1:0,(+S.gardenCare||0),(typeof own==='function'&&own('feat:year'))?1:0].join('|');
   const _svgEl=document.getElementById('treeSvg');
-  if(window._gardenSig===_sig&&_svgEl&&_svgEl.firstChild) return;
+  const _treeDirty=(window._gardenSig!==_sig||!_svgEl||!_svgEl.firstChild);
+  if(_treeDirty){
   window._gardenSig=_sig;
   let si=0; STAGES.forEach(function(s,i){ if(total>=s.t) si=i; });
   const stage=STAGES[si],next=STAGES[si+1];
@@ -9586,11 +9705,11 @@ function renderGarden(){
     const nb=$('#gardenNightBtn'); if(nb){ nb.textContent=S.gardenNight?'☀️ 白天':'🌙 夜景'; nb.classList.toggle('on',!!S.gardenNight); }
   }
   const gb=$('#gardenBubble'); if(gb&&!gb.textContent) gb.textContent='';
-  const _gv=document.getElementById('v-garden');
-  if(_gv&&!_gv.classList.contains('active')) return;
+  }
+  /* 下方年度/挑战/时间线与大树 SVG 缓存解耦：各自做 DOM 内容 diff，任何调用路径都不会漏画 */
   const year=new Date().getFullYear(),wrap=$('#yearGrid');
   if(!own('feat:year')){
-    wrap.innerHTML=''; $('#yearSum').textContent='未解锁';
+    wrap.innerHTML=''; wrap._lastHtml=''; _setText($('#yearSum'),'未解锁');
     wrap.outerHTML='<div id="yearGrid" class="locked" style="text-align:center;padding:18px 0;color:var(--muted);font-size:12px">🔒 年度足迹还没解锁<br><button class="btn-main" id="unlockYear" style="margin-top:10px;width:auto;padding:9px 18px">去市场看看</button></div>';
     $('#unlockYear').onclick=function(){ goView('shop'); renderShop('feat'); };
     renderChallenges(m); renderTimeline(m); return;
@@ -9610,22 +9729,27 @@ function renderGarden(){
     cur.setDate(cur.getDate()+1);
   }
   while(cells.length%7) cells.push('<i class="blank"></i>');
-  document.getElementById('yearGrid').innerHTML=cells.join('');
-  $('#yearSum').textContent='今年 '+activeDays+' 天有专注';
-  requestAnimationFrame(function(){
-    const w=document.querySelector('.yearwrap');
-    if(w) w.scrollLeft=w.scrollWidth;
-  });
+  const yEl=document.getElementById('yearGrid'), yHtml=cells.join('');
+  _setText($('#yearSum'),'今年 '+activeDays+' 天有专注');
+  if(yEl._lastHtml!==yHtml){
+    yEl._lastHtml=yHtml; yEl.innerHTML=yHtml;
+    requestAnimationFrame(function(){
+      const w=document.querySelector('.yearwrap');
+      if(w) w.scrollLeft=w.scrollWidth;
+    });
+  }
   renderChallenges(m); renderTimeline(m);
 }
 function renderChallenges(m){
-  $('#chalCount').textContent=DB.challenges.length+' / '+CHALLENGES.length;
-  $('#chalList').innerHTML=CHALLENGES.map(function(c){
+  _setText($('#chalCount'),DB.challenges.length+' / '+CHALLENGES.length);
+  const list=$('#chalList'); if(!list) return;
+  const html=CHALLENGES.map(function(c){
     const v=m[c.k]||0,done=DB.challenges.indexOf(c.id)>=0||v>=c.t;
     return '<div class="c'+(done?' done':'')+'"><span class="e">'+c.e+'</span><div class="info"><div class="n">'+c.n+(done?' ✅':'')+'</div>'+
       '<div class="tr"><i style="width:'+clamp(v/c.t*100,0,100)+'%"></i></div></div>'+
       '<span class="v">'+Math.min(v,c.t)+' / '+c.t+' · +'+c.rew+'🍅</span></div>';
   }).join('');
+  if(list._lastHtml!==html){ list.innerHTML=html; list._lastHtml=html; }
 }
 function renderTimeline(m){
   const ms=[
@@ -9637,21 +9761,24 @@ function renderTimeline(m){
     {e:'💯',n:'100 个番茄',v:100,k:'total'},
     {e:'🔥',n:'连续 7 天',v:7,k:'maxStreak'}
   ];
-  $('#timeline').innerHTML=ms.map(function(x){
+  const tl=$('#timeline'); if(!tl) return;
+  const ss=DB.sessions||[], cum=new Array(ss.length+1); cum[0]=0;
+  for(let i=0;i<ss.length;i++) cum[i+1]=cum[i]+(+ss[i].min||0);
+  const html=ms.map(function(x){
     const ok=m[x.k]>=x.v;
     let when='';
     if(ok){
-      const ss=DB.sessions;
       const hit=ss.find(function(s,i){
         if(x.k==='total') return i+1>=x.v;
-        if(x.k==='minutes') return ss.slice(0,i+1).reduce((a,b)=>a+b.min,0)>=x.v;
+        if(x.k==='minutes') return cum[i+1]>=x.v;
         return false;
       });
-      when=hit?dkey(new Date(hit.ts)):(x.k==='maxStreak'?'已达成':'已达成');
+      when=hit?dkey(new Date(hit.ts)):'已达成';
     }
     return '<div class="log"><span style="font-size:15px">'+x.e+'</span><span class="x">'+x.n+'</span>'+
       '<span class="m">'+(ok?when:'未达成')+'</span></div>';
   }).join('');
+  if(tl._lastHtml!==html){ tl.innerHTML=html; tl._lastHtml=html; }
 }
 
 /* ========== 市场 ========== */
@@ -10324,7 +10451,7 @@ function ensureV22Dom(){
     entry.innerHTML='<div class="se-txt"><b>📤 导出分享</b><small>生成一张漂亮成绩单，告诉朋友你已经专注了多久</small></div><button class="btn-main" id="shareEntryBtn">生成分享图</button>';
     const kpi=stats.querySelector('.kpi'); if(kpi&&kpi.parentNode===stats) stats.insertBefore(entry,kpi.nextSibling); else stats.insertBefore(entry,stats.firstChild);
   }
-  const sc=$('#shareCard'); if(sc&&sc.textContent.indexOf('分享我的成绩单')<0) sc.textContent='分享我的成绩单 🖼️';
+  const sc=$('#shareCard'); if(sc&&!sc._iconSet){ sc.textContent='🖼️ 分享成绩单'; sc._iconSet=1; }
   // 旧壳层缺分享绑定时由这里兜底（新版壳层走下方统一绑定）
   if($('#shareBtn')&&!$('#shareBtn').onclick) $('#shareBtn').onclick=shareCard;
   if($('#shareEntryBtn')&&!$('#shareEntryBtn').onclick) $('#shareEntryBtn').onclick=shareCard;
@@ -14213,7 +14340,7 @@ function initAppIconSettings(){
   const c=document.createElement('div'); c.className='card tight icon-card'; c.id='iconCard';
   let grid='';
   APP_ICONS.forEach(function(it){
-    grid+='<button type="button" class="icopt" data-id="'+it.id+'"><span class="icopt-img"><img src="'+appIconSrc(it)+'" alt="'+it.name+'"></span><b>'+it.name+'</b><small>'+it.hint+'</small></button>';
+    grid+='<button type="button" class="icopt" data-id="'+it.id+'"><span class="icopt-img"><img src="'+appIconSrc(it)+'" alt="'+it.name+'" loading="lazy" decoding="async"></span><b>'+it.name+'</b><small>'+it.hint+'</small></button>';
   });
   c.innerHTML='<div class="sec-head"><h2>🖼️ 软件图标</h2><span class="intr-sub">'+(plat==='android'?'Android 桌面图标':plat==='ios'?'iOS 主屏图标':plat==='desktop'?'桌面 Dock / 任务栏':'网页预览')+'</span></div>'+
     '<div class="tiny muted cloud-note" id="icNote"></div>'+
@@ -16471,7 +16598,7 @@ function refreshStudyUI(){
   $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
   bootQuiet=true; var _bootAch=checkAch(true); bootQuiet=false;
   if(_bootAch&&_bootAch.coins>0){ setTimeout(function(){ toast('🎁 补发成就/挑战奖励 +'+_bootAch.coins+' 🍅（已计入余额）'); },700); }
-  try{ setupHuePicker(); deskStatsLayout(); }catch(e){}
+  try{ initWidgetSettings(); setupHuePicker(); initAppIconSettings(); deskStatsLayout(); }catch(e){}
   polishInit();
   patchInit();
   calmInit();
@@ -16520,7 +16647,6 @@ function refreshStudyUI(){
   /* 首屏就绪后再预热隐藏页面的重组件：不阻塞首屏交互，切过去时又是现成的 */
   setTimeout(function(){
     try{
-      initWidgetSettings(); initAppIconSettings();
       replaceSoundImport(); renderIntrStats();
       const sv=document.getElementById('v-study');
       if(sv&&!sv.classList.contains('active')&&!studyState.open) renderStudyLobby();
