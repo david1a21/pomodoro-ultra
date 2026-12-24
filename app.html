@@ -4752,7 +4752,7 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
 
 </style>
 <script>
-window.APP_VERSION='2.5.2';
+window.APP_VERSION='2.5.3';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5125,7 +5125,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.2</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.3</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -5248,6 +5248,7 @@ function load(){
   b.settings=Object.assign({},DEFAULTS,b.settings||{});
   b.now=Object.assign({name:'',tag:'',intent:''},b.now||{});
   if(!Array.isArray(b.sessions)) b.sessions=[];
+  _normAllSessions(b.sessions);
   if(!Array.isArray(b.tasks)) b.tasks=[];
   if(!Array.isArray(b.modes)) b.modes=[];
   b.owned=(Array.isArray(b.owned)?b.owned:EMPTY.owned).slice();
@@ -6316,6 +6317,29 @@ const CHALLENGES=[
 ];
 
 /* ========== 指标 ========== */
+function dayKeyOf(x){
+  if(!x) return '';
+  const d=String(x.day||'');
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  const ts=+x.ts;
+  if(ts>0){ const dt=new Date(ts); if(!isNaN(dt.getTime())) return dkey(dt); }
+  if(d){ const t=Date.parse(d.replace(/\//g,'-')); if(isFinite(t)) return dkey(new Date(t)); }
+  return '';
+}
+function hourOf(x){
+  let h=+((x&&x.hour)!=null?x.hour:NaN);
+  if(!isNaN(h)&&h>=0&&h<=23) return Math.floor(h);
+  const ts=+((x&&x.ts)||0), dt=ts>0?new Date(ts):null;
+  return dt&&!isNaN(dt.getTime())?dt.getHours():0;
+}
+function _normAllSessions(list){
+  if(!Array.isArray(list)) return;
+  list.forEach(function(x){
+    if(!x) return;
+    const dk=dayKeyOf(x); if(dk) x.day=dk;
+    x.hour=hourOf(x);
+  });
+}
 let _mCache=null,_mCacheSig='',_mArrRef=null;
 function metrics(){
   if(_mArrRef!==DB.sessions){ _mArrRef=DB.sessions; _mCacheRev++; }
@@ -6328,12 +6352,15 @@ function metrics(){
   const sounds=DB.owned.filter(k=>k.indexOf('sound:')===0).length;
   DB.tags.forEach(t=>tagHue[t.n]=t.h);
   ss.forEach(function(x){
-    const m=x.min||0;
+    const m=x.min||0, dk=dayKeyOf(x);
     minutes+=m;
-    if(x.day===todayKey) todayMin+=m;
-    byDay[x.day]=(byDay[x.day]||0)+1;
-    hour[x.hour]=(hour[x.hour]||0)+m;
-    const dt=new Date(x.ts); wd[dt.getDay()]+=m;
+    if(dk){
+      if(dk===todayKey) todayMin+=m;
+      byDay[dk]=(byDay[dk]||0)+1;
+    }
+    const hr=hourOf(x); hour[hr]=(hour[hr]||0)+m;
+    const ts=+x.ts;
+    if(ts>0){ const dt=new Date(ts); if(!isNaN(dt.getTime())) wd[dt.getDay()]+=m; }
     if(x.hour<8) early++; if(x.hour>=22) late++;
     const tk=x.task||'未绑定任务'; byTask[tk]=(byTask[tk]||0)+m;
     const nm=x.name||'自由专注'; byName[nm]=(byName[nm]||0)+m;
@@ -9322,16 +9349,21 @@ function gardenPoke(kind,ev){
 }
 function renderGardenAlbum(total){
  const grid=$('#gardenAlbum'); if(!grid) return;
+ total=+total;
+ if(!isFinite(total)||total<0){ try{ total=metrics().total||0; }catch(e){ total=0; } }
+ total=Math.floor(total);
  const unlocked=GARDEN_VISITORS.filter(function(v){ return total>=v.at; }).length;
- const meta=$('#gardenAlbumMeta');
- if(meta) meta.textContent='已遇见 '+unlocked+' / '+GARDEN_VISITORS.length+' · 浇水 '+(+S.gardenCare||0)+' 天';
- grid.innerHTML=GARDEN_VISITORS.map(function(v){
+ const meta=$('#gardenAlbumMeta'), mtxt='已遇见 '+unlocked+' / '+GARDEN_VISITORS.length+' · 浇水 '+(+S.gardenCare||0)+' 天';
+ if(meta&&meta.textContent!==mtxt) meta.textContent=mtxt;
+ const html=GARDEN_VISITORS.map(function(v){
    const ok=total>=v.at;
    return '<button type="button" class="ga-item '+(ok?'on':'lock')+'" data-v="'+v.id+'"><span class="ga-e">'+(ok?v.e:'❔')+'</span><span class="ga-n">'+(ok?v.n:'？？？')+'</span><span class="ga-d">'+(ok?v.desc:('再完成 '+(v.at-total)+' 个番茄来访'))+'</span></button>';
  }).join('');
+ if(grid._albumHtml!==html){ grid.innerHTML=html; grid._albumHtml=html; }
 }
 function renderGarden(){
   const m=metrics(),total=m.total;
+  renderGardenAlbum(total);
   const _sig=[total,m.today,m.minutes,gardenSeasonKey(),gardenTod(),S.gardenNight?1:0,gardenWatered()?1:0,(+S.gardenCare||0),(typeof own==='function'&&own('feat:year'))?1:0].join('|');
   const _svgEl=document.getElementById('treeSvg');
   if(window._gardenSig===_sig&&_svgEl&&_svgEl.firstChild) return;
@@ -9553,7 +9585,6 @@ function renderGarden(){
     const wb=$('#gardenWaterBtn'); if(wb){ wb.textContent=watered?'💧 已浇水':'💧 浇水'; wb.classList.toggle('done',watered); }
     const nb=$('#gardenNightBtn'); if(nb){ nb.textContent=S.gardenNight?'☀️ 白天':'🌙 夜景'; nb.classList.toggle('on',!!S.gardenNight); }
   }
-  renderGardenAlbum(total);
   const gb=$('#gardenBubble'); if(gb&&!gb.textContent) gb.textContent='';
   const _gv=document.getElementById('v-garden');
   if(_gv&&!_gv.classList.contains('active')) return;
@@ -13270,7 +13301,6 @@ function refreshAllUI(){
   R(function(){ renderStats(); });
   R(function(){ if(typeof renderIntrStats==='function') renderIntrStats(); });
   R(function(){ renderGarden(); });
-  R(function(){ if(typeof renderGardenAlbum==='function') renderGardenAlbum(); });
   R(function(){ if(typeof refreshStudyUI==='function') refreshStudyUI(); });
   R(function(){ renderShop(); });
   R(function(){ renderMe(); });
@@ -13511,6 +13541,7 @@ const UserSync=(function(){
     const keep={syncUser:S.syncUser,syncPass:S.syncPass,syncPath:S.syncPath,syncAuto:S.syncAuto,syncMin:S.syncMin,
       acctEmail:S.acctEmail,acctRev:S.acctRev};
     Object.keys(db).forEach(function(k){ if(k!=='settings') DB[k]=db[k]; });
+    _normAllSessions(DB.sessions);
     DB.settings=Object.assign({},db.settings,keep);
     DB.settings=Object.assign({},DEFAULTS,DB.settings,keep);
     useSettings();
@@ -16522,7 +16553,7 @@ try{
         if(!it||!it.id) return;
         var id=String(it.id); if(seen[id]) return; seen[id]=1;
         var ts=+it.ts||nowTs;
-        var d=it.day?String(it.day):dkey(new Date(ts));
+        var d=(it.day&&/^\d{4}-\d{2}-\d{2}$/.test(String(it.day)))?String(it.day):dkey(new Date(ts));
         DB.sessions.push({
           id:id, day:d, hour:(+it.hour||0), ts:ts, min:Math.max(1,Math.round(+it.min||S.focus||25)),
           mode:'focus', modeName:String(it.modeName||'专注'), name:String(it.name||''),
