@@ -5077,14 +5077,8 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);
 }
 #v-focus #timerCard .now-name:empty{display:none}
-#v-focus #timerCard .goalbar{
-  width:152px;height:4px;margin-top:12px;border-radius:99px;opacity:1;
-  background:color-mix(in srgb,var(--text) 9%,transparent);
-}
-#v-focus #timerCard .goalbar i{
-  background:linear-gradient(90deg,var(--accent),var(--accent2));
-  box-shadow:0 0 8px var(--glow);
-}
+/* v2.6.0：时间下方的小进度条没有实际作用，隐藏（节点保留，统计脚本仍可写入） */
+#v-focus #timerCard .goalbar{display:none!important}
 #v-focus #timerCard .controls{gap:20px;margin-top:4px}
 #v-focus #timerCard .side{
   width:48px;height:48px;border-radius:50%;
@@ -5213,9 +5207,195 @@ body.study-open #v-focus *,body.study-open .amb-scene *,body.aw-fs-open .amb-sce
   #v-focus .fold .tasks>.divider,
   #v-focus .fold .tasks>.row.tiny{display:none}
 }
+/* ============================================================
+   v2.6.0 · 市场（商店）页视觉重做 · 全皮肤同步
+   1) 钱包主卡：余额大数字 + 每日奖励白色胶囊键 + 图鉴进度条
+   2) 分类条：轻量胶囊分段，选中走主题渐变
+   3) 商品卡：大预览块 + 玻璃质感稀有度角标 + 渐变/柔色操作键
+   4) 「怎么赚番茄」：图标行式清单 + 右侧奖励胶囊
+   只作用于 #v-shop，不改逻辑；颜色全部走主题变量，classic / hybrid / skeuo 通用。
+   ============================================================ */
+
+/* —— 1) 钱包主卡 —— */
+#v-shop .wallet{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0;
+  padding:18px 18px 16px;border-radius:28px;color:var(--on);
+  background:
+    radial-gradient(120% 95% at 100% 0%, rgba(255,255,255,.26) 0%, transparent 56%),
+    linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  box-shadow:0 20px 40px -22px var(--glow), inset 0 1px 0 rgba(255,255,255,.3);
+}
+:root[data-skin="skeuo"] #v-shop .wallet{border-radius:26px}
+#v-shop .wallet::before{
+  content:"";position:absolute;right:-36px;top:-52px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.2) 0%, transparent 68%);
+  pointer-events:none;
+}
+#v-shop .wallet::after{
+  content:"🍅";position:absolute;right:-14px;top:50%;transform:translateY(-52%) rotate(-14deg);
+  font-size:122px;line-height:1;opacity:.15;pointer-events:none;
+}
+#v-shop .wallet .w-left,
+#v-shop .wallet .w-right{position:relative;z-index:1}
+#v-shop .wallet .l{font-size:11px;font-weight:700;letter-spacing:2px;opacity:.86}
+#v-shop .wallet .w-main{display:flex;align-items:baseline;gap:6px;margin-top:3px}
+#v-shop .wallet .n{font-size:46px;font-weight:850;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 6px 18px rgba(0,0,0,.16)}
+#v-shop .wallet .w-unit{font-size:18px;line-height:1;opacity:.9;transform:translateY(-2px)}
+#v-shop .wallet .s{font-size:10.5px;opacity:.85;margin-top:3px;letter-spacing:.2px}
+#v-shop .wallet .earn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;align-self:flex-start;
+  position:static;right:auto;top:auto;transform:none;
+  margin:13px 0 0;padding:9px 15px;border-radius:999px;flex:none;
+  background:rgba(255,255,255,.95)!important;color:var(--accent)!important;
+  border:0!important;font-size:11.5px;font-weight:800;letter-spacing:.2px;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.32)!important;
+  transition:transform .2s ease,filter .2s ease;
+}
+#v-shop .wallet .earn:hover{filter:brightness(1.04)}
+#v-shop .wallet .earn:active{transform:scale(.96)}
+#v-shop .wallet .earn.done{
+  background:rgba(255,255,255,.18)!important;color:#fff!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important;
+}
+#v-shop .wallet .w-prog{margin-top:14px}
+#v-shop .wallet .w-prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:10px;font-weight:650;letter-spacing:.4px;opacity:.9}
+#v-shop .wallet .w-prog-top b{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+#v-shop .wallet .w-prog-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden}
+#v-shop .wallet .w-prog-bar i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.96);box-shadow:0 0 10px rgba(255,255,255,.55);transition:width .6s cubic-bezier(.22,.9,.3,1)}
+
+/* —— 2) 分类条 —— */
+#v-shop .cats{gap:7px;padding:2px;margin:0 -2px}
+#v-shop .cats .cat{
+  padding:8px 13px;border-radius:999px;font-size:12px;font-weight:650;letter-spacing:.1px;
+  background:color-mix(in srgb,var(--track) 74%,transparent);border:1px solid transparent;
+  color:var(--muted);transition:background .22s,color .22s,box-shadow .22s,transform .18s;
+}
+#v-shop .cats .cat:hover{color:var(--text);background:var(--track)}
+#v-shop .cats .cat.on{
+  color:var(--on);font-weight:750;border-color:transparent;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 16px -8px var(--glow);
+}
+#v-shop .cats .cat:active{transform:scale(.96)}
+
+/* —— 3) 筛选条 —— */
+#v-shop .shopbar{padding:0 3px;margin-top:1px}
+#v-shop .shopbar .cnt{font-size:10.5px;font-weight:600;letter-spacing:.2px;color:var(--muted);opacity:.9}
+#v-shop .shopbar .seg2{padding:3px;gap:2px;border-radius:999px;background:color-mix(in srgb,var(--track) 78%,transparent)}
+#v-shop .shopbar .seg2 button{padding:5px 13px;border-radius:999px;font-size:10.5px;font-weight:650;color:var(--muted);transition:all .22s}
+#v-shop .shopbar .seg2 button.on{background:var(--card2);color:var(--accent);font-weight:750;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+
+/* —— 4) 商品卡 —— */
+#v-shop .goods{gap:12px}
+#v-shop .good{
+  display:flex;flex-direction:column;padding:9px 9px 11px;border-radius:24px;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(40,30,20,.03),0 10px 22px -16px rgba(20,14,8,.4);
+  transition:transform .25s cubic-bezier(.22,.9,.3,1),border-color .25s,box-shadow .25s;
+}
+#v-shop .good:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 34%,var(--line));box-shadow:0 18px 30px -18px var(--glow)}
+#v-shop .good:active{transform:scale(.985)}
+#v-shop .good .prev{
+  height:94px;border-radius:18px;margin-bottom:10px;font-size:40px;line-height:1;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,var(--card2)),color-mix(in srgb,var(--accent) 5%,var(--card2)));
+  box-shadow:inset 0 0 0 1px rgba(40,32,24,.05),inset 0 1px 0 rgba(255,255,255,.22);
+  filter:saturate(1.02);
+}
+#v-shop .good .prev.pet-prev svg{width:62px;height:62px}
+#v-shop .good .prev .pv-none{font-size:23px;font-weight:800;letter-spacing:1px;color:rgba(70,62,80,.42)}
+#v-shop .good .rare{
+  top:15px;right:15px;padding:3px 8px 3px 9px;border-radius:999px;
+  font-size:9px;font-weight:750;letter-spacing:.6px;line-height:1.45;
+  background:rgba(20,16,28,.52);color:#fff;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 0 0 .5px rgba(255,255,255,.22);
+}
+#v-shop .good .rare[data-r="常见"]{color:#c9f3dd}
+#v-shop .good .rare[data-r="罕见"]{color:#c6e2ff}
+#v-shop .good .rare[data-r="稀有"]{color:#e6c8ff}
+#v-shop .good .rare[data-r="传说"]{color:#ffe08a}
+#v-shop .good .nm{font-size:14px;font-weight:800;letter-spacing:-.1px;line-height:1.35;padding:0 3px}
+#v-shop .good .ds{
+  font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px;padding:0 3px;min-height:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+#v-shop .good .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:10px 1px 0;gap:6px;min-height:31px}
+#v-shop .good .ft .price{font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.2px;padding-left:4px;white-space:nowrap}
+#v-shop .act{
+  padding:7px 13px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:.2px;line-height:1.25;
+  background:var(--track);color:var(--muted);white-space:nowrap;
+  transition:transform .18s ease,filter .2s ease,background .22s,color .22s,box-shadow .22s;
+}
+#v-shop .act:active{transform:scale(.95)}
+#v-shop .act.buy{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);
+  box-shadow:0 8px 16px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.28);
+}
+#v-shop .act.buy:hover{filter:brightness(1.05)}
+#v-shop .act.eq{
+  background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,transparent);
+}
+#v-shop .act.eq::before{content:"✓ ";font-weight:800}
+#v-shop .act.own{background:color-mix(in srgb,var(--track) 85%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+#v-shop .act.own:hover{color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+/* —— 5) 怎么赚番茄：图标行式清单 —— */
+#v-shop .card.earn-card{padding:16px 16px 8px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+#v-shop .earn-card .sec-head{margin-bottom:6px;padding:0 2px}
+#v-shop .earn-card .sec-head h2{font-size:14px;font-weight:800;letter-spacing:.1px}
+#v-shop .earn-card .sec-head span{font-size:10.5px;color:var(--muted)}
+#v-shop .earn-list{display:flex;flex-direction:column}
+#v-shop .earn-row{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line)}
+#v-shop .earn-row:last-child{border-bottom:0}
+#v-shop .earn-row .er-ic{
+  width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:16px;line-height:1;
+  background:color-mix(in srgb,var(--accent) 11%,var(--track));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+#v-shop .earn-row .er-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#v-shop .earn-row .er-tx b{font-size:12.5px;font-weight:750;color:var(--text);letter-spacing:.1px}
+#v-shop .earn-row .er-tx span{font-size:10.5px;color:var(--muted);line-height:1.4}
+#v-shop .earn-row em{
+  flex:none;font-style:normal;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+
+/* —— 6) 桌面端：钱包左右分栏，卡片更舒展 —— */
+@media (min-width:900px){
+  #v-shop .wallet{flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px;border-radius:30px}
+  #v-shop .wallet .w-left{flex:1;min-width:0}
+  #v-shop .wallet .n{font-size:54px}
+  #v-shop .wallet .w-unit{font-size:21px}
+  #v-shop .wallet .w-right{flex:none;width:300px;display:flex;flex-direction:column;align-items:stretch}
+  #v-shop .wallet .earn{align-self:flex-end;margin:0 0 14px;padding:10px 18px;font-size:12px}
+  #v-shop .wallet .w-prog{margin-top:0}
+  #v-shop .wallet::after{right:372px;top:50%;font-size:114px}
+  #v-shop .goods{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #v-shop .good .prev{height:104px;font-size:44px}
+  #v-shop .good .nm{font-size:15px}
+  #v-shop .good .ds{font-size:11.5px}
+  #v-shop .good .prev.pet-prev svg{width:70px;height:70px}
+  #v-shop .card.earn-card{padding:20px 22px 12px}
+  #v-shop .earn-card .sec-head h2{font-size:15.5px}
+  #v-shop .earn-row{padding:12px 2px}
+  #v-shop .earn-row .er-ic{width:38px;height:38px;border-radius:13px;font-size:18px}
+  #v-shop .earn-row .er-tx b{font-size:13px}
+  #v-shop .earn-row .er-tx span{font-size:11px}
+}
+@media (min-width:1180px){
+  #v-shop .goods{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #v-shop .good .prev{height:112px;font-size:46px}
+}
+@media (min-width:1500px){
+  #v-shop .goods{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #v-shop .good .prev{height:118px;font-size:48px}
+}
+
 </style>
 <script>
-window.APP_VERSION='2.5.9';
+window.APP_VERSION='2.6.0';
 window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 /* 首屏预标记：在样式生效前就把保存的深色主题写回 <html>，
    避免刷新时古文卡先闪一张浅纸（自定义暗色由主脚本继续处理）。 */
@@ -5474,21 +5654,30 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
 
   <!-- ========== 市场 ========== -->
   <section class="view" id="v-shop">
-    <div class="card wallet">
-      <div class="l">我的番茄币</div><div class="n" id="walletNum">0</div>
-      <div class="s" id="walletSub">累计获得 0 · 已消费 0</div>
-      <button class="earn" id="dailyGift">🎁 领取每日奖励</button>
+    <div class="card wallet w260">
+      <div class="w-left">
+        <div class="l">我的番茄币</div>
+        <div class="w-main"><div class="n" id="walletNum">0</div><span class="w-unit">🍅</span></div>
+        <div class="s" id="walletSub">累计获得 0 · 已消费 0</div>
+      </div>
+      <div class="w-right">
+        <button class="earn" id="dailyGift">🎁 领取每日奖励</button>
+        <div class="w-prog">
+          <div class="w-prog-top"><span>图鉴进度</span><b id="walletOwn">0 / 0</b></div>
+          <div class="w-prog-bar"><i id="walletBar" style="width:0%"></i></div>
+        </div>
+      </div>
     </div>
     <div class="cats" id="cats"></div>
     <div class="goods" id="goods"></div>
-    <div class="card tight">
-      <div class="sec-head"><h2>💡 怎么赚番茄</h2></div>
-      <div class="tiny muted" style="line-height:1.9">
-        · 完成 1 个专注番茄 → <b style="color:var(--accent)">+1 🍅</b><br>
-        · 完成 1 次长休息 / 写复盘 → <b style="color:var(--accent)">+1 🍅</b><br>
-        · 解锁成就 → <b style="color:var(--accent)">+2~8 🍅</b><br>
-        · 每日首次打开 → <b style="color:var(--accent)">+2 🍅</b><br>
-        · 达成每日目标 / 挑战 → 额外 <b style="color:var(--accent)">+3~8 🍅</b>
+    <div class="card tight earn-card" id="earnCard">
+      <div class="sec-head"><h2>💡 怎么赚番茄</h2><span>更多专注，更多收藏</span></div>
+      <div class="earn-list">
+        <div class="earn-row"><span class="er-ic">🍅</span><div class="er-tx"><b>完成 1 个专注番茄</b><span>专注结束时自动到账</span></div><em>+1</em></div>
+        <div class="earn-row"><span class="er-ic">☕</span><div class="er-tx"><b>完成 1 次长休息 / 写复盘</b><span>休息和复盘也算数</span></div><em>+1</em></div>
+        <div class="earn-row"><span class="er-ic">🏆</span><div class="er-tx"><b>解锁成就</b><span>随专注自动解锁</span></div><em>+2~8</em></div>
+        <div class="earn-row"><span class="er-ic">🎁</span><div class="er-tx"><b>每日首次打开</b><span>点上方「领取每日奖励」</span></div><em>+2</em></div>
+        <div class="earn-row"><span class="er-ic">🎯</span><div class="er-tx"><b>达成每日目标 / 挑战</b><span>完成后额外奖励</span></div><em>+3~8</em></div>
       </div>
     </div>
   </section>
@@ -5603,7 +5792,7 @@ window.__UPD_BASE__='https://4mez3973b60ny.doubao.link/app/app_17m7fjk5sbu';
     </div>
 
     <div class="card tight" id="meUpdate">
-      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.5.9</span></div>
+      <div class="sec-head"><h2>🔄 版本与热更新</h2><span id="updVer">v2.6.0</span></div>
       <div class="tiny muted cloud-note">前端是热更新的：更新源一有新版本，只替换页面脚本与样式，不用重新装包；手机、电脑、网页三端共用同一套更新逻辑。更新失败会自动留在当前版本。</div>
       <div class="field"><div class="lab"><span>更新源地址</span><em>可留空</em></div><input id="updUrl" placeholder="https://你的站点/ （里面有 payload/version.json）"></div>
       <div class="me-btns">
@@ -5806,7 +5995,8 @@ function redeemSubCode(raw){
 }
 function give(n,why){ DB.coins+=n; DB.earned+=n; save(); syncCoin(); if(why) toast('🍅 +'+n+' · '+why); }
 function spend(n){ if(DB.coins<n) return false; DB.coins-=n; DB.spent+=n; save(); syncCoin(); return true; }
-function syncCoin(){ $$('#coin b, #walletNum').forEach(e=>e.textContent=DB.coins); $('#walletSub').textContent='累计获得 '+DB.earned+' · 已消费 '+DB.spent; }
+function syncCoin(){ $$('#coin b, #walletNum').forEach(e=>e.textContent=DB.coins); $('#walletSub').textContent='累计获得 '+DB.earned+' · 已消费 '+DB.spent; syncGiftBtn(); }
+function syncGiftBtn(){ const g=$('#dailyGift'); if(!g) return; const done=DB.lastGift===dkey(new Date()); g.textContent=done?'✅ 今日已领取':'🎁 领取每日奖励'; g.classList.toggle('done',done); }
 
 /* ========== 商品表 ========== */
 const THEMES=[
@@ -10289,8 +10479,8 @@ function renderShop(cat){
     else if(cfg.pre==='preset'){ act='一键套用'; cls+=' own'; }
     else { act='已拥有'; cls+=' own'; }
     return '<div class="good" data-key="'+key+'" data-pre="'+cfg.pre+'" data-id="'+g.id+'" data-p="'+g.p+'">'+
-      (g.r?'<span class="rare">'+g.r+'</span>':'')+
-      '<div class="prev'+(cfg.pre==='pet'?' pet-prev':'')+'" style="background:'+g.g+'">'+(cfg.pre==='pet'? (petSVG(g.id,S.pet===g.id?petStageIdx(petHome().xp):0)||g.e) : g.e)+'</div>'+
+      (g.r?'<span class="rare" data-r="'+g.r+'">'+g.r+'</span>':'')+
+      '<div class="prev'+(cfg.pre==='pet'?' pet-prev':'')+'" style="background:'+g.g+'">'+(cfg.pre==='pet'? (petSVG(g.id,S.pet===g.id?petStageIdx(petHome().xp):0)||(g.id==='none'?'<span class="pv-none">无</span>':g.e)) : g.e)+'</div>'+
       '<div class="nm">'+g.n+'</div><div class="ds">'+g.d+'</div>'+
       '<div class="ft"><span class="price">'+(freeDefault?'默认解锁':(g.p?g.p+' 🍅':'免费'))+'</span><button class="'+cls+'">'+act+'</button></div></div>';
   }).join('');
@@ -10361,7 +10551,7 @@ function renderMe(){
   renderAch(); renderModeLib(); renderTagLib(); syncRanges(); syncSwitches(); syncChime(); syncBreak(); syncCustom();
   if(typeof renderSub==='function') renderSub();
   if(typeof renderPetHome==='function') renderPetHome();
-  $('#dailyGift').textContent=DB.lastGift===dkey(new Date())?'✅ 今日已领取':'🎁 领取每日奖励';
+  syncGiftBtn();
 }
 function renderAch(){
   const m=metrics();
@@ -11446,6 +11636,42 @@ function ensureV259Dom(){
 }
 ensureV259Dom();
 
+/* v2.6.0 市场页结构：给旧壳补上「钱包左右分块 + 图鉴进度 + 赚番茄行式清单」（新壳 HTML 已内置，跳过） */
+function ensureV260Dom(){
+  const w=$('#v-shop .wallet');
+  if(w && !w.classList.contains('w260')){
+    const l=w.querySelector('.l'), n=$('#walletNum'), s=$('#walletSub'), earn=$('#dailyGift');
+    if(l&&n&&s&&earn){
+      w.classList.add('w260'); w.innerHTML='';
+      const left=document.createElement('div'); left.className='w-left';
+      const main=document.createElement('div'); main.className='w-main';
+      main.appendChild(n);
+      const unit=document.createElement('span'); unit.className='w-unit'; unit.textContent='🍅';
+      main.appendChild(unit);
+      left.appendChild(l); left.appendChild(main); left.appendChild(s);
+      const right=document.createElement('div'); right.className='w-right';
+      right.appendChild(earn);
+      const prog=document.createElement('div'); prog.className='w-prog';
+      prog.innerHTML='<div class="w-prog-top"><span>图鉴进度</span><b id="walletOwn">0 / 0</b></div><div class="w-prog-bar"><i id="walletBar" style="width:0%"></i></div>';
+      right.appendChild(prog);
+      w.appendChild(left); w.appendChild(right);
+    }
+  }
+  const ec=$('#v-shop>.card.tight:not(.earn-card)');
+  if(ec){
+    ec.classList.add('earn-card'); ec.id='earnCard';
+    ec.innerHTML='<div class="sec-head"><h2>💡 怎么赚番茄</h2><span>更多专注，更多收藏</span></div>'+
+      '<div class="earn-list">'+
+      '<div class="earn-row"><span class="er-ic">🍅</span><div class="er-tx"><b>完成 1 个专注番茄</b><span>专注结束时自动到账</span></div><em>+1</em></div>'+
+      '<div class="earn-row"><span class="er-ic">☕</span><div class="er-tx"><b>完成 1 次长休息 / 写复盘</b><span>休息和复盘也算数</span></div><em>+1</em></div>'+
+      '<div class="earn-row"><span class="er-ic">🏆</span><div class="er-tx"><b>解锁成就</b><span>随专注自动解锁</span></div><em>+2~8</em></div>'+
+      '<div class="earn-row"><span class="er-ic">🎁</span><div class="er-tx"><b>每日首次打开</b><span>点上方「领取每日奖励」</span></div><em>+2</em></div>'+
+      '<div class="earn-row"><span class="er-ic">🎯</span><div class="er-tx"><b>达成每日目标 / 挑战</b><span>完成后额外奖励</span></div><em>+3~8</em></div>'+
+      '</div>';
+  }
+}
+ensureV260Dom();
+
 
 /* ========== v2.3.18 拟物界面（iOS 6 质感）与拟物音效 ========== */
 const Skeuo=(function(){
@@ -11667,7 +11893,7 @@ $('#dailyGift').onclick=function(){
   const k=dkey(new Date());
   if(DB.lastGift===k){ toast('今天领过啦，明天再来 🌅'); return; }
   DB.lastGift=k; save(); give(own('perk:giftx')?5:2,'每日登录奖励'); celebrate();
-  this.textContent='✅ 今日已领取';
+  syncGiftBtn();
 };
 $('#nickInput').addEventListener('change',function(e){ S.nick=e.target.value.trim(); S.profileAt=Date.now(); save(); applyAppearance(); });
 $('#bioInput').addEventListener('change',function(e){ S.bio=e.target.value.trim(); S.profileAt=Date.now(); save(); applyAppearance(); });
@@ -11796,7 +12022,14 @@ function applyShopFilter(){
   const all=$$('#goods .good'),shown=all.filter(function(c){ return !onlyLocked||!own(c.dataset.key); });
   all.forEach(function(c){ c.style.display=(onlyLocked&&own(c.dataset.key))?'none':''; });
   const total=CATS.reduce(function(a,c){ return a+c.list.length; },0);
-  bar.querySelector('.cnt').textContent=shown.length+' 件 · 已解锁 '+all.filter(function(c){return own(c.dataset.key);}).length+'/'+all.length+' · 全店 '+total+' 件';
+  const ownedHere=all.filter(function(c){return own(c.dataset.key);}).length;
+  const cnt=bar.querySelector('.cnt');
+  if(cnt) cnt.textContent=onlyLocked?('待解锁 '+shown.length+' 件'):('共 '+all.length+' 件 · 已解锁 '+ownedHere);
+  let ownedTotal=0;
+  CATS.forEach(function(cfg){ cfg.list.forEach(function(g){ if(own(cfg.pre+':'+g.id)) ownedTotal++; }); });
+  const wo=$('#walletOwn'),wb=$('#walletBar');
+  if(wo) wo.textContent=ownedTotal+' / '+total;
+  if(wb) wb.style.width=(total?Math.min(100,ownedTotal/total*100):0)+'%';
 }
 const _origRenderShop=renderShop;
 renderShop=function(cat){
@@ -17190,7 +17423,7 @@ function refreshStudyUI(){
   try{
     if(restoreTimer()){ applyModeColor(); renderModes(); renderStatic(); renderClock(true); }
   }catch(e){}
-  $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
+  syncGiftBtn();
   bootQuiet=true; var _bootAch=checkAch(true); bootQuiet=false;
   if(_bootAch&&_bootAch.coins>0){ setTimeout(function(){ toast('🎁 补发成就/挑战奖励 +'+_bootAch.coins+' 🍅（已计入余额）'); },700); }
   try{ initWidgetSettings(); setupHuePicker(); initAppIconSettings(); deskStatsLayout(); }catch(e){}
@@ -17233,7 +17466,7 @@ function refreshStudyUI(){
   try{ HotUpdate.boot(); }catch(e){}
   /* v2.3.55：每次进入软件立即拉取云端最新并双向同步 */
   try{ syncOnEnter(); }catch(e){}
-  $('#dailyGift').textContent=DB.lastGift===dkey(n)?'✅ 今日已领取':'🎁 领取每日奖励';
+  syncGiftBtn();
   const splash=document.getElementById('bootSplash'); if(splash) splash.remove();
   document.documentElement.classList.add('app-ready');
   try{ pushWidgetState(true); }catch(e){}
